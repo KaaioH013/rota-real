@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Rota Real</title>
+  <desc id="desc">Uma rota que avança em direção a um resultado melhor.</desc>
+  <rect width="128" height="128" rx="30" fill="#00875A"/>
+  <path d="M27 100c5-20 17-29 31-39 14-10 17-21 28-34" fill="none" stroke="#F7FBF9" stroke-linecap="round" stroke-width="11"/>
+  <path d="M38 91l8-6M55 78l8-6" fill="none" stroke="#00875A" stroke-linecap="round" stroke-width="4"/>
+  <path d="M84 25v25M84 25l-10 10M84 25l10 10" fill="none" stroke="#F7FBF9" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+  <circle cx="27" cy="100" r="7" fill="#D6F3E5"/>
+</svg>

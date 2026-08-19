@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
+import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Metric } from "@/features/dashboard/components/metric";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
@@ -137,7 +138,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
       </Card>
       <Link
         href={csvHref}
-        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white"
+        className={`${buttonClassName("primary")} w-full`}
       >
         Exportar CSV
       </Link>

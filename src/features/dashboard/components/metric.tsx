@@ -11,9 +11,9 @@ export function Metric({
 }) {
   return (
     <Card className="space-y-1">
-      <p className="text-sm text-slate-600">{label}</p>
-      <p className="text-xl font-semibold tabular-nums">{value}</p>
-      {hint ? <p className="text-xs leading-5 text-slate-500">{hint}</p> : null}
+      <p className="text-sm text-brand-muted">{label}</p>
+      <p className="text-xl font-semibold tabular-nums text-brand-ink">{value}</p>
+      {hint ? <p className="text-xs leading-5 text-brand-muted">{hint}</p> : null}
     </Card>
   );
 }

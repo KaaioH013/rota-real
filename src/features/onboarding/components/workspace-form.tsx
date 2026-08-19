@@ -97,7 +97,7 @@ export function WorkspaceForm({
                   name="platformIds"
                   value={platform.id}
                   defaultChecked={selected.has(platform.id)}
-                  className="size-4 accent-emerald-700"
+                  className="size-4 accent-brand"
                 />
                 {platform.name}
               </label>

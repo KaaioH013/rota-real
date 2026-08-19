@@ -47,8 +47,8 @@ export function UpdatePasswordForm() {
           {pending ? "Salvando…" : "Salvar senha"}
         </Button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">
-        <Link className="font-medium text-emerald-800" href="/conta">
+      <p className="mt-4 text-sm text-brand-muted">
+        <Link className="font-semibold text-brand hover:underline" href="/conta">
           Ir para a sessão
         </Link>
       </p>

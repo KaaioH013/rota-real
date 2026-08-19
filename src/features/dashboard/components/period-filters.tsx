@@ -1,4 +1,5 @@
 import type { PlatformRow, VehicleRow } from "@/types/database";
+import { Button } from "@/components/ui/button";
 import type { PeriodKey } from "@/lib/dates";
 
 type PeriodFiltersProps = {
@@ -87,7 +88,7 @@ export function PeriodFilters({
             type="date"
             name="from"
             defaultValue={from}
-            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-2"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-2"
           />
         </label>
         <label className="text-sm font-medium text-slate-800">
@@ -96,16 +97,13 @@ export function PeriodFilters({
             type="date"
             name="to"
             defaultValue={to}
-            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-2"
+            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-2"
           />
         </label>
       </div>
-      <button
-        type="submit"
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white"
-      >
+      <Button type="submit" className="w-full sm:w-full">
         Aplicar filtros
-      </button>
+      </Button>
     </form>
   );
 }

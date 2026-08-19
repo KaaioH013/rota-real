@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
+import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { Metric } from "@/features/dashboard/components/metric";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
 import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
+import { cn } from "@/lib/cn";
 import {
   formatCents,
   formatDuration,
@@ -142,7 +144,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
           </p>
           <Link
             href="/app/jornada"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white"
+            className={cn(buttonClassName("primary"), "w-full")}
           >
             Continuar jornada
           </Link>
@@ -152,7 +154,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
           <p className="text-sm text-slate-600">Nenhuma jornada aberta.</p>
           <Link
             href="/app/jornada"
-            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white"
+            className={cn(buttonClassName("primary"), "w-full")}
           >
             Iniciar jornada
           </Link>
@@ -279,7 +281,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
 
       <Link
         href={csvHref}
-        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold"
+        className={cn(buttonClassName("secondary"), "w-full")}
       >
         Exportar CSV do período
       </Link>

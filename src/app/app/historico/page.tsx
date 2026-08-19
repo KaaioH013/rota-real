@@ -69,7 +69,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
       />
       <Link
         href="/app/relatorio"
-        className="text-sm font-semibold text-emerald-800"
+        className="text-sm font-semibold text-brand hover:underline"
       >
         Abrir relatório e CSV
       </Link>
@@ -120,7 +120,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
               </p>
               <Link
                 href={`/app/historico/${journey.id}`}
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-emerald-800"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:underline"
               >
                 Ver detalhe
               </Link>

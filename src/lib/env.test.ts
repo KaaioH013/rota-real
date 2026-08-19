@@ -85,11 +85,11 @@ describe("getSiteUrl", () => {
   it("usa NEXT_PUBLIC_SITE_URL e ignora VERCEL_URL", () => {
     expect(
       getSiteUrl({
-        NEXT_PUBLIC_SITE_URL: "https://rota-real.vercel.app/",
+        NEXT_PUBLIC_SITE_URL: "https://rotareal.csaanalytics.com.br/",
         VERCEL_URL: "rota-real-abc-kaaioh013s-projects.vercel.app",
         VERCEL_ENV: "production",
       }),
-    ).toBe("https://rota-real.vercel.app");
+    ).toBe("https://rotareal.csaanalytics.com.br");
   });
 
   it("recusa fallback silencioso em produção/preview sem URL explícita", () => {

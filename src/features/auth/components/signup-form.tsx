@@ -51,9 +51,9 @@ export function SignupForm() {
           {pending ? "Enviando…" : "Criar conta"}
         </Button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">
+      <p className="mt-4 text-sm text-brand-muted">
         Já tem conta?{" "}
-        <Link className="font-medium text-emerald-800" href="/entrar">
+        <Link className="font-semibold text-brand hover:underline" href="/entrar">
           Entrar
         </Link>
       </p>

@@ -39,14 +39,14 @@ export function LoginForm() {
           {pending ? "Entrando…" : "Entrar"}
         </Button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">
-        <Link className="font-medium text-emerald-800" href="/recuperar-senha">
+      <p className="mt-4 text-sm text-brand-muted">
+        <Link className="font-semibold text-brand hover:underline" href="/recuperar-senha">
           Esqueci a senha
         </Link>
       </p>
-      <p className="mt-2 text-sm text-slate-600">
+      <p className="mt-2 text-sm text-brand-muted">
         Ainda não tem conta?{" "}
-        <Link className="font-medium text-emerald-800" href="/cadastro">
+        <Link className="font-semibold text-brand hover:underline" href="/cadastro">
           Criar cadastro
         </Link>
       </p>

@@ -31,11 +31,11 @@ describe("callback de autenticação", () => {
   it("monta redirectTo de recuperação sem usar a raiz do site", () => {
     expect(
       authEmailRedirectTo(
-        "https://rota-real.vercel.app",
+        "https://rotareal.csaanalytics.com.br",
         PASSWORD_RECOVERY_PATH,
       ),
     ).toBe(
-      "https://rota-real.vercel.app/auth/callback?next=/recuperar-senha/nova",
+      "https://rotareal.csaanalytics.com.br/auth/callback?next=/recuperar-senha/nova",
     );
   });
 

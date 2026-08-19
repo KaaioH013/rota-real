@@ -36,8 +36,8 @@ export function RecoverForm() {
           {pending ? "Enviando…" : "Enviar link"}
         </Button>
       </form>
-      <p className="mt-4 text-sm text-slate-600">
-        <Link className="font-medium text-emerald-800" href="/entrar">
+      <p className="mt-4 text-sm text-brand-muted">
+        <Link className="font-semibold text-brand hover:underline" href="/entrar">
           Voltar ao login
         </Link>
       </p>

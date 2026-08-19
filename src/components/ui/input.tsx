@@ -18,13 +18,13 @@ export function TextField({
 
   return (
     <div className="space-y-1.5">
-      <label htmlFor={fieldId} className="text-sm font-medium text-slate-800">
+      <label htmlFor={fieldId} className="text-sm font-medium text-brand-ink">
         {label}
       </label>
       <input
         id={fieldId}
         className={cn(
-          "min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-slate-900 outline-none focus-visible:border-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-700/30",
+          "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-brand-ink outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25",
           error && "border-red-600",
           className,
         )}

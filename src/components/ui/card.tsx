@@ -10,7 +10,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <section
       className={cn(
-        "rounded-xl border border-slate-200 bg-white p-4 shadow-sm",
+        "rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(16,34,29,0.06)]",
         className,
       )}
     >

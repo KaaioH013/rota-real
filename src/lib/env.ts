@@ -105,7 +105,7 @@ export function isSupabaseConfigured(
 }
 
 export const SITE_URL_REQUIRED =
-  "NEXT_PUBLIC_SITE_URL é obrigatória neste ambiente. Defina a URL pública explícita (em produção: https://rota-real.vercel.app).";
+  "NEXT_PUBLIC_SITE_URL é obrigatória neste ambiente. Defina a URL pública explícita (em produção: https://rotareal.csaanalytics.com.br).";
 
 function vercelDeployedEnv(env: Record<string, string | undefined>): boolean {
   const vercelEnv = env.VERCEL_ENV?.trim();
