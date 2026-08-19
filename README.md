@@ -35,7 +35,7 @@ npm run dev
 
 No Windows PowerShell: `Copy-Item .env.example .env.local`
 
-Preencha no `.env.local` a URL e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `NEXT_PUBLIC_SUPABASE_ANON_KEY` é só fallback legado. Não coloque secret nem `service_role` em variável `NEXT_PUBLIC_`.
+Preencha no `.env.local` a URL do Supabase, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000` no desenvolvimento). Na Vercel, defina `NEXT_PUBLIC_SITE_URL=https://rota-real.vercel.app` em Production e Preview. Não use `VERCEL_URL` como URL pública. `NEXT_PUBLIC_SUPABASE_ANON_KEY` é só fallback legado. Não coloque secret nem `service_role` em variável `NEXT_PUBLIC_`.
 
 Comandos:
 

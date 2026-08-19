@@ -19,6 +19,7 @@ Construir um SaaS web/PWA modular. O backend deve ser independente da interface 
 - Playwright para fluxos críticos.
 - PWA com manifest e service worker.
 - Vercel para deploy inicial.
+- `NEXT_PUBLIC_SITE_URL` é a URL pública explícita (e-mails de Auth). Não usar `VERCEL_URL`.
 
 ## Módulos
 

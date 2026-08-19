@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GENERIC_AUTH_ERROR, mapAuthError } from "./messages";
+import { GENERIC_AUTH_ERROR, mapAuthError, RECOVERY_SESSION_REQUIRED } from "./messages";
 
 describe("mapAuthError", () => {
   it("traduz credenciais inválidas", () => {
@@ -17,5 +17,9 @@ describe("mapAuthError", () => {
   it("usa mensagem genérica quando o erro é desconhecido", () => {
     expect(mapAuthError("something exploded")).toBe(GENERIC_AUTH_ERROR);
     expect(mapAuthError(undefined)).toBe(GENERIC_AUTH_ERROR);
+  });
+
+  it("expõe texto estável para sessão de recovery ausente", () => {
+    expect(RECOVERY_SESSION_REQUIRED).toContain("link de recuperação");
   });
 });

@@ -4,6 +4,7 @@ import {
   isDisallowedBrowserKey,
   isSupabaseConfigured,
   readPublicSupabaseConfig,
+  SITE_URL_REQUIRED,
 } from "./env";
 
 function serviceRoleJwt(): string {
@@ -77,7 +78,33 @@ describe("readPublicSupabaseConfig", () => {
 });
 
 describe("getSiteUrl", () => {
-  it("usa localhost quando não há site url", () => {
+  it("usa localhost quando não há site url em desenvolvimento", () => {
     expect(getSiteUrl({})).toBe("http://localhost:3000");
+  });
+
+  it("usa NEXT_PUBLIC_SITE_URL e ignora VERCEL_URL", () => {
+    expect(
+      getSiteUrl({
+        NEXT_PUBLIC_SITE_URL: "https://rota-real.vercel.app/",
+        VERCEL_URL: "rota-real-abc-kaaioh013s-projects.vercel.app",
+        VERCEL_ENV: "production",
+      }),
+    ).toBe("https://rota-real.vercel.app");
+  });
+
+  it("recusa fallback silencioso em produção/preview sem URL explícita", () => {
+    expect(() =>
+      getSiteUrl({
+        VERCEL_ENV: "production",
+        VERCEL_URL: "rota-real-abc-kaaioh013s-projects.vercel.app",
+      }),
+    ).toThrow(SITE_URL_REQUIRED);
+
+    expect(() =>
+      getSiteUrl({
+        VERCEL_ENV: "preview",
+        VERCEL_URL: "rota-real-abc-kaaioh013s-projects.vercel.app",
+      }),
+    ).toThrow(SITE_URL_REQUIRED);
   });
 });

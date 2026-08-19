@@ -29,6 +29,7 @@
 - Chave pública: `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `NEXT_PUBLIC_SUPABASE_ANON_KEY` só como fallback legado.
 - Secret e `service_role` nunca no navegador; não inventar chaves reais; não logar valores de chave.
 - CI local/GitHub Actions: lint, testes e build.
+- URL pública dos e-mails de Auth: `NEXT_PUBLIC_SITE_URL`. Produção atual: `https://rota-real.vercel.app`. Não usar `VERCEL_URL` como destino de `redirectTo`.
 
 ## Decisões ainda abertas
 

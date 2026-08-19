@@ -21,7 +21,7 @@
 - `src/features/onboarding/`: onboarding e persistência de perfil/veículo/plataformas.
 - `supabase/migrations/`: schema SQL versionado.
 - `src/components/`: componentes visuais básicos.
-- `.env.example`: URL + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; anon só como fallback.
+- `.env.example`: URL do Supabase + `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` + `NEXT_PUBLIC_SITE_URL`; anon só como fallback.
 
 ## Execução
 

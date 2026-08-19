@@ -3,6 +3,12 @@ export const SUPABASE_NOT_CONFIGURED =
 
 export const GENERIC_AUTH_ERROR = "Não foi possível concluir. Tente de novo.";
 
+export const SITE_URL_NOT_CONFIGURED =
+  "A URL pública do app ainda não está configurada. Defina NEXT_PUBLIC_SITE_URL.";
+
+export const RECOVERY_SESSION_REQUIRED =
+  "Abra o link de recuperação enviado por e-mail para definir a nova senha.";
+
 export function mapAuthError(message: string | undefined): string {
   if (!message) {
     return GENERIC_AUTH_ERROR;

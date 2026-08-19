@@ -2,9 +2,19 @@
 
 import { redirect } from "next/navigation";
 import {
+  authEmailRedirectTo,
+  PASSWORD_RECOVERY_PATH,
+} from "@/features/auth/callback";
+import {
   mapAuthError,
+  RECOVERY_SESSION_REQUIRED,
+  SITE_URL_NOT_CONFIGURED,
   SUPABASE_NOT_CONFIGURED,
 } from "@/features/auth/messages";
+import {
+  clearPasswordRecoveryCookie,
+  hasPasswordRecoveryAccess,
+} from "@/features/auth/recovery-access";
 import {
   fieldErrorsFromZod,
   loginSchema,
@@ -12,13 +22,24 @@ import {
   signupSchema,
   updatePasswordSchema,
 } from "@/features/auth/schemas";
-import { getSiteUrl, isSupabaseConfigured } from "@/lib/env";
+import { getSiteUrl, isSupabaseConfigured, SITE_URL_REQUIRED } from "@/lib/env";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { AuthActionState } from "@/features/auth/state";
 
 function readString(formData: FormData, key: string): string {
   const value = formData.get(key);
   return typeof value === "string" ? value : "";
+}
+
+function emailRedirectTo(next: string): string | { error: string } {
+  try {
+    return authEmailRedirectTo(getSiteUrl(), next);
+  } catch (error) {
+    if (error instanceof Error && error.message === SITE_URL_REQUIRED) {
+      return { error: SITE_URL_NOT_CONFIGURED };
+    }
+    throw error;
+  }
 }
 
 export async function loginAction(
@@ -74,13 +95,18 @@ export async function signupAction(
     return { status: "error", message: SUPABASE_NOT_CONFIGURED };
   }
 
+  const redirectTo = emailRedirectTo("/app");
+  if (typeof redirectTo !== "string") {
+    return { status: "error", message: redirectTo.error };
+  }
+
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
       data: { full_name: parsed.data.fullName },
-      emailRedirectTo: `${getSiteUrl()}/auth/callback?next=/app`,
+      emailRedirectTo: redirectTo,
     },
   });
 
@@ -115,11 +141,16 @@ export async function recoverAction(
     return { status: "error", message: SUPABASE_NOT_CONFIGURED };
   }
 
+  const redirectTo = emailRedirectTo(PASSWORD_RECOVERY_PATH);
+  if (typeof redirectTo !== "string") {
+    return { status: "error", message: redirectTo.error };
+  }
+
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.auth.resetPasswordForEmail(
     parsed.data.email,
     {
-      redirectTo: `${getSiteUrl()}/auth/callback?next=/recuperar-senha/nova`,
+      redirectTo,
     },
   );
 
@@ -155,6 +186,10 @@ export async function updatePasswordAction(
     return { status: "error", message: SUPABASE_NOT_CONFIGURED };
   }
 
+  if (!(await hasPasswordRecoveryAccess())) {
+    return { status: "error", message: RECOVERY_SESSION_REQUIRED };
+  }
+
   const supabase = await createServerSupabaseClient();
   const { error } = await supabase.auth.updateUser({
     password: parsed.data.password,
@@ -163,6 +198,8 @@ export async function updatePasswordAction(
   if (error) {
     return { status: "error", message: mapAuthError(error.message) };
   }
+
+  await clearPasswordRecoveryCookie();
 
   return {
     status: "success",

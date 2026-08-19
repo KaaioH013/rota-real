@@ -104,17 +104,55 @@ export function isSupabaseConfigured(
   return readPublicSupabaseConfig(env) !== null;
 }
 
+export const SITE_URL_REQUIRED =
+  "NEXT_PUBLIC_SITE_URL é obrigatória neste ambiente. Defina a URL pública explícita (em produção: https://rota-real.vercel.app).";
+
+function vercelDeployedEnv(env: Record<string, string | undefined>): boolean {
+  const vercelEnv = env.VERCEL_ENV?.trim();
+  return vercelEnv === "production" || vercelEnv === "preview";
+}
+
+export function normalizeSiteUrl(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return null;
+    }
+
+    if (parsed.username || parsed.password) {
+      return null;
+    }
+
+    if (parsed.pathname !== "/" && parsed.pathname !== "") {
+      return null;
+    }
+
+    return `${parsed.protocol}//${parsed.host}`;
+  } catch {
+    return null;
+  }
+}
+
 export function getSiteUrl(
   env: Record<string, string | undefined> = process.env,
 ): string {
-  const explicit = env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (explicit) {
-    return explicit.replace(/\/$/, "");
+  const explicit = normalizeSiteUrl(env.NEXT_PUBLIC_SITE_URL);
+
+  if (env.NEXT_PUBLIC_SITE_URL?.trim() && !explicit) {
+    throw new Error(SITE_URL_REQUIRED);
   }
 
-  const vercel = env.VERCEL_URL?.trim();
-  if (vercel) {
-    return `https://${vercel.replace(/\/$/, "")}`;
+  if (explicit) {
+    return explicit;
+  }
+
+  if (vercelDeployedEnv(env)) {
+    throw new Error(SITE_URL_REQUIRED);
   }
 
   return "http://localhost:3000";
