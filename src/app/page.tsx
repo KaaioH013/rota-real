@@ -22,10 +22,10 @@ export default function HomePage() {
 
       {supabaseReady ? (
         <Card>
-          <h2 className="text-base font-semibold">Ambiente preparado</h2>
-          <p className="mt-1 text-sm text-slate-600">
-            A URL e a chave pública do Supabase estão definidas. Você já pode
-            testar cadastro e login.
+          <h2 className="text-base font-semibold">Comece em poucos minutos</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600">
+            Cadastre seu veículo, selecione os aplicativos que utiliza e
+            acompanhe quanto realmente sobra em cada jornada.
           </p>
         </Card>
       ) : (

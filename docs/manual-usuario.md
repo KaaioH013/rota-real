@@ -1,89 +1,137 @@
 # Manual do usuário — Rota Real
 
-Este guia é para o motorista de aplicativo que quer saber **quanto sobrou de verdade** depois das despesas. Os dados são lançados por você. O Rota Real **não** lê a tela da Uber ou da 99 e **não** usa GPS.
+Este guia é para o motorista de aplicativo que quer saber **quanto sobrou de verdade** depois das despesas. Os dados são lançados por você. O Rota Real **não** lê a tela da Uber, da 99 ou do inDrive e **não** usa GPS.
 
-Os prints abaixo foram feitos no celular. No computador a mesma informação aparece um pouco mais larga.
+Os prints foram feitos no celular. No computador a mesma informação aparece um pouco mais larga.
 
 ---
 
-## Como criar sua conta
+## 1. Visão geral
 
-1. Abra o Rota Real e toque em **Criar cadastro**.
-2. Informe seu nome, e-mail e uma senha (mínimo 8 caracteres).
-3. Toque em **Criar conta**.
-4. Você deve receber um e-mail para confirmar o cadastro. Abra o e-mail e confirme.
-5. Volte ao app e entre em **Entrar**.
+O Rota Real ajuda você a acompanhar o dia de trabalho em um só lugar:
 
-Se a mensagem disser que o cadastro foi enviado, o login só funciona depois da confirmação do e-mail.
+- iniciar e encerrar **jornadas**;
+- lançar **faturamento** de cada aplicativo;
+- lançar **combustível** e outras despesas;
+- ver **lucro líquido**, **custo por km** e **ganho por hora**.
+
+Uma jornada pode ter **mais de um aplicativo ao mesmo tempo**. O relógio é único: o ganho por hora é da jornada inteira, não de cada app.
+
+O cronômetro na tela é só visual. O tempo que entra no cálculo é o horário de início e de fim que você informa.
+
+---
+
+## 2. Como criar conta
+
+1. Abra o Rota Real.
+2. Toque em **Criar conta** (na primeira tela) ou em **Criar cadastro** na tela de login.
+3. Informe seu nome, um e-mail e uma senha (mínimo 8 caracteres).
+4. Toque em **Criar conta**.
+
+Se aparecer que o cadastro foi enviado, o próximo passo é **confirmar o e-mail**. Sem essa confirmação, o login ainda não funciona.
 
 ![Tela de cadastro](manual-usuario/imagens/02-cadastro.png)
+
+---
+
+## 3. Como confirmar o e-mail
+
+1. Abra a caixa de entrada do e-mail que você usou no cadastro. Se não achar, olhe o spam.
+2. Abra a mensagem do Rota Real e toque no link de confirmação.
+3. O navegador deve abrir o app e, se tudo estiver certo, você entra na conta (ou volta para **Entrar**).
+
+Se o link não funcionar, peça um novo cadastro só se a conta ainda não existir. Se a conta já existir, use **Entrar** depois da confirmação.
+
+A confirmação de e-mail **fica ligada** neste MVP. Isso protege sua conta.
+
+---
+
+## 4. Como fazer login
+
+1. Abra **Entrar**.
+2. Informe o mesmo e-mail e a senha.
+3. Toque em **Entrar**.
+
+Se esquecer a senha, use **Recuperar senha** na mesma tela. Você recebe um e-mail com link. Depois de abrir o link, defina uma senha nova.
 
 ![Tela de login](manual-usuario/imagens/01-login.png)
 
 ---
 
-## Primeiro acesso: configurar a conta
+## 5. Como concluir o onboarding
 
-Na primeira vez, o app pede três coisas: **seu nome**, **os aplicativos que você usa** e **um veículo**. Sem isso, o painel não abre.
+Na primeira vez, o app pede três coisas **antes** de abrir o painel:
 
-Os mesmos campos ficam depois em **Conta**, para você editar.
+1. seus dados (nome e fuso horário);
+2. os aplicativos que você usa;
+3. um veículo.
+
+Sem concluir isso, o início, o histórico e o relatório não abrem. Os mesmos campos ficam depois em **Conta**, para editar.
 
 ### Seus dados
 
 - Nome (como você quer ser chamado).
 - Fuso horário (em geral `America/Sao_Paulo`).
 
+Toque em **Continuar** ou **Salvar**, conforme a tela.
+
 ![Dados pessoais](manual-usuario/imagens/03-onboarding-dados.png)
 
-### Aplicativos
+---
 
-Marque todos os que você usa no dia a dia: Uber, 99, inDrive, particular ou outros. Você pode marcar **mais de um**.
+## 6. Como cadastrar veículo
 
-![Seleção de aplicativos](manual-usuario/imagens/05-onboarding-aplicativos.png)
+Informe:
 
-### Veículo
+- um apelido (ex.: “Onix do dia”);
+- o modelo;
+- se quiser: consumo médio, preço médio do combustível e **manutenção estimada por km**.
 
-Informe um apelido (ex.: “Onix do dia”), o modelo e, se quiser:
+A manutenção por km entra no lucro. Ela **não** é uma conta paga na hora; é uma reserva para desgaste (pneu, revisão etc.).
 
-- consumo médio;
-- preço médio do combustível;
-- **manutenção estimada por km** (usada no lucro, explicada mais abaixo).
+Toque em **Concluir** na primeira vez ou **Salvar** quando já estiver na conta.
 
-Toque em **Concluir** (primeira vez) ou **Salvar** (quando já estiver na conta).
+O MVP usa o **veículo principal**. Ao iniciar a jornada, você escolhe esse veículo.
 
 ![Cadastro de veículo](manual-usuario/imagens/04-onboarding-veiculo.png)
 
 ---
 
-## O que é uma jornada
+## 7. Como escolher Uber, 99, inDrive e outros
 
-**Jornada** é o período em que você está trabalhando, do início ao fim.
+Marque **todos** os aplicativos que você usa no dia a dia: Uber, 99, inDrive, particular ou outros. Dá para marcar **mais de um**.
 
-Uma jornada pode ter **Uber e 99 ao mesmo tempo**. Não é uma jornada da Uber e outra da 99. O relógio e o ganho por hora são **da jornada inteira**.
+Isso não liga o Rota Real à Uber ou à 99. Só informa quais opções aparecem na jornada e no lançamento de faturamento.
 
-O cronômetro na tela é só visual. O tempo oficial vem dos horários de início e fim que você informa.
+![Seleção de aplicativos](manual-usuario/imagens/05-onboarding-aplicativos.png)
 
 ---
 
-## Início: painel vazio
+## 8. O que é uma jornada
 
-Se ainda não houver lançamentos no período, o início mostra um aviso para começar uma jornada.
+**Jornada** é o período em que você está trabalhando, do início ao fim.
+
+Não é “uma jornada da Uber” e “outra da 99”. É o seu turno. Você pode estar online nos dois (ou em mais) **ao mesmo tempo**.
+
+Só pode existir **uma jornada aberta** por vez. Para começar outra, encerre a atual.
+
+---
+
+## 9. Como iniciar uma jornada com Uber e 99 ao mesmo tempo
+
+Se o painel ainda não tiver lançamentos no período, aparece um aviso para começar.
 
 ![Dashboard vazio](manual-usuario/imagens/06-dashboard-vazio.png)
 
 Use os filtros **Hoje**, **Últimos 7 dias**, **Mês atual** ou datas personalizadas. Também dá para filtrar por aplicativo e por veículo.
 
----
-
-## Como iniciar uma jornada com Uber e 99
+Para iniciar:
 
 1. Toque em **Jornada** (ou **Iniciar jornada** no início).
 2. Confira o veículo.
 3. Marque **Uber** e **99** (e outros, se estiver online neles).
 4. Ajuste o horário de início, se precisar.
 5. Toque em **Iniciar jornada**.
-
-Só pode existir **uma jornada aberta** por vez. Para começar outra, encerre a atual.
 
 ![Iniciar jornada](manual-usuario/imagens/07-iniciar-jornada.png)
 
@@ -95,31 +143,33 @@ Na tela em andamento você vê horário de início, aplicativos, veículo e o te
 
 ---
 
-## Como lançar faturamento
+## 10. Como lançar faturamento por aplicativo
 
-O faturamento é **sempre de um aplicativo**. Se você rodou Uber e 99, lance **dois valores** (um de cada).
+O faturamento é **sempre de um aplicativo**. Se você rodou Uber e 99, lance **dois valores** (um de cada), olhando o total no app da Uber e o total no app da 99.
 
 1. Abra **Lançar**.
-2. Em **Faturamento**, informe o valor.
+2. No bloco **Faturamento**, informe o valor.
 3. Escolha o aplicativo (Uber ou 99).
-4. Deixe ligado à jornada aberta, ou escolha uma jornada anterior, ou “sem jornada” se for um acerto depois.
+4. Deixe ligado à jornada aberta. Se for um acerto depois, escolha uma jornada anterior ou “sem jornada”.
 5. Toque em **Salvar faturamento**.
+
+Repita para o outro aplicativo.
 
 ![Lançar faturamento](manual-usuario/imagens/10-faturamento.png)
 
 ---
 
-## Como lançar combustível e outras despesas
+## 11. Como lançar combustível e outras despesas
 
 Despesa **sem aplicativo** é custo **geral** da jornada (ex.: combustível do dia). O app **não divide** esse custo entre Uber e 99.
 
-Despesa **com aplicativo** é custo direto daquele app (ex.: pedágio só de uma plataforma, se você quiser marcar assim).
+Despesa **com aplicativo** é custo direto daquele app (ex.: uma taxa só de uma plataforma), se você quiser marcar assim.
 
 ### Combustível
 
 1. Em **Lançar**, use o bloco **Combustível**.
 2. Informe litros e preço por litro. O valor deve bater com litros × preço.
-3. Deixe o aplicativo em **Custo geral (não ratear)**, se o combustível for do dia todo.
+3. Deixe o aplicativo em **Custo geral (não ratear)** se o combustível for do dia todo.
 4. Salve.
 
 ![Lançar combustível](manual-usuario/imagens/11-combustivel.png)
@@ -132,7 +182,7 @@ Você pode lançar uma despesa **depois**, sem jornada, pela mesma tela.
 
 ---
 
-## Como encerrar a jornada
+## 12. Como encerrar jornada
 
 1. Volte em **Jornada**.
 2. Informe o **fim** (pode corrigir na mão).
@@ -146,7 +196,7 @@ Depois de encerrada, a jornada continua editável no detalhe (horários, km e no
 
 ---
 
-## Como ler o painel (início)
+## 13. Como interpretar os números
 
 ![Dashboard com resultado](manual-usuario/imagens/13-dashboard-resultado.png)
 
@@ -154,72 +204,87 @@ No computador a mesma tela fica mais espaçada:
 
 ![Dashboard no computador](manual-usuario/imagens/13b-dashboard-desktop.png)
 
-| O que aparece | O que significa |
-| --- | --- |
-| **Faturamento** | Soma do que você lançou como receita no período. |
-| **Despesas de caixa** | Dinheiro que saiu (combustível, comida, pedágio etc.). |
-| **Manutenção estimada** | Km da jornada × custo de manutenção por km do veículo. **Não é uma conta que você pagou na hora.** |
-| **Lucro líquido total** | Faturamento − (despesas de caixa + manutenção estimada). |
-| **Km rodados** | Soma dos km informados nas jornadas do período. |
-| **Custo por km** | Despesas totais ÷ km. Se não houver km, aparece **—**. |
-| **Ganho líquido por hora** | Lucro líquido ÷ tempo **total da jornada**. Não existe “ganho por hora da Uber” ou “da 99” quando os dois estão juntos: o relógio é o mesmo. |
-| **Faturamento por aplicativo** | Quanto entrou em cada app. Se houver despesa geral, o app **não** mostra lucro líquido por aplicativo, para não inventar rateio. |
+**Faturamento**  
+Soma do que você lançou como receita no período (cada valor veio de um aplicativo).
+
+**Despesas de caixa**  
+Dinheiro que saiu de fato: combustível, comida, pedágio, estacionamento etc.
+
+**Manutenção estimada**  
+Quilômetros da jornada × custo de manutenção por km do veículo. **Não é uma conta paga naquele instante.**
+
+**Lucro líquido total**  
+Faturamento − (despesas de caixa + manutenção estimada).
+
+**Custo por km**  
+Despesas totais (caixa + manutenção estimada) ÷ km informados. Se não houver km, aparece **—**.
+
+**Ganho líquido por hora**  
+Lucro líquido ÷ tempo **total da jornada** (início até o fim). Não existe “ganho por hora da Uber” ou “da 99” quando os dois estão juntos: o relógio é o mesmo.
+
+**Faturamento por aplicativo**  
+Quanto entrou em cada app. Se houver despesa geral, o app **não** mostra lucro líquido por aplicativo, para não inventar divisão de custo.
 
 Nunca aparece `Infinity` ou `NaN`. Sem base para calcular, o valor é **—**.
 
+Jornadas de poucos minutos deixam o ganho por hora alto: o cálculo é lucro ÷ horas.
+
 ---
 
-## Histórico e detalhe
+## 14. Como consultar o histórico
 
-Em **Histórico** você vê as jornadas do período, com aplicativos, veículo, tempo e lucro.
+Em **Histórico** você vê as jornadas do período, com aplicativos, veículo, tempo e lucro. O período segue o mesmo filtro do início (hoje, 7 dias, mês ou datas).
 
 ![Histórico](manual-usuario/imagens/14-historico.png)
 
-Toque em **Ver detalhe** para receitas, despesas e para editar a jornada encerrada.
+---
+
+## 15. Como abrir o detalhe de uma jornada
+
+Toque em **Ver detalhe**. Lá estão receitas, despesas e a edição da jornada encerrada (horários, km e notas).
 
 ![Detalhe da jornada](manual-usuario/imagens/15-detalhe-jornada.png)
 
 ---
 
-## Relatório e CSV
+## 16. Como gerar e interpretar o CSV
 
-Em **Histórico**, abra **Abrir relatório e CSV**, ou vá ao relatório pelo período filtrado.
+Em **Histórico**, toque em **Abrir relatório e CSV**, ou abra o relatório pelo período filtrado.
 
 O relatório resume lucro, horas, km, faturamento por app e despesas por categoria.
 
 ![Relatório](manual-usuario/imagens/16-relatorio.png)
 
-Toque em **Exportar CSV**. O arquivo traz os lançamentos do **mesmo filtro** (período, aplicativo, veículo). Valores de dinheiro saem em **centavos** (ex.: 15000 = R$ 150,00).
+Toque em **Exportar CSV**. O arquivo traz os lançamentos do **mesmo filtro** (período, aplicativo, veículo).
+
+Colunas principais:
+
+- `tipo`: receita, despesa ou jornada;
+- `valor_centavos`: dinheiro em **centavos inteiros** (15000 = R$ 150,00);
+- `plataforma`: nome do app ou `geral` nas despesas sem app;
+- `ocorrido_em`: data e hora do lançamento.
+
+Abra o CSV no celular ou no computador. Se o Excel juntar tudo em uma coluna, use “dados a partir de texto” e escolha vírgula ou o separador do arquivo.
 
 ![Exportar CSV](manual-usuario/imagens/17-exportar-csv.png)
 
 ---
 
-## Conta, veículo e sair
+## 17. Como editar conta, veículos e aplicativos
 
-Em **Conta** você edita nome, fuso, aplicativos e o veículo principal.
+Em **Conta** você edita nome, fuso horário, aplicativos e o veículo principal.
 
-O MVP trabalha com o **veículo principal**. Dá para ter mais de um cadastro no futuro; hoje o fluxo é um principal por conta.
+O MVP trabalha com o **veículo principal**. Dá para evoluir para vários veículos depois; hoje o fluxo é um principal por conta.
 
 ![Conta](manual-usuario/imagens/18-conta.png)
 
-Para sair, toque em **Sair**. Sem login, o início, o histórico e o relatório pedem de novo a tela **Entrar**.
+Para sair, toque em **Sair**. Sem login, o início, o histórico e o relatório voltam para a tela **Entrar**.
 
 ![Sair da conta](manual-usuario/imagens/19-logout.png)
 
 ---
 
-## Limitações atuais
-
-- Lançamento **manual**. Não há integração automática com Uber, 99 ou inDrive.
-- **Não** há GPS nem leitura de tela.
-- Tempo registrado é **tempo de jornada**, não “tempo online real” do aplicativo.
-- Não há pagamento, plano, fórum, radar nem aplicativo nativo neste MVP.
-- O ganho por hora de uma jornada muito curta fica alto: o cálculo é lucro ÷ horas. Jornadas de poucos minutos distorcem esse número.
-
----
-
-## Dúvidas frequentes
+## 18. Perguntas frequentes
 
 **Posso usar Uber e 99 ao mesmo tempo?**  
 Sim. Marque os dois na mesma jornada. O relógio é um só.
@@ -247,7 +312,20 @@ Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. N�
 
 ---
 
+## 19. Limitações atuais
+
+- Lançamentos são **manuais**.
+- **Não** há GPS.
+- **Não** há leitura automática de corridas nem leitura de tela.
+- **Não** há integração direta com Uber, 99 ou inDrive.
+- O tempo registrado é **tempo de jornada**, não “tempo online real” do aplicativo.
+- Não há pagamento, plano pago, fórum, radar nem aplicativo nativo neste MVP.
+- O ganho por hora de uma jornada muito curta fica alto, porque o cálculo é lucro ÷ horas.
+
+---
+
 ## Onde está este manual
 
 Arquivo: `docs/manual-usuario.md`  
-Imagens: `docs/manual-usuario/imagens/`
+Imagens: `docs/manual-usuario/imagens/`  
+PDF: `docs/manual-usuario.pdf`
