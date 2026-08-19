@@ -9,7 +9,7 @@ import {
 import { EditJourneyForm } from "@/features/journeys/components/end-journey-form";
 import { DeleteEntryButton } from "@/features/journeys/components/entry-forms";
 import { loadJourneyById } from "@/features/journeys/queries";
-import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
+import { EXPENSE_CATEGORY_LABELS, journeyIdParamSchema } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { formatDateTime } from "@/lib/dates";
 
@@ -22,6 +22,9 @@ type PageProps = {
 export default async function JourneyDetailPage({ params }: PageProps) {
   const workspace = await requireOnboardingComplete();
   const { id } = await params;
+  if (!journeyIdParamSchema.safeParse(id).success) {
+    notFound();
+  }
   const detail = await loadJourneyById(id);
   if (!detail) {
     notFound();

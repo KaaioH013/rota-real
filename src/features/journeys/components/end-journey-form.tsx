@@ -92,6 +92,7 @@ export function EditJourneyForm({
           type="datetime-local"
           defaultValue={toDatetimeLocalValue(startedAt)}
           required
+          error={state.fieldErrors?.startedAt}
         />
         <TextField
           name="endedAt"
@@ -99,6 +100,7 @@ export function EditJourneyForm({
           type="datetime-local"
           defaultValue={toDatetimeLocalValue(endedAt)}
           required
+          error={state.fieldErrors?.endedAt}
         />
         <TextField
           name="kilometers"

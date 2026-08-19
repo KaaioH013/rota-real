@@ -89,6 +89,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
         vehicles={workspace.vehicles}
+        warning={filters.message}
       />
       <Metric
         label="Lucro líquido total"

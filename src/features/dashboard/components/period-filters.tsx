@@ -10,6 +10,7 @@ type PeriodFiltersProps = {
   vehicleId: string;
   platforms: PlatformRow[];
   vehicles: VehicleRow[];
+  warning?: string | null;
 };
 
 export function PeriodFilters({
@@ -21,6 +22,7 @@ export function PeriodFilters({
   vehicleId,
   platforms,
   vehicles,
+  warning,
 }: PeriodFiltersProps) {
   return (
     <form
@@ -28,6 +30,11 @@ export function PeriodFilters({
       action={action}
       className="space-y-3 rounded-xl border border-slate-200 bg-white p-4"
     >
+      {warning ? (
+        <p className="text-sm text-red-700" role="alert">
+          {warning}
+        </p>
+      ) : null}
       <div className="grid grid-cols-2 gap-2">
         <label className="text-sm font-medium text-slate-800">
           Período

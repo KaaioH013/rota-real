@@ -283,7 +283,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      start_journey: {
+        Args: {
+          p_platform_ids: string[];
+          p_started_at: string;
+          p_vehicle_id: string;
+        };
+        Returns: Database["public"]["Tables"]["journeys"]["Row"];
+      };
     };
     Enums: {
       fuel_type: "gasoline" | "ethanol" | "flex" | "diesel" | "gnv" | "other";

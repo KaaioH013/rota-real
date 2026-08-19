@@ -38,7 +38,39 @@ describe("validação de jornada e lançamentos", () => {
     expect(parseKm("12,5")).toBe(12.5);
   });
 
-  it("rejeita faturamento sem aplicativo", () => {
+  it("rejeita UUID inválido e aceita vazio só quando opcional", () => {
+    expect(
+      revenueSchema.safeParse({
+        amount: "10",
+        platformId: "uber",
+        journeyId: "",
+        occurredAt: "2026-08-19T10:00",
+      }).success,
+    ).toBe(false);
+    expect(
+      revenueSchema.safeParse({
+        amount: "10",
+        platformId: UBER,
+        journeyId: "",
+        occurredAt: "2026-08-19T10:00",
+      }).success,
+    ).toBe(true);
+    expect(
+      expenseSchema.safeParse({
+        category: "pedagio",
+        platformId: "abc",
+        occurredAt: "2026-08-19T10:00",
+      }).success,
+    ).toBe(false);
+    expect(
+      expenseSchema.safeParse({
+        category: "pedagio",
+        platformId: "",
+        journeyId: "",
+        vehicleId: "",
+        occurredAt: "2026-08-19T10:00",
+      }).success,
+    ).toBe(true);
     expect(
       revenueSchema.safeParse({
         amount: "10",

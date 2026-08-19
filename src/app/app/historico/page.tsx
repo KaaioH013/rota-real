@@ -65,6 +65,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
         vehicles={workspace.vehicles}
+        warning={filters.message}
       />
       <Link
         href="/app/relatorio"

@@ -4,10 +4,18 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { fieldErrorsFromZod } from "@/features/auth/schemas";
 import { requireAuthSession } from "@/features/auth/session";
-import { canStartJourney } from "@/features/journeys/rules";
+import {
+  loadProfileTimeZone,
+  mapStartJourneyRpcError,
+  requireActivePlatform,
+  requireJourneyPlatform,
+  requireOwnedJourney,
+  requireOwnedVehicle,
+} from "@/features/journeys/ownership";
 import {
   editJourneySchema,
   endJourneySchema,
+  entryIdSchema,
   expenseSchema,
   parseExpensePayload,
   parseKm,
@@ -16,7 +24,7 @@ import {
   startJourneySchema,
 } from "@/features/journeys/schemas";
 import type { FormActionState } from "@/features/onboarding/state";
-import { isoFromLocalInput } from "@/lib/dates";
+import { isoFromLocalInput, journeyRangeError } from "@/lib/dates";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 function readString(formData: FormData, key: string): string {
@@ -33,6 +41,9 @@ function dbMessage(error: { code?: string; message: string }): string {
   }
   if (error.message.includes("journey_user_mismatch")) {
     return "Esta jornada não pertence à sua conta.";
+  }
+  if (error.message.includes("journeys_end_after_start")) {
+    return "O fim não pode ser anterior ao início.";
   }
   return "Não foi possível salvar. Tente de novo.";
 }
@@ -66,54 +77,30 @@ export async function startJourneyAction(
     };
   }
 
-  const startedAt = isoFromLocalInput(parsed.data.startedAt);
-  if (!startedAt) {
-    return { status: "error", message: "Informe um início válido." };
-  }
-
   const supabase = await createServerSupabaseClient();
-  const open = await supabase
-    .from("journeys")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", session.userId)
-    .is("ended_at", null);
-
-  if (!canStartJourney(open.count ?? 0)) {
+  const timeZone = await loadProfileTimeZone(supabase, session.userId);
+  const startedAt = isoFromLocalInput(parsed.data.startedAt, timeZone);
+  if (!startedAt) {
     return {
       status: "error",
-      message: "Encerre a jornada atual antes de iniciar outra.",
+      message: "Informe um início válido.",
+      fieldErrors: { startedAt: "Informe um início válido." },
     };
   }
 
-  const inserted = await supabase
-    .from("journeys")
-    .insert({
-      user_id: session.userId,
-      vehicle_id: parsed.data.vehicleId,
-      started_at: startedAt,
-      kilometers: 0,
-    })
-    .select("id")
-    .single();
+  const started = await supabase.rpc("start_journey", {
+    p_vehicle_id: parsed.data.vehicleId,
+    p_platform_ids: parsed.data.platformIds,
+    p_started_at: startedAt,
+  });
 
-  if (inserted.error || !inserted.data) {
-    return { status: "error", message: dbMessage(inserted.error ?? { message: "" }) };
-  }
-
-  const links = await supabase.from("journey_platforms").insert(
-    parsed.data.platformIds.map((platformId) => ({
-      journey_id: inserted.data.id,
-      platform_id: platformId,
-    })),
-  );
-
-  if (links.error) {
-    await supabase
-      .from("journeys")
-      .update({ ended_at: startedAt, notes: "cancelada" })
-      .eq("id", inserted.data.id)
-      .eq("user_id", session.userId);
-    return { status: "error", message: "Não foi possível vincular os aplicativos." };
+  if (started.error || !started.data) {
+    const mapped = mapStartJourneyRpcError(started.error?.message ?? "");
+    return {
+      status: "error",
+      message: mapped.message,
+      fieldErrors: mapped.fieldErrors,
+    };
   }
 
   refresh();
@@ -141,12 +128,38 @@ export async function endJourneyAction(
   }
 
   const kilometers = parseKm(parsed.data.kilometers);
-  const endedAt = isoFromLocalInput(parsed.data.endedAt);
+  const supabase = await createServerSupabaseClient();
+  const timeZone = await loadProfileTimeZone(supabase, session.userId);
+  const endedAt = isoFromLocalInput(parsed.data.endedAt, timeZone);
   if (kilometers === null || !endedAt) {
-    return { status: "error", message: "Informe km e horário de fim válidos." };
+    return {
+      status: "error",
+      message: "Informe km e horário de fim válidos.",
+      fieldErrors: {
+        ...(kilometers === null ? { kilometers: "Informe os km." } : {}),
+        ...(!endedAt ? { endedAt: "Informe um fim válido." } : {}),
+      },
+    };
   }
 
-  const supabase = await createServerSupabaseClient();
+  const journey = await requireOwnedJourney(
+    supabase,
+    session.userId,
+    parsed.data.journeyId,
+  );
+  if (!journey || journey.ended_at) {
+    return { status: "error", message: "Esta jornada não está aberta na sua conta." };
+  }
+
+  const rangeError = journeyRangeError(journey.started_at, endedAt);
+  if (rangeError) {
+    return {
+      status: "error",
+      message: rangeError,
+      fieldErrors: { endedAt: rangeError },
+    };
+  }
+
   const updated = await supabase
     .from("journeys")
     .update({
@@ -188,13 +201,32 @@ export async function editJourneyAction(
   }
 
   const kilometers = parseKm(parsed.data.kilometers);
-  const startedAt = isoFromLocalInput(parsed.data.startedAt);
-  const endedAt = isoFromLocalInput(parsed.data.endedAt);
+  const supabase = await createServerSupabaseClient();
+  const timeZone = await loadProfileTimeZone(supabase, session.userId);
+  const startedAt = isoFromLocalInput(parsed.data.startedAt, timeZone);
+  const endedAt = isoFromLocalInput(parsed.data.endedAt, timeZone);
   if (kilometers === null || !startedAt || !endedAt) {
     return { status: "error", message: "Informe horários e km válidos." };
   }
 
-  const supabase = await createServerSupabaseClient();
+  const owned = await requireOwnedJourney(
+    supabase,
+    session.userId,
+    parsed.data.journeyId,
+  );
+  if (!owned) {
+    return { status: "error", message: "Esta jornada não pertence à sua conta." };
+  }
+
+  const rangeError = journeyRangeError(startedAt, endedAt);
+  if (rangeError) {
+    return {
+      status: "error",
+      message: rangeError,
+      fieldErrors: { endedAt: rangeError, startedAt: rangeError },
+    };
+  }
+
   const updated = await supabase
     .from("journeys")
     .update({
@@ -236,12 +268,40 @@ export async function saveRevenueAction(
   }
 
   const amountCents = parseRevenueCents(parsed.data.amount);
-  const occurredAt = isoFromLocalInput(parsed.data.occurredAt);
+  const supabase = await createServerSupabaseClient();
+  const timeZone = await loadProfileTimeZone(supabase, session.userId);
+  const occurredAt = isoFromLocalInput(parsed.data.occurredAt, timeZone);
   if (amountCents === null || !occurredAt) {
     return { status: "error", message: "Informe um valor e uma data válidos." };
   }
 
+  if (!(await requireActivePlatform(supabase, parsed.data.platformId))) {
+    return {
+      status: "error",
+      message: "Selecione um aplicativo válido.",
+      fieldErrors: { platformId: "Selecione um aplicativo válido." },
+    };
+  }
+
   const journeyId = parsed.data.journeyId || null;
+  if (journeyId) {
+    const journey = await requireOwnedJourney(supabase, session.userId, journeyId);
+    if (!journey) {
+      return {
+        status: "error",
+        message: "Esta jornada não pertence à sua conta.",
+        fieldErrors: { journeyId: "Esta jornada não pertence à sua conta." },
+      };
+    }
+    if (!(await requireJourneyPlatform(supabase, journeyId, parsed.data.platformId))) {
+      return {
+        status: "error",
+        message: "O aplicativo não está nesta jornada.",
+        fieldErrors: { platformId: "O aplicativo não está nesta jornada." },
+      };
+    }
+  }
+
   const payload = {
     user_id: session.userId,
     amount_cents: amountCents,
@@ -251,8 +311,11 @@ export async function saveRevenueAction(
     notes: parsed.data.notes?.trim() || null,
   };
 
-  const supabase = await createServerSupabaseClient();
   const id = readString(formData, "id");
+  if (id && !entryIdSchema.safeParse(id).success) {
+    return { status: "error", message: "Lançamento inválido." };
+  }
+
   const result = id
     ? await supabase
         .from("revenues")
@@ -299,26 +362,69 @@ export async function saveExpenseAction(
     return { status: "error", message: money.message };
   }
 
-  const occurredAt = isoFromLocalInput(parsed.data.occurredAt);
+  const supabase = await createServerSupabaseClient();
+  const timeZone = await loadProfileTimeZone(supabase, session.userId);
+  const occurredAt = isoFromLocalInput(parsed.data.occurredAt, timeZone);
   if (!occurredAt) {
     return { status: "error", message: "Informe uma data válida." };
+  }
+
+  const platformId = parsed.data.platformId || null;
+  const journeyId = parsed.data.journeyId || null;
+  const vehicleId = parsed.data.vehicleId || null;
+
+  if (platformId && !(await requireActivePlatform(supabase, platformId))) {
+    return {
+      status: "error",
+      message: "Selecione um aplicativo válido.",
+      fieldErrors: { platformId: "Selecione um aplicativo válido." },
+    };
+  }
+
+  if (vehicleId && !(await requireOwnedVehicle(supabase, session.userId, vehicleId))) {
+    return {
+      status: "error",
+      message: "Selecione um veículo da sua conta.",
+      fieldErrors: { vehicleId: "Este veículo não pertence à sua conta." },
+    };
+  }
+
+  if (journeyId) {
+    const journey = await requireOwnedJourney(supabase, session.userId, journeyId);
+    if (!journey) {
+      return {
+        status: "error",
+        message: "Esta jornada não pertence à sua conta.",
+        fieldErrors: { journeyId: "Esta jornada não pertence à sua conta." },
+      };
+    }
+    if (platformId && !(await requireJourneyPlatform(supabase, journeyId, platformId))) {
+      return {
+        status: "error",
+        message: "O aplicativo não está nesta jornada.",
+        fieldErrors: { platformId: "O aplicativo não está nesta jornada." },
+      };
+    }
   }
 
   const payload = {
     user_id: session.userId,
     amount_cents: money.amountCents,
     category: parsed.data.category,
-    platform_id: parsed.data.platformId || null,
-    journey_id: parsed.data.journeyId || null,
-    vehicle_id: parsed.data.vehicleId || null,
+    platform_id: platformId,
+    journey_id: journeyId,
+    vehicle_id: vehicleId,
     liters: money.liters,
     price_per_liter: money.pricePerLiter,
     occurred_at: occurredAt,
     notes: parsed.data.notes?.trim() || null,
   };
 
-  const supabase = await createServerSupabaseClient();
   const id = readString(formData, "id");
+  if (id && !entryIdSchema.safeParse(id).success) {
+    return { status: "error", message: "Lançamento inválido." };
+  }
+
   const result = id
     ? await supabase
         .from("expenses")
@@ -338,6 +444,9 @@ export async function saveExpenseAction(
 export async function deleteRevenueAction(formData: FormData): Promise<void> {
   const session = await requireAuthSession();
   const id = readString(formData, "id");
+  if (!entryIdSchema.safeParse(id).success) {
+    return;
+  }
   const supabase = await createServerSupabaseClient();
   await supabase
     .from("revenues")
@@ -350,6 +459,9 @@ export async function deleteRevenueAction(formData: FormData): Promise<void> {
 export async function deleteExpenseAction(formData: FormData): Promise<void> {
   const session = await requireAuthSession();
   const id = readString(formData, "id");
+  if (!entryIdSchema.safeParse(id).success) {
+    return;
+  }
   const supabase = await createServerSupabaseClient();
   await supabase
     .from("expenses")

@@ -168,6 +168,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
         vehicles={workspace.vehicles}
+        warning={filters.message}
       />
 
       {filtered.journeys.length === 0 &&

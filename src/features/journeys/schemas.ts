@@ -26,33 +26,41 @@ export const EXPENSE_CATEGORY_LABELS: Record<
   outras: "Outras",
 };
 
+export const requiredUuid = (message: string) => z.string().uuid(message);
+
+export const optionalFormUuid = (message: string) =>
+  z.preprocess(
+    (value) => (value === undefined || value === null ? "" : value),
+    z.union([z.literal(""), requiredUuid(message)]),
+  );
+
 export const startJourneySchema = z.object({
-  vehicleId: z.string().uuid("Selecione o veículo."),
+  vehicleId: requiredUuid("Selecione o veículo."),
   platformIds: z
-    .array(z.string().uuid())
+    .array(requiredUuid("Selecione um aplicativo válido."))
     .min(1, "Selecione pelo menos um aplicativo."),
   startedAt: z.string().min(1, "Informe o início."),
 });
 
 export const endJourneySchema = z.object({
-  journeyId: z.string().uuid(),
+  journeyId: requiredUuid("Jornada inválida."),
   kilometers: z.string().min(1, "Informe os km."),
   notes: z.string().optional(),
   endedAt: z.string().min(1, "Informe o fim."),
 });
 
 export const editJourneySchema = z.object({
-  journeyId: z.string().uuid(),
-  startedAt: z.string().min(1),
-  endedAt: z.string().min(1),
-  kilometers: z.string().min(1),
+  journeyId: requiredUuid("Jornada inválida."),
+  startedAt: z.string().min(1, "Informe o início."),
+  endedAt: z.string().min(1, "Informe o fim."),
+  kilometers: z.string().min(1, "Informe os km."),
   notes: z.string().optional(),
 });
 
 export const revenueSchema = z.object({
   amount: z.string().min(1, "Informe o valor."),
-  platformId: z.string().uuid("Selecione o aplicativo."),
-  journeyId: z.string().uuid().optional().or(z.literal("")),
+  platformId: requiredUuid("Selecione o aplicativo."),
+  journeyId: optionalFormUuid("Jornada inválida."),
   occurredAt: z.string().min(1, "Informe a data."),
   notes: z.string().optional(),
 });
@@ -60,14 +68,17 @@ export const revenueSchema = z.object({
 export const expenseSchema = z.object({
   amount: z.string().optional(),
   category: z.enum(EXPENSE_CATEGORIES),
-  platformId: z.string().optional(),
-  journeyId: z.string().optional(),
-  vehicleId: z.string().optional(),
+  platformId: optionalFormUuid("Aplicativo inválido."),
+  journeyId: optionalFormUuid("Jornada inválida."),
+  vehicleId: optionalFormUuid("Veículo inválido."),
   liters: z.string().optional(),
   pricePerLiter: z.string().optional(),
   occurredAt: z.string().min(1, "Informe a data."),
   notes: z.string().optional(),
 });
+
+export const entryIdSchema = requiredUuid("Lançamento inválido.");
+export const journeyIdParamSchema = requiredUuid("Jornada inválida.");
 
 export function parseKm(value: string): number | null {
   const parsed = parseDecimalInput(value);
