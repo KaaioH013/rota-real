@@ -1,0 +1,50 @@
+# Memória do projeto
+
+## Decisões confirmadas
+
+- O produto será SaaS/PWA, não um APK isolado.
+- O MVP terá lançamento manual de dados.
+- O sistema separará Uber, 99, inDrive, particular e outros.
+- O usuário poderá iniciar e encerrar jornadas.
+- Uma jornada pode ter várias plataformas simultâneas (ex.: Uber e 99).
+- O tempo inicial será tempo de jornada registrado, não tempo online real.
+- Lucro principal é o lucro total da jornada; sem ganho por hora por aplicativo no MVP.
+- O produto usará `csaanalytics.com.br`.
+- Subdomínio recomendado: `rotareal.csaanalytics.com.br`.
+- O produto deverá evoluir para app Android standalone e Android Companion.
+- Leitura de tela e GPS em segundo plano ficam fora do MVP.
+
+## Contexto de negócio
+
+- Referência de mercado: Rydex.
+- Rydex possui leitura de corridas, cálculo por km/hora, GPS, Street View, radar e comunidade.
+- A estratégia inicial é validar um núcleo financeiro simples antes de tentar reproduzir esses recursos.
+
+## Fundação (Fase 0)
+
+- Stack inicial: Next.js 16 (App Router), React 19, TypeScript estrito, Tailwind CSS 4.
+- Validação com Zod 4; clientes Supabase via `@supabase/ssr` sem chaves no repositório.
+- Acesso a dados: Supabase Auth, Supabase Client, SQL migrations, RLS e tipos gerados. Sem Prisma e sem Drizzle neste momento.
+- Regras de negócio ficam em funções e serviços próprios.
+- Chave pública: `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `NEXT_PUBLIC_SUPABASE_ANON_KEY` só como fallback legado.
+- Secret e `service_role` nunca no navegador; não inventar chaves reais; não logar valores de chave.
+- CI local/GitHub Actions: lint, testes e build.
+
+## Decisões ainda abertas
+
+- Nome final e identidade visual.
+- Modelo de cobrança.
+- Provedor de pagamentos.
+- Necessidade de plano gratuito.
+- Custo exato de manutenção/depreciação.
+- Uso de GPS e Android Companion.
+
+## Não esquecer
+
+- Não usar floats para dinheiro.
+- Não chamar tempo de jornada de “tempo online real”.
+- Não colocar leitura de tela no MVP.
+- Não misturar regras de cálculo dentro dos componentes visuais.
+- Isolar dados por usuário com RLS e validação no servidor.
+- Perfil criado por trigger em `auth.users`; onboarding persiste nome, plataformas e veículo.
+

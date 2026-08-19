@@ -1,0 +1,305 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type Database = {
+  __InternalSupabase: {
+    PostgrestVersion: "14.15";
+  };
+  public: {
+    Tables: {
+      expenses: {
+        Row: {
+          amount_cents: number;
+          category: string;
+          created_at: string;
+          id: string;
+          journey_id: string | null;
+          liters: number | null;
+          notes: string | null;
+          occurred_at: string;
+          platform_id: string | null;
+          price_per_liter: number | null;
+          updated_at: string;
+          user_id: string;
+          vehicle_id: string | null;
+        };
+        Insert: {
+          amount_cents: number;
+          category: string;
+          created_at?: string;
+          id?: string;
+          journey_id?: string | null;
+          liters?: number | null;
+          notes?: string | null;
+          occurred_at: string;
+          platform_id?: string | null;
+          price_per_liter?: number | null;
+          updated_at?: string;
+          user_id: string;
+          vehicle_id?: string | null;
+        };
+        Update: {
+          amount_cents?: number;
+          category?: string;
+          created_at?: string;
+          id?: string;
+          journey_id?: string | null;
+          liters?: number | null;
+          notes?: string | null;
+          occurred_at?: string;
+          platform_id?: string | null;
+          price_per_liter?: number | null;
+          updated_at?: string;
+          user_id?: string;
+          vehicle_id?: string | null;
+        };
+        Relationships: [];
+      };
+      journey_platforms: {
+        Row: {
+          created_at: string;
+          id: string;
+          journey_id: string;
+          platform_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          journey_id: string;
+          platform_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          journey_id?: string;
+          platform_id?: string;
+        };
+        Relationships: [];
+      };
+      journeys: {
+        Row: {
+          created_at: string;
+          ended_at: string | null;
+          id: string;
+          kilometers: number;
+          notes: string | null;
+          started_at: string;
+          updated_at: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          ended_at?: string | null;
+          id?: string;
+          kilometers?: number;
+          notes?: string | null;
+          started_at: string;
+          updated_at?: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ended_at?: string | null;
+          id?: string;
+          kilometers?: number;
+          notes?: string | null;
+          started_at?: string;
+          updated_at?: string;
+          user_id?: string;
+          vehicle_id?: string;
+        };
+        Relationships: [];
+      };
+      platforms: {
+        Row: {
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          name: string;
+          slug: string;
+        };
+        Insert: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name: string;
+          slug: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          name?: string;
+          slug?: string;
+        };
+        Relationships: [];
+      };
+      profiles: {
+        Row: {
+          created_at: string;
+          full_name: string;
+          id: string;
+          timezone: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          full_name?: string;
+          id: string;
+          timezone?: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          full_name?: string;
+          id?: string;
+          timezone?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      revenues: {
+        Row: {
+          amount_cents: number;
+          created_at: string;
+          id: string;
+          journey_id: string | null;
+          notes: string | null;
+          occurred_at: string;
+          platform_id: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          amount_cents: number;
+          created_at?: string;
+          id?: string;
+          journey_id?: string | null;
+          notes?: string | null;
+          occurred_at: string;
+          platform_id: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          amount_cents?: number;
+          created_at?: string;
+          id?: string;
+          journey_id?: string | null;
+          notes?: string | null;
+          occurred_at?: string;
+          platform_id?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
+      user_platforms: {
+        Row: {
+          created_at: string;
+          is_active: boolean;
+          platform_id: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          is_active?: boolean;
+          platform_id: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          is_active?: boolean;
+          platform_id?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "user_platforms_platform_id_fkey";
+            columns: ["platform_id"];
+            isOneToOne: false;
+            referencedRelation: "platforms";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      vehicles: {
+        Row: {
+          average_consumption: number | null;
+          created_at: string;
+          fuel_price: number | null;
+          fuel_type: Database["public"]["Enums"]["fuel_type"];
+          id: string;
+          is_active: boolean;
+          is_primary: boolean;
+          maintenance_cost_per_km: number;
+          model: string;
+          name: string;
+          updated_at: string;
+          user_id: string;
+          year: number | null;
+        };
+        Insert: {
+          average_consumption?: number | null;
+          created_at?: string;
+          fuel_price?: number | null;
+          fuel_type: Database["public"]["Enums"]["fuel_type"];
+          id?: string;
+          is_active?: boolean;
+          is_primary?: boolean;
+          maintenance_cost_per_km?: number;
+          model: string;
+          name: string;
+          updated_at?: string;
+          user_id: string;
+          year?: number | null;
+        };
+        Update: {
+          average_consumption?: number | null;
+          created_at?: string;
+          fuel_price?: number | null;
+          fuel_type?: Database["public"]["Enums"]["fuel_type"];
+          id?: string;
+          is_active?: boolean;
+          is_primary?: boolean;
+          maintenance_cost_per_km?: number;
+          model?: string;
+          name?: string;
+          updated_at?: string;
+          user_id?: string;
+          year?: number | null;
+        };
+        Relationships: [];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      [_ in never]: never;
+    };
+    Enums: {
+      fuel_type: "gasoline" | "ethanol" | "flex" | "diesel" | "gnv" | "other";
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+export type FuelType = Database["public"]["Enums"]["fuel_type"];
+export type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
+export type PlatformRow = Database["public"]["Tables"]["platforms"]["Row"];
+export type VehicleRow = Database["public"]["Tables"]["vehicles"]["Row"];
+export type JourneyRow = Database["public"]["Tables"]["journeys"]["Row"];
+export type RevenueRow = Database["public"]["Tables"]["revenues"]["Row"];
+export type ExpenseRow = Database["public"]["Tables"]["expenses"]["Row"];
+export type UserPlatformRow =
+  Database["public"]["Tables"]["user_platforms"]["Row"];

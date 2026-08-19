@@ -1,0 +1,68 @@
+# Arquitetura
+
+## Direção
+
+Construir um SaaS web/PWA modular. O backend deve ser independente da interface para permitir futuramente um app Android completo e um Android Companion.
+
+## Stack recomendada
+
+- Next.js com App Router.
+- React e TypeScript.
+- Tailwind CSS e shadcn/ui.
+- Supabase Auth.
+- PostgreSQL via Supabase.
+- Sem Prisma e sem Drizzle neste momento; persistência via Supabase Client, SQL migrations, RLS e tipos gerados.
+- Zod para validação compartilhada.
+- React Hook Form para formulários.
+- Recharts para gráficos.
+- Vitest para testes unitários.
+- Playwright para fluxos críticos.
+- PWA com manifest e service worker.
+- Vercel para deploy inicial.
+
+## Módulos
+
+```text
+src/
+  app/                 rotas e páginas
+  components/          componentes visuais reutilizáveis
+  features/auth/       autenticação
+  features/dashboard/  indicadores
+  features/journeys/   jornadas com múltiplas plataformas
+  features/finance/    cálculos de lucro
+  features/revenues/   receitas
+  features/expenses/   despesas
+  features/vehicles/   veículos
+  features/reports/    relatórios
+  features/settings/   configurações
+  lib/                 banco, auth, validações e utilitários
+  server/              ações e serviços de domínio
+  types/               tipos compartilhados
+```
+
+## Regras de arquitetura
+
+- Componentes de UI não calculam regras financeiras diretamente.
+- Cálculos ficam em funções puras testáveis.
+- Toda entrada externa é validada com Zod.
+- Toda query é filtrada pelo `user_id` no servidor e protegida por RLS.
+- Valores monetários devem usar centavos inteiros ou `numeric`, nunca `float`.
+- Datas devem ser armazenadas em UTC e exibidas no fuso do usuário.
+- Exclusão física deve ser evitada para lançamentos financeiros; preferir arquivamento.
+- Nenhum segredo pode ir para o frontend.
+
+## Evolução para Android
+
+```text
+PWA/SaaS atual
+        ↓
+API autenticada
+        ↓
+Android Companion futuro
+        ├── GPS em segundo plano
+        ├── sessões de jornada
+        └── leitura de tela, se validada
+```
+
+O SaaS puro não deve prometer leitura de tela nem GPS confiável em segundo plano. Essas funções exigirão um componente Android separado.
+

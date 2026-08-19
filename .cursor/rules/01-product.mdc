@@ -1,0 +1,14 @@
+---
+description: Regras de produto e UX
+alwaysApply: true
+---
+
+- Priorize uso em celular.
+- Formulários devem exigir o mínimo possível de digitação.
+- Mostre estados de carregamento, vazio, erro e sucesso.
+- Nunca exiba `Infinity`, `NaN` ou valores sem unidade.
+- Indicadores sem dados devem mostrar “—”.
+- Explique como cada indicador foi calculado quando houver espaço.
+- Use “tempo de turno” no MVP; não chamar de “tempo online real”.
+- Não usar linguagem que prometa integração automática ainda inexistente.
+

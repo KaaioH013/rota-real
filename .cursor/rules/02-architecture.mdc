@@ -1,0 +1,15 @@
+---
+description: Regras de arquitetura
+alwaysApply: true
+---
+
+- Regras de domínio ficam fora dos componentes de UI.
+- Cálculos financeiros devem ser funções puras e testáveis.
+- Toda entrada externa deve ser validada com Zod.
+- Toda operação de banco deve respeitar `user_id`.
+- Datas são armazenadas em UTC e exibidas no fuso do usuário.
+- Prefira arquivamento a exclusão física de lançamentos financeiros.
+- Não usar Prisma nem Drizzle neste momento; persistir com Supabase Client, SQL e RLS.
+- Não misturar Prisma e Drizzle.
+- Não criar camada de abstração sem necessidade concreta.
+

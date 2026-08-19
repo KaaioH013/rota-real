@@ -1,0 +1,12 @@
+---
+description: Regras centrais do Rota Real
+alwaysApply: true
+---
+
+- O produto é um SaaS/PWA mobile-first para gestão financeira de motoristas.
+- O MVP não possui leitura de tela, GPS em segundo plano, integração com Uber ou app nativo.
+- Preserve as decisões de `MEMORY.md`.
+- Não implemente funcionalidades fora do escopo sem explicar o impacto.
+- Use TypeScript estrito, validação com Zod e valores monetários em centavos inteiros.
+- Dados de negócio devem ser isolados por usuário no servidor e no banco.
+

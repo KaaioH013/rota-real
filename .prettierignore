@@ -1,0 +1,10 @@
+.next
+out
+build
+coverage
+node_modules
+tmp-next
+package-lock.json
+next-env.d.ts
+*.ico
+*.svg
