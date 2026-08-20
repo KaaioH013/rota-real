@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
+import { PwaRegister } from "@/components/pwa-register";
 import "./globals.css";
 
 const appSans = Inter({
@@ -25,9 +26,26 @@ export const metadata: Metadata = {
   },
   description:
     "Gestão financeira para motoristas de aplicativo: jornadas, faturamento, km, despesas e lucro real.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Rota Real",
+    statusBarStyle: "default",
+  },
   icons: {
-    icon: [{ url: "/brand/rota-real-icon.png", type: "image/png" }],
-    apple: [{ url: "/brand/rota-real-icon.png", type: "image/png" }],
+    icon: [
+      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
+      { url: "/brand/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/brand/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
   openGraph: {
     type: "website",
@@ -51,6 +69,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#00875A",
   colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -59,8 +80,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${appSans.variable} ${appMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-brand-fog text-brand-ink">
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-brand-fog text-brand-ink">
         {children}
+        <PwaRegister />
       </body>
     </html>
   );

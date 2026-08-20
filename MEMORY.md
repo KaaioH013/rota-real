@@ -31,6 +31,7 @@
 - CI local/GitHub Actions: lint, testes e build.
 - URL pública dos e-mails de Auth: `NEXT_PUBLIC_SITE_URL`. Produção: `https://rotareal.csaanalytics.com.br`. Alias Vercel (`https://rota-real.vercel.app`) é só fallback técnico. Não usar `VERCEL_URL` como destino de `redirectTo`.
 - Receitas e despesas usam soft-delete (`deleted_at`); onboarding/conta gravam via RPC `save_workspace` atômica.
+- PWA instalável: manifest + ícones em `public/brand`, SW nativo sem cache de dados/sessão; offline só com página genérica `/offline`.
 
 ## Decisões ainda abertas
 

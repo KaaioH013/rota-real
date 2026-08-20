@@ -33,7 +33,7 @@ export function AppShell({ title, description, children }: AppShellProps) {
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-xl flex-1 flex-col">
-      <header className="border-b border-brand-mint bg-white px-4 pb-4 pt-5">
+      <header className="border-b border-brand-mint bg-white px-4 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <RotaRealLogo href="/app" variant="full" />
         <h1 className="mt-4 text-2xl font-semibold tracking-tight text-brand-ink">
           {title}
@@ -44,12 +44,12 @@ export function AppShell({ title, description, children }: AppShellProps) {
           </p>
         ) : null}
       </header>
-      <main className="flex flex-1 flex-col gap-4 px-4 py-5 pb-24">
+      <main className="flex flex-1 flex-col gap-4 px-4 py-5 pb-[calc(6rem+env(safe-area-inset-bottom))]">
         {children}
       </main>
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 border-t border-brand-mint bg-white/95 backdrop-blur-sm"
+        className="fixed inset-x-0 bottom-0 border-t border-brand-mint bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm"
       >
         <ul className="mx-auto grid max-w-xl grid-cols-5">
           {NAV.map((item) => {

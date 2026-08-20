@@ -17,7 +17,10 @@ Construir um SaaS web/PWA modular. O backend deve ser independente da interface 
 - Recharts para gráficos.
 - Vitest para testes unitários.
 - Playwright para fluxos críticos.
-- PWA com manifest e service worker.
+- PWA com `manifest.webmanifest` e service worker nativo mínimo (`public/sw.js`), sem `next-pwa`.
+- Service worker: cache só de assets estáticos versionados e da página `/offline` genérica. Não cacheia `/app`, auth, APIs nem HTML com sessão/dados financeiros.
+- Registro do SW apenas em produção; atualização detectável sem `skipWaiting` automático (não força reload no meio de formulário/jornada).
+- Offline limitado: mensagem clara de indisponibilidade; sem lançamentos offline.
 - Vercel para deploy inicial.
 - `NEXT_PUBLIC_SITE_URL` é a URL pública explícita (e-mails de Auth). Não usar `VERCEL_URL`.
 

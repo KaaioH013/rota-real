@@ -312,6 +312,28 @@ Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. N�
 
 ---
 
+## 18A. Como instalar no celular
+
+Você pode usar o Rota Real como um app na tela inicial (PWA). Os dados continuam na nuvem; **não** há modo offline para lançar corridas.
+
+### Android
+
+1. Abra o site no **Chrome**.
+2. No menu, escolha **Instalar app** ou **Adicionar à tela inicial**.
+3. Confirme. O ícone **Rota Real** abre direto a área logada.
+
+### iPhone
+
+1. Abra o site no **Safari**.
+2. Toque em **Compartilhar** → **Adicionar à Tela de Início**.
+3. Confirme. Use o Safari para instalar; outros navegadores no iPhone podem não oferecer o mesmo fluxo.
+
+Se ficar sem internet, aparece só um aviso para reconectar — sem números antigos na tela.
+
+> O PDF `docs/manual-usuario.pdf` ainda não inclui esta seção; regenerar o PDF depois, se for distribuir o manual impresso.
+
+---
+
 ## 19. Limitações atuais
 
 - Lançamentos são **manuais**.
@@ -321,6 +343,7 @@ Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. N�
 - O tempo registrado é **tempo de jornada**, não “tempo online real” do aplicativo.
 - Não há pagamento, plano pago, fórum, radar nem aplicativo nativo neste MVP.
 - O ganho por hora de uma jornada muito curta fica alto, porque o cálculo é lucro ÷ horas.
+- **Não** há lançamentos offline; a PWA prioriza dados atualizados.
 
 ---
 

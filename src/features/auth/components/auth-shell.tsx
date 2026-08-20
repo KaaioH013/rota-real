@@ -10,7 +10,7 @@ type AuthShellProps = {
 export function AuthShell({ title, description, children }: AuthShellProps) {
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <header className="border-b border-brand-mint bg-white">
+      <header className="border-b border-brand-mint bg-white pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-xl items-center px-4 py-4">
           <RotaRealLogo href="/" variant="full" priority />
         </div>

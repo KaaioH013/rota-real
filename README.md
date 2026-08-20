@@ -47,4 +47,21 @@ Comandos:
 
 Rotas da Fase 1A: `/entrar`, `/cadastro`, `/recuperar-senha`, `/conta` e `/app`.
 
+## Instalar no celular (PWA)
+
+### Android (Chrome)
+
+1. Abra https://rotareal.csaanalytics.com.br no Chrome.
+2. Entre na conta (opcional antes de instalar).
+3. No menu do Chrome, toque em **Instalar app** ou **Adicionar à tela inicial**.
+4. Confirme. O atalho abre em `standalone` em `/app`.
+
+### iPhone (Safari)
+
+1. Abra https://rotareal.csaanalytics.com.br no Safari.
+2. Toque em **Compartilhar** → **Adicionar à Tela de Início**.
+3. Confirme o nome **Rota Real**. O ícone usa o monograma oficial.
+
+**Offline:** sem internet o app mostra uma página genérica pedindo reconexão. Lançamentos não são salvos offline (de propósito, para não mostrar dados financeiros desatualizados).
+
 Sem `.env.local` válido, os formulários validam mas não chamam o Auth real.
