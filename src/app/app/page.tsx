@@ -152,7 +152,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         platformId={filters.platformId}
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
-        vehicles={workspace.vehicles}
+        vehicles={period.vehicles}
         warning={filters.message}
       />
 

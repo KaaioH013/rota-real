@@ -297,6 +297,40 @@ export type Database = {
         Args: { p_id: string };
         Returns: undefined;
       };
+      create_vehicle: {
+        Args: {
+          p_average_consumption: number | null;
+          p_fuel_price: number | null;
+          p_fuel_type: Database["public"]["Enums"]["fuel_type"];
+          p_maintenance_cost_per_km: number;
+          p_make_primary?: boolean;
+          p_model: string;
+          p_name: string;
+          p_year: number | null;
+        };
+        Returns: Database["public"]["Tables"]["vehicles"]["Row"];
+      };
+      update_vehicle: {
+        Args: {
+          p_average_consumption: number | null;
+          p_fuel_price: number | null;
+          p_fuel_type: Database["public"]["Enums"]["fuel_type"];
+          p_id: string;
+          p_maintenance_cost_per_km: number;
+          p_model: string;
+          p_name: string;
+          p_year: number | null;
+        };
+        Returns: Database["public"]["Tables"]["vehicles"]["Row"];
+      };
+      set_primary_vehicle: {
+        Args: { p_id: string };
+        Returns: Database["public"]["Tables"]["vehicles"]["Row"];
+      };
+      archive_vehicle: {
+        Args: { p_id: string; p_new_primary_id?: string | null };
+        Returns: Database["public"]["Tables"]["vehicles"]["Row"];
+      };
       save_workspace: {
         Args: {
           p_average_consumption: number | null;

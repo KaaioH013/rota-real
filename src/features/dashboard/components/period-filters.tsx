@@ -170,6 +170,8 @@ export function PeriodFilters({
                 {vehicles.map((vehicle) => (
                   <option key={vehicle.id} value={vehicle.id}>
                     {vehicle.name}
+                    {vehicle.is_primary ? " (principal)" : ""}
+                    {!vehicle.is_active ? " (arquivado)" : ""}
                   </option>
                 ))}
               </select>

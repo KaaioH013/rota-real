@@ -102,7 +102,7 @@ export default async function ReportPage({ searchParams }: PageProps) {
         platformId={filters.platformId}
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
-        vehicles={workspace.vehicles}
+        vehicles={period.vehicles}
         warning={filters.message}
       />
       {period.errors.length > 0 ? (

@@ -12,6 +12,7 @@ import { DeleteEntryButton } from "@/features/journeys/components/entry-forms";
 import { loadJourneyById } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS, journeyIdParamSchema } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
+import { loadVehicleById } from "@/features/vehicles/queries";
 import { formatDateTime, resolveProfileTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
@@ -32,15 +33,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
   }
 
   const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
-  const vehicle = workspace.vehicles.find(
-    (item) => item.id === detail.journey.vehicle_id,
-  );
+  const vehicleRow =
+    workspace.vehicles.find((item) => item.id === detail.journey.vehicle_id) ??
+    (await loadVehicleById(detail.journey.vehicle_id));
   const totals = summarizeJourney({
     startedAt: detail.journey.started_at,
     endedAt: detail.journey.ended_at,
     nowIso: new Date().toISOString(),
     kilometers: Number(detail.journey.kilometers),
-    maintenanceCostPerKm: Number(vehicle?.maintenance_cost_per_km ?? 0),
+    maintenanceCostPerKm: Number(vehicleRow?.maintenance_cost_per_km ?? 0),
     revenues: detail.revenues.map((row) => ({
       platformId: row.platform_id,
       amountCents: row.amount_cents,
@@ -89,7 +90,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-brand-muted">Veículo</dt>
-            <dd>{vehicle?.name ?? "—"}</dd>
+            <dd>{vehicleRow?.name ?? "—"}</dd>
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-brand-muted">Tempo de jornada</dt>

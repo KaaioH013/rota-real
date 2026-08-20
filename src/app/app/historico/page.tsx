@@ -95,7 +95,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
         platformId={filters.platformId}
         vehicleId={filters.vehicleId}
         platforms={workspace.platforms}
-        vehicles={workspace.vehicles}
+        vehicles={period.vehicles}
         warning={filters.message}
       />
       {period.errors.length > 0 ? (
