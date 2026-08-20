@@ -45,6 +45,14 @@ function dbMessage(error: { code?: string; message: string }): string {
   if (error.message.includes("journeys_end_after_start")) {
     return "O fim não pode ser anterior ao início.";
   }
+  if (
+    error.message.includes("archive_failed") ||
+    error.message.includes("archived_row_immutable") ||
+    error.message.includes("soft_delete_only") ||
+    error.message.includes("row-level security")
+  ) {
+    return "Não foi possível excluir este lançamento. Tente de novo.";
+  }
   return "Não foi possível salvar. Tente de novo.";
 }
 
@@ -443,34 +451,48 @@ export async function saveExpenseAction(
   return { status: "success", message: "Despesa salva." };
 }
 
-export async function deleteRevenueAction(formData: FormData): Promise<void> {
-  const session = await requireAuthSession();
+export async function deleteRevenueAction(
+  _previous: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  await requireAuthSession();
   const id = readString(formData, "id");
   if (!entryIdSchema.safeParse(id).success) {
-    return;
+    return {
+      status: "error",
+      message: "Não foi possível excluir este lançamento. Tente de novo.",
+    };
   }
+
   const supabase = await createServerSupabaseClient();
-  await supabase
-    .from("revenues")
-    .update({ deleted_at: new Date().toISOString() })
-    .eq("id", id)
-    .eq("user_id", session.userId)
-    .is("deleted_at", null);
+  const result = await supabase.rpc("archive_revenue", { p_id: id });
+  if (result.error) {
+    return { status: "error", message: dbMessage(result.error) };
+  }
+
   refresh();
+  return { status: "success", message: "Lançamento excluído." };
 }
 
-export async function deleteExpenseAction(formData: FormData): Promise<void> {
-  const session = await requireAuthSession();
+export async function deleteExpenseAction(
+  _previous: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  await requireAuthSession();
   const id = readString(formData, "id");
   if (!entryIdSchema.safeParse(id).success) {
-    return;
+    return {
+      status: "error",
+      message: "Não foi possível excluir este lançamento. Tente de novo.",
+    };
   }
+
   const supabase = await createServerSupabaseClient();
-  await supabase
-    .from("expenses")
-    .update({ deleted_at: new Date().toISOString() })
-    .eq("id", id)
-    .eq("user_id", session.userId)
-    .is("deleted_at", null);
+  const result = await supabase.rpc("archive_expense", { p_id: id });
+  if (result.error) {
+    return { status: "error", message: dbMessage(result.error) };
+  }
+
   refresh();
+  return { status: "success", message: "Lançamento excluído." };
 }

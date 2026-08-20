@@ -30,7 +30,7 @@
 - Secret e `service_role` nunca no navegador; não inventar chaves reais; não logar valores de chave.
 - CI local/GitHub Actions: lint, testes e build.
 - URL pública dos e-mails de Auth: `NEXT_PUBLIC_SITE_URL`. Produção: `https://rotareal.csaanalytics.com.br`. Alias Vercel (`https://rota-real.vercel.app`) é só fallback técnico. Não usar `VERCEL_URL` como destino de `redirectTo`.
-- Receitas e despesas usam soft-delete (`deleted_at`); o banco revoga DELETE/TRUNCATE autenticado e esconde arquivados no SELECT. Troca de senha exige AMR `recovery` (cookie auxiliar não autoriza sozinho). Onboarding/conta gravam via RPC `save_workspace` atômica; `journeys`/`expenses.vehicle_id` validam ownership no trigger.
+- Receitas e despesas usam soft-delete (`deleted_at`); SELECT autenticado esconde arquivados. Arquivar é via RPC `archive_revenue` / `archive_expense` (SECURITY DEFINER com checagem de `auth.uid()`), porque o Postgres aplica a policy SELECT também à nova linha do UPDATE. Troca de senha exige AMR `recovery`. Onboarding/conta via `save_workspace`; `vehicle_id` validado por trigger.
 - PWA instalável: manifest + ícones em `public/brand`, SW nativo sem cache de dados/sessão; offline só com página genérica `/offline`.
 
 ## Decisões ainda abertas

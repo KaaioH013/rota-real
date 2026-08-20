@@ -200,16 +200,24 @@ export function DeleteEntryButton({
   type: "revenue" | "expense";
 }) {
   const action = type === "revenue" ? deleteRevenueAction : deleteExpenseAction;
+  const [state, formAction, pending] = useActionState(action, idleFormState);
+
   return (
-    <form action={action}>
+    <form action={formAction} className="flex flex-col items-end gap-1">
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
-        className="text-sm font-medium text-red-700"
+        disabled={pending}
+        className="text-sm font-medium text-red-700 disabled:opacity-60"
         aria-label="Excluir lançamento"
       >
-        Excluir
+        {pending ? "Excluindo…" : "Excluir"}
       </button>
+      {state.status === "error" && state.message ? (
+        <p className="max-w-[12rem] text-right text-xs text-red-700" role="alert">
+          {state.message}
+        </p>
+      ) : null}
     </form>
   );
 }

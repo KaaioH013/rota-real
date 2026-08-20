@@ -289,6 +289,14 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      archive_expense: {
+        Args: { p_id: string };
+        Returns: undefined;
+      };
+      archive_revenue: {
+        Args: { p_id: string };
+        Returns: undefined;
+      };
       save_workspace: {
         Args: {
           p_average_consumption: number | null;
