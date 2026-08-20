@@ -3,9 +3,11 @@ import { AppShell } from "@/components/app-shell";
 import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
+import { MoneyValue } from "@/components/ui/money-value";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { Metric } from "@/features/dashboard/components/metric";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
+import { JourneyTimer } from "@/features/journeys/components/journey-timer";
 import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
 import { cn } from "@/lib/cn";
 import {
@@ -13,7 +15,6 @@ import {
   formatDuration,
   summarizePeriod,
 } from "@/features/finance/calc";
-import { JourneyTimer } from "@/features/journeys/components/journey-timer";
 import { getOpenJourney, loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -214,21 +215,22 @@ export default async function AppHomePage({ searchParams }: PageProps) {
           <Metric
             emphasize
             label="Lucro líquido"
-            value={formatCents(totals.netProfitCents)}
+            cents={totals.netProfitCents}
+            tone="auto"
             hint="Faturamento − (despesas de caixa + manutenção estimada)."
           />
 
           <div className="grid grid-cols-2 gap-3">
             <Metric
               label="Faturamento"
-              value={formatCents(totals.revenueCents)}
+              cents={totals.revenueCents}
+              tone="neutral"
               hint="Soma das receitas no período."
             />
             <Metric
               label="Custos"
-              value={formatCents(
-                totals.cashExpenseCents + totals.maintenanceCents,
-              )}
+              cents={totals.cashExpenseCents + totals.maintenanceCents}
+              tone="cost"
               hint="Caixa + manutenção estimada."
             />
             <Metric
@@ -241,12 +243,18 @@ export default async function AppHomePage({ searchParams }: PageProps) {
             />
             <Metric
               label="R$/km"
-              value={formatCents(totals.costPerKmCents)}
+              cents={
+                totals.costPerKmCents === null ? null : totals.costPerKmCents
+              }
+              tone="cost"
               hint="Despesas totais ÷ km. Sem km suficiente mostra —."
             />
             <Metric
               label="R$/hora"
-              value={formatCents(totals.netPerHourCents)}
+              cents={
+                totals.netPerHourCents === null ? null : totals.netPerHourCents
+              }
+              tone="auto"
               hint="Lucro ÷ tempo de jornada. Sem ganho por app."
             />
             <Metric
@@ -312,21 +320,23 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         {latest.length === 0 ? (
           <p className="text-sm text-brand-muted">Nenhum lançamento ainda.</p>
         ) : (
-          <ul className="divide-y divide-border">
+          <ul className="divide-y divide-border-strong">
             {latest.map((item) => (
               <li
                 key={item.id}
-                className="flex justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
+                className="flex items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
               >
-                <span className="text-brand-muted">{item.label}</span>
-                <span
-                  className={cn(
-                    "tabular-nums font-medium",
-                    item.cents < 0 ? "text-danger" : "text-brand-ink",
-                  )}
-                >
-                  {formatCents(item.cents)}
+                <span className="text-text-secondary">
+                  {item.label}
+                  <span className="sr-only">
+                    {item.cents < 0 ? " despesa" : " faturamento"}
+                  </span>
                 </span>
+                <MoneyValue
+                  cents={item.cents}
+                  tone={item.cents < 0 ? "cost" : "neutral"}
+                  size="sm"
+                />
               </li>
             ))}
           </ul>

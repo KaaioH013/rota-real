@@ -126,7 +126,8 @@ export default async function ReportPage({ searchParams }: PageProps) {
           <Metric
             emphasize
             label="Lucro líquido"
-            value={formatCents(totals.netProfitCents)}
+            cents={totals.netProfitCents}
+            tone="auto"
             hint="Faturamento − (caixa + manutenção estimada)."
           />
           <div className="grid grid-cols-2 gap-3">

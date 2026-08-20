@@ -340,7 +340,7 @@ export async function saveRevenueAction(
   }
 
   refresh();
-  return { status: "success", message: "Faturamento salvo." };
+  return { status: "success", message: "Faturamento salvo. Já entra no lucro do período." };
 }
 
 export async function saveExpenseAction(
@@ -450,7 +450,7 @@ export async function saveExpenseAction(
   }
 
   refresh();
-  return { status: "success", message: "Despesa salva." };
+  return { status: "success", message: "Despesa salva. Já reduz o lucro do período." };
 }
 
 export async function deleteRevenueAction(
@@ -473,7 +473,7 @@ export async function deleteRevenueAction(
   }
 
   refresh();
-  return { status: "success", message: "Lançamento excluído." };
+  return { status: "success", message: "Lançamento arquivado. Saiu dos totais e do CSV." };
 }
 
 export async function deleteExpenseAction(
@@ -496,5 +496,5 @@ export async function deleteExpenseAction(
   }
 
   refresh();
-  return { status: "success", message: "Lançamento excluído." };
+  return { status: "success", message: "Lançamento arquivado. Saiu dos totais e do CSV." };
 }

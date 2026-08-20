@@ -13,12 +13,17 @@ type EndJourneyFormProps = {
   journeyId: string;
   startedAt: string;
   timeZone: string;
+  /** Quando true, o submit fica na StickyActionBar via form=id. */
+  remoteSubmit?: boolean;
+  formId?: string;
 };
 
 export function EndJourneyForm({
   journeyId,
   startedAt,
   timeZone,
+  remoteSubmit = false,
+  formId = "end-journey-form",
 }: EndJourneyFormProps) {
   const [state, formAction, pending] = useActionState(
     endJourneyAction,
@@ -26,13 +31,26 @@ export function EndJourneyForm({
   );
 
   return (
-    <Card>
-      <form action={formAction} className="space-y-4">
-        {pending ? <StatusBanner tone="info">Encerrando…</StatusBanner> : null}
+    <Card id="encerrar" className="scroll-mt-24">
+      <form id={formId} action={formAction} className="space-y-4">
+        <h2 className="text-base font-semibold text-brand-ink">Encerrar jornada</h2>
+        <p className="text-sm leading-6 text-text-secondary">
+          Informe km e o horário de fim. Depois use o botão vermelho embaixo —
+          diferente de lançar faturamento.
+        </p>
+        {pending ? <StatusBanner tone="info">Encerrando jornada…</StatusBanner> : null}
         {state.status === "error" && state.message ? (
           <StatusBanner tone="error">{state.message}</StatusBanner>
         ) : null}
         <input type="hidden" name="journeyId" value={journeyId} />
+        <TextField
+          name="kilometers"
+          label="Quilômetros rodados"
+          inputMode="decimal"
+          required
+          error={state.fieldErrors?.kilometers}
+          hint="Obrigatório para custo por km e manutenção estimada."
+        />
         <TextField
           name="endedAt"
           label="Fim"
@@ -41,21 +59,21 @@ export function EndJourneyForm({
           required
           error={state.fieldErrors?.endedAt}
         />
-        <TextField
-          name="kilometers"
-          label="Quilômetros rodados"
-          inputMode="decimal"
-          required
-          error={state.fieldErrors?.kilometers}
-        />
         <TextField name="notes" label="Observações" />
-        <p className="text-xs text-text-tertiary">
+        <p className="text-xs text-text-secondary">
           Início registrado:{" "}
           {toDatetimeLocalValue(startedAt, timeZone).replace("T", " ")}
         </p>
-        <Button type="submit" disabled={pending} className="w-full sm:w-full">
-          Encerrar jornada
-        </Button>
+        {!remoteSubmit ? (
+          <Button
+            type="submit"
+            variant="danger"
+            disabled={pending}
+            className="w-full sm:w-full"
+          >
+            {pending ? "Encerrando…" : "Encerrar jornada"}
+          </Button>
+        ) : null}
       </form>
     </Card>
   );
@@ -118,7 +136,7 @@ export function EditJourneyForm({
           required
         />
         <TextField name="notes" label="Observações" defaultValue={notes ?? ""} />
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending} className="w-full sm:w-full">
           Salvar jornada
         </Button>
       </form>

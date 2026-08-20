@@ -15,7 +15,7 @@ type PeriodFiltersProps = {
 };
 
 const fieldClass =
-  "mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-base text-brand-ink outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20";
+  "mt-1.5 min-h-12 w-full rounded-xl border-2 border-border-strong bg-surface px-3 text-base text-brand-ink outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/35";
 
 export function PeriodFilters({
   action,

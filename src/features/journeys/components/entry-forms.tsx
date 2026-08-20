@@ -31,6 +31,24 @@ type SharedProps = {
   timeZone: string;
 };
 
+function StickySubmit({
+  pending,
+  label,
+  pendingLabel,
+}: {
+  pending: boolean;
+  label: string;
+  pendingLabel: string;
+}) {
+  return (
+    <div className="sticky bottom-[calc(var(--nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-20 -mx-1 border-t-2 border-border-strong bg-surface px-1 pt-3 pb-1 shadow-[0_-6px_12px_rgba(11,28,23,0.06)]">
+      <Button type="submit" disabled={pending} className="w-full sm:w-full">
+        {pending ? pendingLabel : label}
+      </Button>
+    </div>
+  );
+}
+
 export function RevenueForm(props: SharedProps) {
   const [state, formAction, pending] = useActionState(
     saveRevenueAction,
@@ -41,19 +59,22 @@ export function RevenueForm(props: SharedProps) {
     <Card>
       <form action={formAction} className="space-y-4">
         <h2 className="text-base font-semibold text-brand-ink">Faturamento</h2>
-        {pending ? <StatusBanner tone="info">Salvando…</StatusBanner> : null}
+        {pending ? <StatusBanner tone="info">Salvando faturamento…</StatusBanner> : null}
         {state.status === "error" && state.message ? (
           <StatusBanner tone="error">{state.message}</StatusBanner>
         ) : null}
         {state.status === "success" && state.message ? (
           <StatusBanner tone="success">{state.message}</StatusBanner>
         ) : null}
+
         <TextField
           name="amount"
           label="Valor (R$)"
           inputMode="decimal"
           required
+          autoComplete="off"
           error={state.fieldErrors?.amount}
+          hint="Campo principal — o que entrou neste app."
         />
         <SelectField
           name="platformId"
@@ -79,20 +100,31 @@ export function RevenueForm(props: SharedProps) {
             </option>
           ))}
         </SelectField>
-        <TextField
-          name="occurredAt"
-          label="Quando"
-          type="datetime-local"
-          defaultValue={toDatetimeLocalValue(
-            new Date().toISOString(),
-            props.timeZone,
-          )}
-          required
+
+        <details className="rounded-xl border border-border-strong bg-surface-subtle/60 px-3 py-2">
+          <summary className="min-h-11 cursor-pointer list-none py-2 text-sm font-semibold text-brand-ink">
+            Quando e observações
+          </summary>
+          <div className="space-y-4 pb-2 pt-1">
+            <TextField
+              name="occurredAt"
+              label="Quando"
+              type="datetime-local"
+              defaultValue={toDatetimeLocalValue(
+                new Date().toISOString(),
+                props.timeZone,
+              )}
+              required
+            />
+            <TextField name="notes" label="Observações" />
+          </div>
+        </details>
+
+        <StickySubmit
+          pending={pending}
+          label="Salvar faturamento"
+          pendingLabel="Salvando…"
         />
-        <TextField name="notes" label="Observações" />
-        <Button type="submit" disabled={pending}>
-          Salvar faturamento
-        </Button>
       </form>
     </Card>
   );
@@ -112,13 +144,23 @@ export function ExpenseForm({
     <Card>
       <form action={formAction} className="space-y-4">
         <h2 className="text-base font-semibold text-brand-ink">{title}</h2>
-        {pending ? <StatusBanner tone="info">Salvando…</StatusBanner> : null}
+        {pending ? <StatusBanner tone="info">Salvando despesa…</StatusBanner> : null}
         {state.status === "error" && state.message ? (
           <StatusBanner tone="error">{state.message}</StatusBanner>
         ) : null}
         {state.status === "success" && state.message ? (
           <StatusBanner tone="success">{state.message}</StatusBanner>
         ) : null}
+
+        <TextField
+          name="amount"
+          label="Valor (R$)"
+          inputMode="decimal"
+          required
+          autoComplete="off"
+          error={state.fieldErrors?.amount}
+          hint="Campo principal — o que saiu do caixa."
+        />
         <SelectField
           name="category"
           label="Categoria"
@@ -130,16 +172,15 @@ export function ExpenseForm({
             </option>
           ))}
         </SelectField>
-        <TextField name="amount" label="Valor (R$)" inputMode="decimal" />
         {defaultCategory === "combustivel" ? (
-          <>
+          <div className="grid grid-cols-2 gap-3">
             <TextField name="liters" label="Litros" inputMode="decimal" />
             <TextField
               name="pricePerLiter"
-              label="Preço por litro"
+              label="Preço/litro"
               inputMode="decimal"
             />
-          </>
+          </div>
         ) : null}
         <SelectField name="platformId" label="Aplicativo (opcional)">
           <option value="">Custo geral (não ratear)</option>
@@ -149,44 +190,55 @@ export function ExpenseForm({
             </option>
           ))}
         </SelectField>
-        <SelectField
-          name="journeyId"
-          label="Jornada"
-          defaultValue={props.defaultJourneyId}
-        >
-          <option value="">Sem jornada</option>
-          {props.journeys.map((journey) => (
-            <option key={journey.id} value={journey.id}>
-              {journey.label}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField
-          name="vehicleId"
-          label="Veículo"
-          defaultValue={props.defaultVehicleId}
-        >
-          <option value="">Nenhum</option>
-          {props.vehicles.map((vehicle) => (
-            <option key={vehicle.id} value={vehicle.id}>
-              {vehicle.name}
-            </option>
-          ))}
-        </SelectField>
-        <TextField
-          name="occurredAt"
-          label="Quando"
-          type="datetime-local"
-          defaultValue={toDatetimeLocalValue(
-            new Date().toISOString(),
-            props.timeZone,
-          )}
-          required
+
+        <details className="rounded-xl border border-border-strong bg-surface-subtle/60 px-3 py-2">
+          <summary className="min-h-11 cursor-pointer list-none py-2 text-sm font-semibold text-brand-ink">
+            Jornada, veículo e quando
+          </summary>
+          <div className="space-y-4 pb-2 pt-1">
+            <SelectField
+              name="journeyId"
+              label="Jornada"
+              defaultValue={props.defaultJourneyId}
+            >
+              <option value="">Sem jornada</option>
+              {props.journeys.map((journey) => (
+                <option key={journey.id} value={journey.id}>
+                  {journey.label}
+                </option>
+              ))}
+            </SelectField>
+            <SelectField
+              name="vehicleId"
+              label="Veículo"
+              defaultValue={props.defaultVehicleId}
+            >
+              <option value="">Nenhum</option>
+              {props.vehicles.map((vehicle) => (
+                <option key={vehicle.id} value={vehicle.id}>
+                  {vehicle.name}
+                </option>
+              ))}
+            </SelectField>
+            <TextField
+              name="occurredAt"
+              label="Quando"
+              type="datetime-local"
+              defaultValue={toDatetimeLocalValue(
+                new Date().toISOString(),
+                props.timeZone,
+              )}
+              required
+            />
+            <TextField name="notes" label="Observações" />
+          </div>
+        </details>
+
+        <StickySubmit
+          pending={pending}
+          label="Salvar despesa"
+          pendingLabel="Salvando…"
         />
-        <TextField name="notes" label="Observações" />
-        <Button type="submit" disabled={pending}>
-          Salvar despesa
-        </Button>
       </form>
     </Card>
   );
@@ -208,7 +260,7 @@ export function DeleteEntryButton({
       <button
         type="button"
         onClick={() => setConfirming(true)}
-        className="inline-flex min-h-11 items-center text-sm font-medium text-danger"
+        className="inline-flex min-h-12 items-center rounded-xl border-2 border-danger-border bg-danger-bg px-3 text-sm font-semibold text-danger"
         aria-label="Arquivar lançamento"
       >
         Arquivar
@@ -217,30 +269,38 @@ export function DeleteEntryButton({
   }
 
   return (
-    <form action={formAction} className="flex flex-col items-end gap-1.5">
+    <form
+      action={formAction}
+      className="flex w-full max-w-[16rem] flex-col items-stretch gap-2 rounded-xl border-2 border-danger bg-danger-bg p-3"
+    >
       <input type="hidden" name="id" value={id} />
-      <p className="max-w-[11rem] text-right text-xs leading-4 text-brand-muted">
-        Arquivar este lançamento? Ele some dos totais.
+      <p className="text-sm font-medium leading-5 text-danger" role="status">
+        Arquivar? Some dos totais e do CSV.
       </p>
-      <div className="flex items-center gap-2">
+      <div className="grid grid-cols-2 gap-2">
         <button
           type="button"
           onClick={() => setConfirming(false)}
-          className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand-muted"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-border-strong bg-surface text-sm font-semibold text-brand-ink"
         >
           Cancelar
         </button>
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex min-h-11 items-center rounded-xl bg-danger-bg px-3 text-sm font-semibold text-danger disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-danger bg-danger text-sm font-semibold text-white disabled:opacity-70"
           aria-label="Confirmar arquivamento"
         >
           {pending ? "Arquivando…" : "Confirmar"}
         </button>
       </div>
       {state.status === "error" && state.message ? (
-        <p className="max-w-[12rem] text-right text-xs text-danger" role="alert">
+        <p className="text-sm text-danger" role="alert">
+          {state.message}
+        </p>
+      ) : null}
+      {state.status === "success" && state.message ? (
+        <p className="text-sm font-medium text-success" role="status">
           {state.message}
         </p>
       ) : null}

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
 import { Card } from "@/components/ui/card";
+import { MoneyValue } from "@/components/ui/money-value";
 import {
   formatCents,
   formatDuration,
@@ -59,12 +60,17 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
   return (
     <AppShell title="Detalhe da jornada">
-      <Card className="space-y-3">
-        <p className="text-3xl font-semibold tabular-nums tracking-tight text-brand-ink">
-          {formatCents(totals.netProfitCents)}
+      <Card className="space-y-3 border-2 border-border-strong">
+        <p className="text-sm font-medium text-text-secondary">
+          Lucro líquido desta jornada
         </p>
-        <p className="text-sm text-brand-muted">Lucro líquido desta jornada</p>
-        <dl className="grid gap-2 border-t border-border pt-3 text-sm">
+        <MoneyValue
+          cents={totals.netProfitCents}
+          tone="auto"
+          showLabel
+          size="xl"
+        />
+        <dl className="grid gap-2 border-t border-border-strong pt-3 text-sm">
           <div className="flex justify-between gap-3">
             <dt className="text-brand-muted">Início</dt>
             <dd>{formatDateTime(detail.journey.started_at, timeZone)}</dd>

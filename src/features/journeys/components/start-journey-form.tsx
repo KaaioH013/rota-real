@@ -61,7 +61,7 @@ export function StartJourneyForm({
           {platforms.map((platform) => (
             <label
               key={platform.id}
-              className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3.5 text-sm text-brand-ink transition-colors has-[:checked]:border-brand/40 has-[:checked]:bg-brand-mint/40"
+              className="flex min-h-12 items-center gap-3 rounded-xl border-2 border-border-strong px-3.5 text-sm font-medium text-brand-ink transition-colors has-[:checked]:border-brand has-[:checked]:bg-brand-mint"
             >
               <input
                 type="checkbox"
@@ -89,8 +89,8 @@ export function StartJourneyForm({
           error={state.fieldErrors?.startedAt}
         />
 
-        <Button type="submit" disabled={pending}>
-          Iniciar jornada
+        <Button type="submit" disabled={pending} className="sticky bottom-[calc(var(--nav-h)+env(safe-area-inset-bottom)+0.5rem)] z-20 w-full min-h-12 sm:w-full">
+          {pending ? "Iniciando…" : "Iniciar jornada"}
         </Button>
       </form>
     </Card>

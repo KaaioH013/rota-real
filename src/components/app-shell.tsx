@@ -18,6 +18,8 @@ type AppShellProps = {
   title: string;
   description?: string;
   children: ReactNode;
+  /** Reserva espaço para StickyActionBar acima da nav. */
+  hasStickyActions?: boolean;
 };
 
 function isActivePath(pathname: string, href: string): boolean {
@@ -81,19 +83,25 @@ function NavIcon({ name, active }: { name: (typeof NAV)[number]["icon"]; active:
   }
 }
 
-export function AppShell({ title, description, children }: AppShellProps) {
+export function AppShell({
+  title,
+  description,
+  children,
+  hasStickyActions = false,
+}: AppShellProps) {
   const pathname = usePathname();
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-xl flex-1 flex-col">
-      <header className="border-b border-border bg-surface px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
+      <header className="border-b border-border-strong bg-surface px-4 pb-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div className="flex items-center justify-between gap-3">
           <RotaRealLogo href="/app" variant="full" />
           <Link
             href="/conta"
             className={cn(
-              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border px-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-surface-subtle",
-              pathname.startsWith("/conta") && "border-brand/40 bg-brand-mint text-brand",
+              "inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl border-2 border-border-strong px-3 text-sm font-semibold text-brand-ink transition-colors hover:bg-surface-subtle",
+              pathname.startsWith("/conta") &&
+                "border-brand bg-brand-mint text-brand",
             )}
           >
             Conta
@@ -103,15 +111,24 @@ export function AppShell({ title, description, children }: AppShellProps) {
           {title}
         </h1>
         {description ? (
-          <p className="mt-1.5 text-sm leading-6 text-brand-muted">{description}</p>
+          <p className="mt-1.5 text-sm leading-6 text-text-secondary">
+            {description}
+          </p>
         ) : null}
       </header>
-      <main className="motion-enter flex flex-1 flex-col gap-4 px-4 py-5 pb-[calc(5.75rem+env(safe-area-inset-bottom))]">
+      <main
+        className={cn(
+          "motion-enter flex flex-1 flex-col gap-4 px-4 py-5",
+          hasStickyActions
+            ? "pb-[calc(var(--nav-h)+var(--sticky-actions-h)+env(safe-area-inset-bottom)+0.75rem)]"
+            : "pb-[calc(var(--nav-h)+env(safe-area-inset-bottom)+1.25rem)]",
+        )}
+      >
         {children}
       </main>
       <nav
         aria-label="Principal"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border-strong bg-surface pb-[env(safe-area-inset-bottom)]"
       >
         <ul className="mx-auto grid max-w-xl grid-cols-5">
           {NAV.map((item) => {
@@ -122,8 +139,8 @@ export function AppShell({ title, description, children }: AppShellProps) {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[10px] font-[650] tracking-wide sm:text-[11px]",
-                    active ? "text-brand" : "text-text-tertiary",
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[11px] font-semibold tracking-wide",
+                    active ? "text-brand" : "text-text-secondary",
                   )}
                 >
                   <NavIcon name={item.icon} active={active} />

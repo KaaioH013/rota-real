@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
-import { buttonClassName } from "@/components/ui/button";
+import { Button, buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { MoneyValue } from "@/components/ui/money-value";
+import { StickyActionBar } from "@/components/ui/sticky-action-bar";
 import { cn } from "@/lib/cn";
-import { formatCents, formatDuration, summarizeJourney } from "@/features/finance/calc";
+import { formatDuration, summarizeJourney } from "@/features/finance/calc";
 import { EndJourneyForm } from "@/features/journeys/components/end-journey-form";
 import { JourneyTimer } from "@/features/journeys/components/journey-timer";
 import { StartJourneyForm } from "@/features/journeys/components/start-journey-form";
@@ -64,9 +66,10 @@ export default async function JourneyPage() {
     .filter(Boolean);
 
   return (
-    <AppShell title="Jornada em andamento">
-      <Card accent className="space-y-4">
-        <div className="flex flex-wrap gap-2">
+    <AppShell title="Jornada em andamento" hasStickyActions>
+      <Card accent className="space-y-4 border-2 border-brand">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge tone="warning">Em andamento</Badge>
           {platformNames.map((name) => (
             <Badge key={String(name)} tone="brand">
               {name}
@@ -74,45 +77,66 @@ export default async function JourneyPage() {
           ))}
         </div>
         <div>
-          <p className="text-sm text-brand-muted">Tempo de jornada</p>
+          <p className="text-sm font-medium text-text-secondary">
+            Tempo de jornada
+          </p>
           <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight text-brand-ink">
             <JourneyTimer startedAt={open.journey.started_at} />
           </p>
-          <p className="mt-2 text-sm text-brand-muted">
+          <p className="mt-2 text-sm text-text-secondary">
             Desde {formatTime(open.journey.started_at, timeZone)} ·{" "}
             {vehicle?.name ?? "—"}
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-3 rounded-xl bg-surface/80 p-3">
+        <div className="grid grid-cols-2 gap-3 rounded-xl border border-border-strong bg-surface p-3">
           <div>
-            <p className="text-xs text-text-tertiary">Faturamento</p>
-            <p className="mt-0.5 text-base font-semibold tabular-nums">
-              {formatCents(totals.revenueCents)}
+            <p className="text-xs font-medium text-text-secondary">
+              Faturamento
             </p>
+            <MoneyValue cents={totals.revenueCents} tone="neutral" size="md" />
           </div>
           <div>
-            <p className="text-xs text-text-tertiary">Lucro até agora</p>
-            <p className="mt-0.5 text-base font-semibold tabular-nums">
-              {formatCents(totals.netProfitCents)}
+            <p className="text-xs font-medium text-text-secondary">
+              Lucro até agora
             </p>
+            <MoneyValue
+              cents={totals.netProfitCents}
+              tone="auto"
+              showLabel
+              size="md"
+            />
           </div>
         </div>
-        <p className="text-xs leading-5 text-text-tertiary">
+        <p className="text-xs leading-5 text-text-secondary">
           Duração pelos timestamps: {formatDuration(totals.durationMinutes)}. O
           cronômetro é só visual.
         </p>
-        <Link
-          href="/app/lancar"
-          className={cn(buttonClassName("primary"), "w-full")}
-        >
-          Lançar faturamento ou despesa
-        </Link>
       </Card>
+
       <EndJourneyForm
         journeyId={open.journey.id}
         startedAt={open.journey.started_at}
         timeZone={timeZone}
+        remoteSubmit
+        formId="end-journey-form"
       />
+
+      <StickyActionBar label="Lançar ou encerrar">
+        <Link
+          href="/app/lancar"
+          className={cn(buttonClassName("primary"), "min-h-12 flex-1")}
+        >
+          Lançar
+        </Link>
+        <Button
+          type="submit"
+          form="end-journey-form"
+          variant="danger"
+          className="min-h-12 flex-1 sm:flex-1"
+        >
+          Encerrar
+        </Button>
+      </StickyActionBar>
     </AppShell>
   );
 }

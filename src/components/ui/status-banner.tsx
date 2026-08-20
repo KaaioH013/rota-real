@@ -10,14 +10,15 @@ export function StatusBanner({ tone, children, className }: StatusBannerProps) {
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
+      aria-live={tone === "error" ? "assertive" : "polite"}
       className={cn(
-        "rounded-xl border px-3.5 py-3 text-sm leading-5",
+        "rounded-xl border-2 px-3.5 py-3 text-sm font-medium leading-5",
         tone === "error" &&
-          "border-danger-border bg-danger-bg text-danger",
+          "border-danger bg-danger-bg text-danger",
         tone === "success" &&
-          "border-brand/25 bg-success-bg text-success",
+          "border-success bg-success-bg text-success",
         tone === "info" &&
-          "border-border bg-surface-subtle text-brand-muted",
+          "border-border-strong bg-surface-subtle text-text-secondary",
         className,
       )}
     >

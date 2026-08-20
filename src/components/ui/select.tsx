@@ -32,8 +32,8 @@ export function SelectField({
         aria-invalid={error ? true : undefined}
         aria-describedby={errorId ?? hintId}
         className={cn(
-          "min-h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-brand-ink outline-none transition-[border-color,box-shadow] duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20",
-          error && "border-danger focus-visible:border-danger focus-visible:ring-danger/20",
+          "min-h-12 w-full rounded-xl border-2 border-border-strong bg-surface px-3.5 text-base text-brand-ink outline-none transition-[border-color,box-shadow] duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/35",
+          error && "border-danger focus-visible:border-danger focus-visible:ring-danger/25",
           className,
         )}
         {...props}
