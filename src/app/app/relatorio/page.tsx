@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { StatusBanner } from "@/components/ui/status-banner";
 import { Metric } from "@/features/dashboard/components/metric";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
 import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
@@ -37,7 +38,10 @@ export default async function ReportPage({ searchParams }: PageProps) {
     from: filters.from,
     to: filters.to,
   });
-  const period = await loadPeriodData(bounds.fromIso, bounds.toIso);
+  const period = await loadPeriodData(bounds.fromIso, bounds.toIso, {
+    platformId: filters.platformId,
+    vehicleId: filters.vehicleId,
+  });
   const filtered = filterPeriodRows({
     journeys: period.journeys,
     revenues: period.revenues,
@@ -92,6 +96,16 @@ export default async function ReportPage({ searchParams }: PageProps) {
         vehicles={workspace.vehicles}
         warning={filters.message}
       />
+      {period.errors.length > 0 ? (
+        <StatusBanner tone="error">
+          Não foi possível carregar parte do relatório.
+        </StatusBanner>
+      ) : null}
+      {period.truncated ? (
+        <StatusBanner tone="info">
+          Período muito grande para carregar por completo. Refine as datas.
+        </StatusBanner>
+      ) : null}
       <Metric
         label="Lucro líquido total"
         value={formatCents(totals.netProfitCents)}

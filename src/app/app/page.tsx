@@ -42,7 +42,10 @@ export default async function AppHomePage({ searchParams }: PageProps) {
   const today = ymdInTimeZone(now, timeZone);
   const [open, period] = await Promise.all([
     getOpenJourney(),
-    loadPeriodData(bounds.fromIso, bounds.toIso),
+    loadPeriodData(bounds.fromIso, bounds.toIso, {
+      platformId: filters.platformId,
+      vehicleId: filters.vehicleId,
+    }),
   ]);
 
   const filtered = filterPeriodRows({
@@ -124,6 +127,11 @@ export default async function AppHomePage({ searchParams }: PageProps) {
       {period.errors.length > 0 ? (
         <StatusBanner tone="error">
           Não foi possível carregar parte dos dados.
+        </StatusBanner>
+      ) : null}
+      {period.truncated ? (
+        <StatusBanner tone="info">
+          Período muito grande para carregar por completo. Refine as datas.
         </StatusBanner>
       ) : null}
 

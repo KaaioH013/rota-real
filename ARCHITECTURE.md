@@ -53,6 +53,8 @@ src/
 - Valores monetários devem usar centavos inteiros ou `numeric`, nunca `float`.
 - Datas devem ser armazenadas em UTC e exibidas no fuso do usuário.
 - Exclusão física deve ser evitada para lançamentos financeiros; preferir arquivamento.
+- Arquivamento financeiro usa RPCs `archive_revenue` / `archive_expense` (SECURITY DEFINER necessário por conflito SELECT×UPDATE no soft-delete).
+- Leituras de período (dashboard, relatório, CSV) usam fetch paginado até esgotar o resultado; histórico pagina a lista de jornadas na UI.
 - Nenhum segredo pode ir para o frontend.
 
 ## Evolução para Android

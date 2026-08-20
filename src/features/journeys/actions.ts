@@ -144,7 +144,9 @@ export async function endJourneyAction(
       status: "error",
       message: "Informe km e horário de fim válidos.",
       fieldErrors: {
-        ...(kilometers === null ? { kilometers: "Informe os km." } : {}),
+        ...(kilometers === null
+          ? { kilometers: "Informe os km (até 2.000)." }
+          : {}),
         ...(!endedAt ? { endedAt: "Informe um fim válido." } : {}),
       },
     };

@@ -19,7 +19,13 @@ export async function GET(request: Request) {
     from: filters.from,
     to: filters.to,
   });
-  const period = await loadPeriodData(bounds.fromIso, bounds.toIso);
+  const period = await loadPeriodData(bounds.fromIso, bounds.toIso, {
+    platformId: filters.platformId,
+    vehicleId: filters.vehicleId,
+  });
+  if (period.errors.length > 0) {
+    return new Response("Não foi possível exportar o CSV.", { status: 500 });
+  }
   const filtered = filterPeriodRows({
     journeys: period.journeys,
     revenues: period.revenues,
@@ -34,6 +40,12 @@ export async function GET(request: Request) {
   const platformName = new Map(
     period.platforms.map((platform) => [platform.id, platform.name]),
   );
+  const platformsByJourney = new Map<string, string[]>();
+  for (const link of filtered.journeyPlatforms) {
+    const names = platformsByJourney.get(link.journey_id) ?? [];
+    names.push(platformName.get(link.platform_id) ?? "");
+    platformsByJourney.set(link.journey_id, names);
+  }
 
   const rows: string[][] = [
     [
@@ -71,10 +83,7 @@ export async function GET(request: Request) {
     ...filtered.journeys.map((row) => [
       "jornada",
       row.started_at,
-      filtered.journeyPlatforms
-        .filter((link) => link.journey_id === row.id)
-        .map((link) => platformName.get(link.platform_id) ?? "")
-        .join("|"),
+      (platformsByJourney.get(row.id) ?? []).join("|"),
       "",
       "",
       row.id,

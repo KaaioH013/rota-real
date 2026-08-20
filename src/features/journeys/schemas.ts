@@ -80,9 +80,15 @@ export const expenseSchema = z.object({
 export const entryIdSchema = requiredUuid("Lançamento inválido.");
 export const journeyIdParamSchema = requiredUuid("Jornada inválida.");
 
+export const MAX_AMOUNT_CENTS = 10_000_000; // R$ 100.000,00
+export const MAX_KILOMETERS = 2000;
+export const MAX_LITERS = 500;
+export const MAX_PRICE_PER_LITER = 100;
+export const MAX_JOURNEY_HOURS = 36;
+
 export function parseKm(value: string): number | null {
   const parsed = parseDecimalInput(value);
-  if (parsed === null || parsed < 0) {
+  if (parsed === null || parsed < 0 || parsed > MAX_KILOMETERS) {
     return null;
   }
   return Math.round(parsed * 10) / 10;
@@ -90,7 +96,7 @@ export function parseKm(value: string): number | null {
 
 export function parseRevenueCents(amount: string): number | null {
   const cents = parseBrlToCents(amount);
-  if (cents === null || cents <= 0) {
+  if (cents === null || cents <= 0 || cents > MAX_AMOUNT_CENTS) {
     return null;
   }
   return cents;
@@ -116,7 +122,14 @@ export function parseExpensePayload(input: {
   if (hasFuel) {
     const liters = parseDecimalInput(litersRaw);
     const pricePerLiter = parseDecimalInput(priceRaw);
-    if (liters === null || liters <= 0 || pricePerLiter === null || pricePerLiter < 0) {
+    if (
+      liters === null ||
+      liters <= 0 ||
+      liters > MAX_LITERS ||
+      pricePerLiter === null ||
+      pricePerLiter < 0 ||
+      pricePerLiter > MAX_PRICE_PER_LITER
+    ) {
       return {
         ok: false,
         message: "Informe litros e preço por litro válidos.",
@@ -126,8 +139,8 @@ export function parseExpensePayload(input: {
     const typed = input.amount?.trim()
       ? parseBrlToCents(input.amount)
       : calculated;
-    if (typed === null || typed <= 0) {
-      return { ok: false, message: "Informe o valor da despesa." };
+    if (typed === null || typed <= 0 || typed > MAX_AMOUNT_CENTS) {
+      return { ok: false, message: "Informe um valor de despesa válido." };
     }
     if (Math.abs(typed - calculated) > 1) {
       return {
@@ -145,7 +158,10 @@ export function parseExpensePayload(input: {
 
   const amountCents = parseRevenueCents(input.amount ?? "");
   if (amountCents === null) {
-    return { ok: false, message: "Informe o valor da despesa." };
+    return {
+      ok: false,
+      message: "Informe um valor de despesa válido (até R$ 100.000,00).",
+    };
   }
   return {
     ok: true,

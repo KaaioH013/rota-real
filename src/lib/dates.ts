@@ -175,6 +175,7 @@ export function formatTime(iso: string, timeZone: string): string {
 export function journeyRangeError(
   startedAtIso: string,
   endedAtIso: string,
+  maxHours = 36,
 ): string | null {
   const start = Date.parse(startedAtIso);
   const end = Date.parse(endedAtIso);
@@ -183,6 +184,10 @@ export function journeyRangeError(
   }
   if (end < start) {
     return "O fim não pode ser anterior ao início.";
+  }
+  const maxMs = maxHours * 60 * 60 * 1000;
+  if (end - start > maxMs) {
+    return `A jornada não pode passar de ${maxHours} horas.`;
   }
   return null;
 }

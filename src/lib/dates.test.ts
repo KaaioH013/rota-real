@@ -93,5 +93,9 @@ describe("período e timezone", () => {
     expect(
       journeyRangeError("2026-08-19T12:00:00.000Z", "2026-08-19T13:00:00.000Z"),
     ).toBeNull();
+    expect(
+      journeyRangeError("2026-08-19T12:00:00.000Z", "2026-08-21T00:00:01.000Z"),
+    ).toBe("A jornada não pode passar de 36 horas.");
   });
 });
+

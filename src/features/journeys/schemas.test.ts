@@ -38,6 +38,24 @@ describe("validação de jornada e lançamentos", () => {
     expect(parseKm("12,5")).toBe(12.5);
   });
 
+  it("rejeita valores absurdos de dinheiro, km e combustível", () => {
+    expect(parseRevenueCents("100000,01")).toBeNull();
+    expect(parseKm("2000,1")).toBeNull();
+    expect(
+      parseExpensePayload({
+        category: "combustivel",
+        liters: "501",
+        pricePerLiter: "5",
+      }).ok,
+    ).toBe(false);
+    expect(
+      parseExpensePayload({
+        category: "pedagio",
+        amount: "100000,01",
+      }).ok,
+    ).toBe(false);
+  });
+
   it("rejeita UUID inválido e aceita vazio só quando opcional", () => {
     expect(
       revenueSchema.safeParse({
