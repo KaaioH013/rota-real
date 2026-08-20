@@ -43,12 +43,14 @@ export async function getOpenJourney() {
       .select("*")
       .eq("user_id", session.userId)
       .eq("journey_id", journey.id)
+      .is("deleted_at", null)
       .order("occurred_at", { ascending: false }),
     supabase
       .from("expenses")
       .select("*")
       .eq("user_id", session.userId)
       .eq("journey_id", journey.id)
+      .is("deleted_at", null)
       .order("occurred_at", { ascending: false }),
   ]);
 
@@ -85,12 +87,14 @@ export async function loadJourneyById(journeyId: string) {
       .select("*")
       .eq("user_id", session.userId)
       .eq("journey_id", journey.id)
+      .is("deleted_at", null)
       .order("occurred_at", { ascending: false }),
     supabase
       .from("expenses")
       .select("*")
       .eq("user_id", session.userId)
       .eq("journey_id", journey.id)
+      .is("deleted_at", null)
       .order("occurred_at", { ascending: false }),
   ]);
 
@@ -130,6 +134,7 @@ export async function loadPeriodData(fromIso: string, toIso: string) {
       .from("revenues")
       .select("*")
       .eq("user_id", session.userId)
+      .is("deleted_at", null)
       .gte("occurred_at", fromIso)
       .lt("occurred_at", toIso)
       .order("occurred_at", { ascending: false }),
@@ -137,6 +142,7 @@ export async function loadPeriodData(fromIso: string, toIso: string) {
       .from("expenses")
       .select("*")
       .eq("user_id", session.userId)
+      .is("deleted_at", null)
       .gte("occurred_at", fromIso)
       .lt("occurred_at", toIso)
       .order("occurred_at", { ascending: false }),

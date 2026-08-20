@@ -7,14 +7,14 @@ import { JourneyTimer } from "@/features/journeys/components/journey-timer";
 import { StartJourneyForm } from "@/features/journeys/components/start-journey-form";
 import { getOpenJourney } from "@/features/journeys/queries";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
-import { formatTime } from "@/lib/dates";
+import { formatTime, resolveProfileTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
 export default async function JourneyPage() {
   const workspace = await requireOnboardingComplete();
   const open = await getOpenJourney();
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const platforms = workspace.platforms.filter((platform) =>
     workspace.selectedPlatformIds.includes(platform.id),
   );
@@ -30,6 +30,7 @@ export default async function JourneyPage() {
           platforms={platforms.length > 0 ? platforms : workspace.platforms}
           selectedPlatformIds={workspace.selectedPlatformIds}
           defaultVehicleId={workspace.primaryVehicle?.id ?? ""}
+          timeZone={timeZone}
         />
       </AppShell>
     );
@@ -91,6 +92,7 @@ export default async function JourneyPage() {
       <EndJourneyForm
         journeyId={open.journey.id}
         startedAt={open.journey.started_at}
+        timeZone={timeZone}
       />
     </AppShell>
   );

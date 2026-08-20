@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCsv, filterPeriodRows } from "./csv";
+import { buildCsv, csvEscape, filterPeriodRows, neutralizeCsvFormula } from "./csv";
 
 const userA = "user-a";
 const uber = "uber";
@@ -30,6 +30,7 @@ describe("filtros e CSV", () => {
       notes: null,
       created_at: "",
       updated_at: "",
+      deleted_at: null,
     },
     {
       id: "r2",
@@ -41,6 +42,19 @@ describe("filtros e CSV", () => {
       notes: null,
       created_at: "",
       updated_at: "",
+      deleted_at: null,
+    },
+    {
+      id: "r3",
+      user_id: userA,
+      journey_id: "j1",
+      platform_id: uber,
+      amount_cents: 9999,
+      occurred_at: "2026-08-19T12:30:00.000Z",
+      notes: "arquivada",
+      created_at: "",
+      updated_at: "",
+      deleted_at: "2026-08-19T15:00:00.000Z",
     },
   ];
   const expenses = [
@@ -58,6 +72,23 @@ describe("filtros e CSV", () => {
       notes: null,
       created_at: "",
       updated_at: "",
+      deleted_at: null,
+    },
+    {
+      id: "e2",
+      user_id: userA,
+      journey_id: "j1",
+      vehicle_id: "v1",
+      platform_id: null,
+      category: "alimentacao",
+      amount_cents: 2000,
+      liters: null,
+      price_per_liter: null,
+      occurred_at: "2026-08-19T13:30:00.000Z",
+      notes: null,
+      created_at: "",
+      updated_at: "",
+      deleted_at: "2026-08-19T16:00:00.000Z",
     },
   ];
   const links = [
@@ -78,6 +109,18 @@ describe("filtros e CSV", () => {
     expect(filtered.expenses).toHaveLength(0);
   });
 
+  it("ignora receitas e despesas com deleted_at", () => {
+    const filtered = filterPeriodRows({
+      journeys,
+      revenues,
+      expenses,
+      journeyPlatforms: links,
+      filters: { platformId: "", vehicleId: "" },
+    });
+    expect(filtered.revenues.map((row) => row.id)).toEqual(["r1", "r2"]);
+    expect(filtered.expenses.map((row) => row.id)).toEqual(["e1"]);
+  });
+
   it("exporta CSV só com as linhas filtradas", () => {
     const filtered = filterPeriodRows({
       journeys,
@@ -92,5 +135,19 @@ describe("filtros e CSV", () => {
     ]);
     expect(csv).toContain("10000");
     expect(csv).toContain("4000");
+    expect(csv).not.toContain("9999");
+  });
+
+  it("neutraliza CSV injection em texto do usuário", () => {
+    expect(neutralizeCsvFormula("=CMD()")).toBe("'=CMD()");
+    expect(neutralizeCsvFormula("+1+1")).toBe("'+1+1");
+    expect(neutralizeCsvFormula("-2+3")).toBe("'-2+3");
+    expect(neutralizeCsvFormula("@SUM(A1)")).toBe("'@SUM(A1)");
+    expect(neutralizeCsvFormula("\t=HACK")).toBe("'\t=HACK");
+    expect(neutralizeCsvFormula("\r=HACK")).toBe("'\r=HACK");
+    expect(neutralizeCsvFormula("  =CMD()")).toBe("'  =CMD()");
+    expect(neutralizeCsvFormula("nota normal")).toBe("nota normal");
+    expect(csvEscape("=1+1")).toBe("'=1+1");
+    expect(csvEscape('=CMD(),"x"')).toBe(`"'=CMD(),""x"""`);
   });
 });

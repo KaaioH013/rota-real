@@ -5,6 +5,8 @@ import {
   isValidYmd,
   journeyRangeError,
   periodBounds,
+  resolveProfileTimeZone,
+  toDatetimeLocalValue,
   ymdInTimeZone,
   zonedDateTime,
 } from "./dates";
@@ -37,6 +39,21 @@ describe("período e timezone", () => {
       "2026-08-19T03:00:00.000Z",
     );
     expect(isoFromLocalInput("19/08/2026 00:00", "America/Sao_Paulo")).toBeNull();
+  });
+
+  it("converte ISO para datetime-local no fuso do perfil, não do servidor", () => {
+    expect(
+      toDatetimeLocalValue("2026-08-19T03:00:00.000Z", "America/Sao_Paulo"),
+    ).toBe("2026-08-19T00:00");
+    expect(
+      toDatetimeLocalValue("2026-08-19T04:00:00.000Z", "America/Manaus"),
+    ).toBe("2026-08-19T00:00");
+  });
+
+  it("valida timezone IANA e cai para America/Sao_Paulo", () => {
+    expect(resolveProfileTimeZone("America/Manaus")).toBe("America/Manaus");
+    expect(resolveProfileTimeZone("Invalid/Zone")).toBe("America/Sao_Paulo");
+    expect(resolveProfileTimeZone(null)).toBe("America/Sao_Paulo");
   });
 
   it("respeita período personalizado e 7 dias", () => {

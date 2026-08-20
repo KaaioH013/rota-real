@@ -322,6 +322,7 @@ export async function saveRevenueAction(
         .update(payload)
         .eq("id", id)
         .eq("user_id", session.userId)
+        .is("deleted_at", null)
     : await supabase.from("revenues").insert(payload);
 
   if (result.error) {
@@ -431,6 +432,7 @@ export async function saveExpenseAction(
         .update(payload)
         .eq("id", id)
         .eq("user_id", session.userId)
+        .is("deleted_at", null)
     : await supabase.from("expenses").insert(payload);
 
   if (result.error) {
@@ -450,9 +452,10 @@ export async function deleteRevenueAction(formData: FormData): Promise<void> {
   const supabase = await createServerSupabaseClient();
   await supabase
     .from("revenues")
-    .delete()
+    .update({ deleted_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("user_id", session.userId);
+    .eq("user_id", session.userId)
+    .is("deleted_at", null);
   refresh();
 }
 
@@ -465,8 +468,9 @@ export async function deleteExpenseAction(formData: FormData): Promise<void> {
   const supabase = await createServerSupabaseClient();
   await supabase
     .from("expenses")
-    .delete()
+    .update({ deleted_at: new Date().toISOString() })
     .eq("id", id)
-    .eq("user_id", session.userId);
+    .eq("user_id", session.userId)
+    .is("deleted_at", null);
   refresh();
 }

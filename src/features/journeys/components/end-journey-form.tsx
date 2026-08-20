@@ -12,9 +12,14 @@ import { toDatetimeLocalValue } from "@/lib/dates";
 type EndJourneyFormProps = {
   journeyId: string;
   startedAt: string;
+  timeZone: string;
 };
 
-export function EndJourneyForm({ journeyId, startedAt }: EndJourneyFormProps) {
+export function EndJourneyForm({
+  journeyId,
+  startedAt,
+  timeZone,
+}: EndJourneyFormProps) {
   const [state, formAction, pending] = useActionState(
     endJourneyAction,
     idleFormState,
@@ -32,7 +37,7 @@ export function EndJourneyForm({ journeyId, startedAt }: EndJourneyFormProps) {
           name="endedAt"
           label="Fim"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(new Date().toISOString())}
+          defaultValue={toDatetimeLocalValue(new Date().toISOString(), timeZone)}
           required
           error={state.fieldErrors?.endedAt}
         />
@@ -45,7 +50,8 @@ export function EndJourneyForm({ journeyId, startedAt }: EndJourneyFormProps) {
         />
         <TextField name="notes" label="Observações" />
         <p className="text-xs text-slate-500">
-          Início registrado: {toDatetimeLocalValue(startedAt).replace("T", " ")}
+          Início registrado:{" "}
+          {toDatetimeLocalValue(startedAt, timeZone).replace("T", " ")}
         </p>
         <Button type="submit" disabled={pending}>
           Encerrar jornada
@@ -61,6 +67,7 @@ type EditJourneyFormProps = {
   endedAt: string;
   kilometers: number;
   notes: string | null;
+  timeZone: string;
 };
 
 export function EditJourneyForm({
@@ -69,6 +76,7 @@ export function EditJourneyForm({
   endedAt,
   kilometers,
   notes,
+  timeZone,
 }: EditJourneyFormProps) {
   const [state, formAction, pending] = useActionState(
     editJourneyAction,
@@ -90,7 +98,7 @@ export function EditJourneyForm({
           name="startedAt"
           label="Início"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(startedAt)}
+          defaultValue={toDatetimeLocalValue(startedAt, timeZone)}
           required
           error={state.fieldErrors?.startedAt}
         />
@@ -98,7 +106,7 @@ export function EditJourneyForm({
           name="endedAt"
           label="Fim"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(endedAt)}
+          defaultValue={toDatetimeLocalValue(endedAt, timeZone)}
           required
           error={state.fieldErrors?.endedAt}
         />

@@ -28,6 +28,7 @@ type SharedProps = {
   defaultJourneyId: string;
   defaultPlatformId: string;
   defaultVehicleId: string;
+  timeZone: string;
 };
 
 export function RevenueForm(props: SharedProps) {
@@ -82,7 +83,10 @@ export function RevenueForm(props: SharedProps) {
           name="occurredAt"
           label="Quando"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(new Date().toISOString())}
+          defaultValue={toDatetimeLocalValue(
+            new Date().toISOString(),
+            props.timeZone,
+          )}
           required
         />
         <TextField name="notes" label="Observações" />
@@ -173,7 +177,10 @@ export function ExpenseForm({
           name="occurredAt"
           label="Quando"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(new Date().toISOString())}
+          defaultValue={toDatetimeLocalValue(
+            new Date().toISOString(),
+            props.timeZone,
+          )}
           required
         />
         <TextField name="notes" label="Observações" />

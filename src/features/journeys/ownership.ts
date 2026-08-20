@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { resolveProfileTimeZone } from "@/lib/dates";
 import type { Database, JourneyRow } from "@/types/database";
 
 type Client = SupabaseClient<Database>;
@@ -68,7 +69,7 @@ export async function loadProfileTimeZone(
     .select("timezone")
     .eq("id", userId)
     .maybeSingle();
-  return data?.timezone ?? "America/Sao_Paulo";
+  return resolveProfileTimeZone(data?.timezone);
 }
 
 export function mapStartJourneyRpcError(message: string): {

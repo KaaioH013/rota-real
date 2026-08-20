@@ -39,6 +39,9 @@ export function filterPeriodRows(input: {
   const journeyIds = new Set(journeys.map((journey) => journey.id));
 
   const revenues = input.revenues.filter((row) => {
+    if (row.deleted_at) {
+      return false;
+    }
     if (
       input.filters.platformId &&
       row.platform_id !== input.filters.platformId
@@ -54,6 +57,9 @@ export function filterPeriodRows(input: {
   });
 
   const expenses = input.expenses.filter((row) => {
+    if (row.deleted_at) {
+      return false;
+    }
     if (
       input.filters.platformId &&
       row.platform_id !== input.filters.platformId
@@ -80,8 +86,25 @@ export function filterPeriodRows(input: {
 }
 
 export function csvEscape(value: string): string {
-  if (/[",\n]/.test(value)) {
-    return `"${value.replaceAll('"', '""')}"`;
+  const neutralized = neutralizeCsvFormula(value);
+  if (/[",\n\r]/.test(neutralized)) {
+    return `"${neutralized.replaceAll('"', '""')}"`;
+  }
+  return neutralized;
+}
+
+export function neutralizeCsvFormula(value: string): string {
+  const trimmedStart = value.replace(/^[\t\r ]+/, "");
+  const first = trimmedStart.charAt(0);
+  if (
+    first === "=" ||
+    first === "+" ||
+    first === "-" ||
+    first === "@" ||
+    first === "\t" ||
+    first === "\r"
+  ) {
+    return `'${value}`;
   }
   return value;
 }

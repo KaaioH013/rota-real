@@ -2,7 +2,7 @@ import { parsePeriodSearch } from "@/features/dashboard/search";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { loadPeriodData } from "@/features/journeys/queries";
 import { buildCsv, filterPeriodRows } from "@/features/reports/csv";
-import { periodBounds } from "@/lib/dates";
+import { periodBounds, resolveProfileTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const params = Object.fromEntries(url.searchParams.entries());
   const filters = parsePeriodSearch(params);
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const bounds = periodBounds({
     period: filters.period,
     timeZone,

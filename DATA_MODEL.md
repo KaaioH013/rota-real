@@ -76,6 +76,7 @@
 - `notes` text nullable
 - `created_at` timestamptz
 - `updated_at` timestamptz
+- `deleted_at` timestamptz nullable (soft-delete; nulo = ativo)
 
 ## expenses
 
@@ -92,6 +93,9 @@
 - `notes` text nullable
 - `created_at` timestamptz
 - `updated_at` timestamptz
+- `deleted_at` timestamptz nullable (soft-delete; nulo = ativo)
+
+Preferir arquivamento via `deleted_at` a exclusão física de receitas e despesas.
 
 ## Índices obrigatórios
 

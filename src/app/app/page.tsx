@@ -18,7 +18,7 @@ import { getOpenJourney, loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { filterPeriodRows } from "@/features/reports/csv";
-import { formatTime, periodBounds, ymdInTimeZone } from "@/lib/dates";
+import { formatTime, periodBounds, resolveProfileTimeZone, ymdInTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +30,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
   const workspace = await requireOnboardingComplete();
   const params = await searchParams;
   const filters = parsePeriodSearch(params);
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const now = new Date();
   const bounds = periodBounds({
     period: filters.period,

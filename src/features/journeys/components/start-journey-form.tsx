@@ -16,6 +16,7 @@ type StartJourneyFormProps = {
   platforms: PlatformRow[];
   selectedPlatformIds: string[];
   defaultVehicleId: string;
+  timeZone: string;
 };
 
 export function StartJourneyForm({
@@ -23,6 +24,7 @@ export function StartJourneyForm({
   platforms,
   selectedPlatformIds,
   defaultVehicleId,
+  timeZone,
 }: StartJourneyFormProps) {
   const [state, formAction, pending] = useActionState(
     startJourneyAction,
@@ -80,7 +82,7 @@ export function StartJourneyForm({
           name="startedAt"
           label="Início"
           type="datetime-local"
-          defaultValue={toDatetimeLocalValue(new Date().toISOString())}
+          defaultValue={toDatetimeLocalValue(new Date().toISOString(), timeZone)}
           required
           error={state.fieldErrors?.startedAt}
         />

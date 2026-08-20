@@ -8,7 +8,7 @@ import { formatCents, formatDuration, summarizeJourney } from "@/features/financ
 import { loadPeriodData } from "@/features/journeys/queries";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { filterPeriodRows } from "@/features/reports/csv";
-import { formatDateTime, periodBounds, ymdInTimeZone } from "@/lib/dates";
+import { formatDateTime, periodBounds, resolveProfileTimeZone, ymdInTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +20,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
   const workspace = await requireOnboardingComplete();
   const params = await searchParams;
   const filters = parsePeriodSearch(params);
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const now = new Date();
   const today = ymdInTimeZone(now, timeZone);
   const bounds = periodBounds({

@@ -11,7 +11,7 @@ import { DeleteEntryButton } from "@/features/journeys/components/entry-forms";
 import { loadJourneyById } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS, journeyIdParamSchema } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
-import { formatDateTime } from "@/lib/dates";
+import { formatDateTime, resolveProfileTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +30,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const vehicle = workspace.vehicles.find(
     (item) => item.id === detail.journey.vehicle_id,
   );
@@ -150,6 +150,7 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           endedAt={detail.journey.ended_at}
           kilometers={Number(detail.journey.kilometers)}
           notes={detail.journey.notes}
+          timeZone={timeZone}
         />
       ) : null}
     </AppShell>

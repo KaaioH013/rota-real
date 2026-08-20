@@ -126,10 +126,31 @@ export function isoFromLocalInput(
   return zoned ? zoned.toISOString() : null;
 }
 
-export function toDatetimeLocalValue(iso: string, now = new Date()): string {
+export function toDatetimeLocalValue(
+  iso: string,
+  timeZone = "America/Sao_Paulo",
+  now = new Date(),
+): string {
   const date = Number.isFinite(Date.parse(iso)) ? new Date(iso) : now;
+  const wall = wallParts(date, timeZone);
   const pad = (value: number) => String(value).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  return `${wall.year}-${pad(wall.month)}-${pad(wall.day)}T${pad(wall.hour)}:${pad(wall.minute)}`;
+}
+
+const FALLBACK_TIME_ZONE = "America/Sao_Paulo";
+
+export function resolveProfileTimeZone(value: string | null | undefined): string {
+  const trimmed = value?.trim();
+  if (!trimmed) {
+    return FALLBACK_TIME_ZONE;
+  }
+
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: trimmed }).format(new Date());
+    return trimmed;
+  } catch {
+    return FALLBACK_TIME_ZONE;
+  }
 }
 
 export function formatDateTime(iso: string, timeZone: string): string {

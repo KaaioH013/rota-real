@@ -17,6 +17,7 @@ export type Database = {
           amount_cents: number;
           category: string;
           created_at: string;
+          deleted_at: string | null;
           id: string;
           journey_id: string | null;
           liters: number | null;
@@ -32,6 +33,7 @@ export type Database = {
           amount_cents: number;
           category: string;
           created_at?: string;
+          deleted_at?: string | null;
           id?: string;
           journey_id?: string | null;
           liters?: number | null;
@@ -47,6 +49,7 @@ export type Database = {
           amount_cents?: number;
           category?: string;
           created_at?: string;
+          deleted_at?: string | null;
           id?: string;
           journey_id?: string | null;
           liters?: number | null;
@@ -169,6 +172,7 @@ export type Database = {
         Row: {
           amount_cents: number;
           created_at: string;
+          deleted_at: string | null;
           id: string;
           journey_id: string | null;
           notes: string | null;
@@ -180,6 +184,7 @@ export type Database = {
         Insert: {
           amount_cents: number;
           created_at?: string;
+          deleted_at?: string | null;
           id?: string;
           journey_id?: string | null;
           notes?: string | null;
@@ -191,6 +196,7 @@ export type Database = {
         Update: {
           amount_cents?: number;
           created_at?: string;
+          deleted_at?: string | null;
           id?: string;
           journey_id?: string | null;
           notes?: string | null;
@@ -283,6 +289,21 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      save_workspace: {
+        Args: {
+          p_average_consumption: number | null;
+          p_fuel_price: number | null;
+          p_fuel_type: Database["public"]["Enums"]["fuel_type"];
+          p_full_name: string;
+          p_maintenance_cost_per_km: number;
+          p_platform_ids: string[];
+          p_timezone: string;
+          p_vehicle_model: string;
+          p_vehicle_name: string;
+          p_vehicle_year: number | null;
+        };
+        Returns: undefined;
+      };
       start_journey: {
         Args: {
           p_platform_ids: string[];

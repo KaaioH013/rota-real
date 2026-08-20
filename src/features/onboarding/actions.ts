@@ -14,10 +14,33 @@ function readString(formData: FormData, key: string): string {
   return typeof value === "string" ? value : "";
 }
 
+function mapWorkspaceRpcError(message: string): string {
+  if (message.includes("platforms_required") || message.includes("platform_invalid")) {
+    return "Selecione pelo menos um aplicativo válido.";
+  }
+  if (message.includes("full_name_required")) {
+    return "Informe seu nome.";
+  }
+  if (message.includes("timezone_required")) {
+    return "Selecione um fuso horário.";
+  }
+  if (
+    message.includes("vehicle_name_required") ||
+    message.includes("vehicle_model_required") ||
+    message.includes("maintenance_invalid")
+  ) {
+    return "Revise os dados do veículo.";
+  }
+  if (message.includes("not_authenticated")) {
+    return "Sessão expirada. Entre de novo.";
+  }
+  return "Não foi possível salvar os dados.";
+}
+
 async function persistWorkspace(
   formData: FormData,
 ): Promise<FormActionState | null> {
-  const session = await requireAuthSession();
+  await requireAuthSession();
   const parsed = onboardingSchema.safeParse({
     fullName: readString(formData, "fullName"),
     timezone: readString(formData, "timezone"),
@@ -51,169 +74,24 @@ async function persistWorkspace(
   }
 
   const supabase = await createServerSupabaseClient();
+  const { error } = await supabase.rpc("save_workspace", {
+    p_full_name: parsed.data.fullName,
+    p_timezone: parsed.data.timezone,
+    p_platform_ids: parsed.data.platformIds,
+    p_vehicle_name: vehicle.value.name,
+    p_vehicle_model: vehicle.value.model,
+    p_vehicle_year: vehicle.value.year,
+    p_fuel_type: vehicle.value.fuelType,
+    p_average_consumption: vehicle.value.averageConsumption,
+    p_fuel_price: vehicle.value.fuelPrice,
+    p_maintenance_cost_per_km: vehicle.value.maintenanceCostPerKm,
+  });
 
-  const existingProfile = await supabase
-    .from("profiles")
-    .select("id")
-    .eq("id", session.userId)
-    .maybeSingle();
-
-  if (existingProfile.error) {
-    return { status: "error", message: "Não foi possível salvar o perfil." };
-  }
-
-  const profilePayload = {
-    full_name: parsed.data.fullName,
-    timezone: parsed.data.timezone,
-  };
-
-  if (existingProfile.data) {
-    const profileUpdate = await supabase
-      .from("profiles")
-      .update(profilePayload)
-      .eq("id", session.userId);
-
-    if (profileUpdate.error) {
-      return {
-        status: "error",
-        message: "Não foi possível salvar o perfil.",
-      };
-    }
-  } else {
-    const profileInsert = await supabase.from("profiles").insert({
-      id: session.userId,
-      ...profilePayload,
-    });
-
-    if (profileInsert.error) {
-      return {
-        status: "error",
-        message: "Não foi possível salvar o perfil.",
-      };
-    }
-  }
-
-  const existingPlatforms = await supabase
-    .from("user_platforms")
-    .select("platform_id")
-    .eq("user_id", session.userId);
-
-  if (existingPlatforms.error) {
+  if (error) {
     return {
       status: "error",
-      message: "Não foi possível salvar os aplicativos.",
+      message: mapWorkspaceRpcError(error.message),
     };
-  }
-
-  const selected = new Set(parsed.data.platformIds);
-  const known = new Set(
-    (existingPlatforms.data ?? []).map((row) => row.platform_id),
-  );
-
-  for (const platformId of selected) {
-    if (known.has(platformId)) {
-      const updated = await supabase
-        .from("user_platforms")
-        .update({ is_active: true })
-        .eq("user_id", session.userId)
-        .eq("platform_id", platformId);
-      if (updated.error) {
-        return {
-          status: "error",
-          message: "Não foi possível salvar os aplicativos.",
-        };
-      }
-    } else {
-      const inserted = await supabase.from("user_platforms").insert({
-        user_id: session.userId,
-        platform_id: platformId,
-        is_active: true,
-      });
-      if (inserted.error) {
-        return {
-          status: "error",
-          message: "Não foi possível salvar os aplicativos.",
-        };
-      }
-    }
-  }
-
-  for (const platformId of known) {
-    if (!selected.has(platformId)) {
-      const updated = await supabase
-        .from("user_platforms")
-        .update({ is_active: false })
-        .eq("user_id", session.userId)
-        .eq("platform_id", platformId);
-      if (updated.error) {
-        return {
-          status: "error",
-          message: "Não foi possível salvar os aplicativos.",
-        };
-      }
-    }
-  }
-
-  const currentVehicle = await supabase
-    .from("vehicles")
-    .select("id")
-    .eq("user_id", session.userId)
-    .eq("is_active", true)
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-
-  if (currentVehicle.error) {
-    return {
-      status: "error",
-      message: "Não foi possível salvar o veículo.",
-    };
-  }
-
-  const payload = {
-    user_id: session.userId,
-    name: vehicle.value.name,
-    model: vehicle.value.model,
-    year: vehicle.value.year,
-    fuel_type: vehicle.value.fuelType,
-    average_consumption: vehicle.value.averageConsumption,
-    fuel_price: vehicle.value.fuelPrice,
-    maintenance_cost_per_km: vehicle.value.maintenanceCostPerKm,
-    is_active: true,
-    is_primary: true,
-  };
-
-  if (currentVehicle.data?.id) {
-    const cleared = await supabase
-      .from("vehicles")
-      .update({ is_primary: false })
-      .eq("user_id", session.userId)
-      .neq("id", currentVehicle.data.id);
-    if (cleared.error) {
-      return { status: "error", message: "Não foi possível salvar o veículo." };
-    }
-
-    const updated = await supabase
-      .from("vehicles")
-      .update(payload)
-      .eq("id", currentVehicle.data.id)
-      .eq("user_id", session.userId);
-    if (updated.error) {
-      return { status: "error", message: "Não foi possível salvar o veículo." };
-    }
-  } else {
-    const cleared = await supabase
-      .from("vehicles")
-      .update({ is_primary: false })
-      .eq("user_id", session.userId);
-    if (cleared.error) {
-      return { status: "error", message: "Não foi possível salvar o veículo." };
-    }
-
-    const inserted = await supabase.from("vehicles").insert(payload);
-    if (inserted.error) {
-      return { status: "error", message: "Não foi possível salvar o veículo." };
-    }
   }
 
   return null;

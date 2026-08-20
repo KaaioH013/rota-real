@@ -5,7 +5,7 @@ import {
 } from "@/features/journeys/components/entry-forms";
 import { getOpenJourney, loadRecentJourneys } from "@/features/journeys/queries";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
-import { formatDateTime } from "@/lib/dates";
+import { formatDateTime, resolveProfileTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ export default async function EntriesPage() {
     getOpenJourney(),
     loadRecentJourneys(),
   ]);
-  const timeZone = workspace.profile?.timezone ?? "America/Sao_Paulo";
+  const timeZone = resolveProfileTimeZone(workspace.profile?.timezone);
   const journeyOptions = journeys.map((journey) => ({
     id: journey.id,
     label: `${formatDateTime(journey.started_at, timeZone)}${journey.ended_at ? "" : " · aberta"}`,
@@ -39,6 +39,7 @@ export default async function EntriesPage() {
         defaultJourneyId={defaultJourneyId}
         defaultPlatformId={defaultPlatformId}
         defaultVehicleId={workspace.primaryVehicle?.id ?? ""}
+        timeZone={timeZone}
       />
       <ExpenseForm
         title="Combustível"
@@ -51,6 +52,7 @@ export default async function EntriesPage() {
         defaultVehicleId={
           open.journey?.vehicle_id ?? workspace.primaryVehicle?.id ?? ""
         }
+        timeZone={timeZone}
       />
       <ExpenseForm
         title="Outras despesas"
@@ -63,6 +65,7 @@ export default async function EntriesPage() {
         defaultVehicleId={
           open.journey?.vehicle_id ?? workspace.primaryVehicle?.id ?? ""
         }
+        timeZone={timeZone}
       />
     </AppShell>
   );
