@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import {
+  canUpdatePasswordWithRecovery,
   claimsHaveRecoveryAmr,
   RECOVERY_SESSION_COOKIE,
 } from "@/features/auth/callback";
@@ -20,7 +21,10 @@ export async function hasPasswordRecoveryAccess(): Promise<boolean> {
     return false;
   }
 
-  return claimsHaveRecoveryAmr(data.claims) || recoveryCookie;
+  return canUpdatePasswordWithRecovery({
+    hasRecoveryAmr: claimsHaveRecoveryAmr(data.claims),
+    hasRecoveryCookie: recoveryCookie,
+  });
 }
 
 export async function clearPasswordRecoveryCookie(): Promise<void> {

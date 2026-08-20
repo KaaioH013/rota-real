@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   authEmailRedirectTo,
+  canUpdatePasswordWithRecovery,
   claimsHaveRecoveryAmr,
   isAllowedAuthCallbackNext,
   PASSWORD_RECOVERY_PATH,
@@ -48,5 +49,20 @@ describe("callback de autenticação", () => {
     ).toBe(true);
     expect(claimsHaveRecoveryAmr({ amr: ["password"] })).toBe(false);
     expect(claimsHaveRecoveryAmr(null)).toBe(false);
+  });
+
+  it("exige AMR recovery para autorizar troca de senha", () => {
+    expect(
+      canUpdatePasswordWithRecovery({
+        hasRecoveryAmr: false,
+        hasRecoveryCookie: true,
+      }),
+    ).toBe(false);
+    expect(
+      canUpdatePasswordWithRecovery({
+        hasRecoveryAmr: true,
+        hasRecoveryCookie: false,
+      }),
+    ).toBe(true);
   });
 });

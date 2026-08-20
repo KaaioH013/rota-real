@@ -62,3 +62,12 @@ export function claimsHaveRecoveryAmr(claims: unknown): boolean {
     return false;
   });
 }
+
+/** Autorização de troca de senha: AMR recovery é obrigatório; cookie é só UX. */
+export function canUpdatePasswordWithRecovery(input: {
+  hasRecoveryAmr: boolean;
+  hasRecoveryCookie: boolean;
+}): boolean {
+  void input.hasRecoveryCookie;
+  return input.hasRecoveryAmr;
+}
