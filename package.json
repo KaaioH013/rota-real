@@ -11,6 +11,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:public": "playwright test e2e/specs/public",
+    "test:e2e:guard": "node e2e/scripts/assert-production-blocked.mjs",
     "probe": "node scripts/probe-supabase.mjs",
     "probe:supabase": "node scripts/probe-supabase.mjs"
   },
@@ -25,6 +28,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

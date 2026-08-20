@@ -33,5 +33,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "tmp-next"]
+  "exclude": ["node_modules", "tmp-next", "e2e", "playwright.config.ts", "playwright-report", "test-results"]
 }
