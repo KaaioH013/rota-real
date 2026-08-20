@@ -6,7 +6,7 @@ Endereço oficial do app: https://rotareal.csaanalytics.com.br
 
 Você pode instalar o Rota Real na tela inicial do celular (como um aplicativo). Mesmo instalado, é preciso estar conectado à internet para cadastrar, alterar e consultar seus dados financeiros. Lançamentos offline **não** são salvos.
 
-Os prints foram feitos no celular. No computador a mesma informação aparece um pouco mais larga.
+Os prints foram feitos no celular (cerca de 390×844). No computador a mesma informação aparece um pouco mais larga.
 
 ---
 
@@ -17,13 +17,17 @@ O Rota Real ajuda você a acompanhar o dia de trabalho em um só lugar. Use o en
 - iniciar e encerrar **jornadas**;
 - lançar **faturamento** de cada aplicativo;
 - lançar **combustível** e outras despesas;
-- ver **lucro líquido**, **custo por km** e **ganho por hora**.
+- ver **lucro líquido**, **R$/km** e **R$/hora**.
+
+Depois do login, a barra inferior do celular tem cinco destinos: **Início**, **Jornada**, **Lançar**, **Histórico** e **Relatório**. A **Conta** fica no canto superior direito do cabeçalho.
 
 Uma jornada pode ter **mais de um aplicativo ao mesmo tempo**. O relógio é único: o ganho por hora é da jornada inteira, não de cada app.
 
 O cronômetro na tela é só visual. O tempo que entra no cálculo é o horário de início e de fim que você informa.
 
 Mesmo com o app instalado no celular, cadastros e consultas financeiras exigem internet.
+
+![Tela inicial](manual-usuario/imagens/00-landing.png)
 
 ---
 
@@ -58,7 +62,7 @@ A confirmação de e-mail **fica ligada** neste MVP. Isso protege sua conta.
 2. Informe o mesmo e-mail e a senha.
 3. Toque em **Entrar**.
 
-Se esquecer a senha, use **Recuperar senha** na mesma tela. Você recebe um e-mail com link. Depois de abrir o link, defina uma senha nova.
+Se esquecer a senha, use **Esqueci a senha** / **Recuperar senha** na mesma tela. Você recebe um e-mail com link. Depois de abrir o link, defina uma senha nova.
 
 ![Tela de login](manual-usuario/imagens/01-login.png)
 
@@ -66,20 +70,20 @@ Se esquecer a senha, use **Recuperar senha** na mesma tela. Você recebe um e-ma
 
 ## 5. Como concluir o onboarding
 
-Na primeira vez, o app pede três coisas **antes** de abrir o painel:
+Na primeira vez, o app pede três blocos **numerados** antes de abrir o painel:
 
-1. seus dados (nome e fuso horário);
-2. os aplicativos que você usa;
-3. um veículo.
+1. **Seus dados** (nome e fuso horário);
+2. **Aplicativos que você usa**;
+3. **Veículo principal**.
 
-Sem concluir isso, o início, o histórico e o relatório não abrem. Os mesmos campos ficam depois em **Conta**, para editar.
+Sem concluir isso, o início, o histórico e o relatório não abrem. Depois, os mesmos campos ficam em **Conta** (pelo cabeçalho), para editar.
 
 ### Seus dados
 
 - Nome (como você quer ser chamado).
 - Fuso horário (em geral `America/Sao_Paulo`).
 
-Toque em **Continuar** ou **Salvar**, conforme a tela.
+Toque em **Concluir e ir ao painel** na primeira vez, ou **Salvar alterações** quando já estiver na conta.
 
 ![Dados pessoais](manual-usuario/imagens/03-onboarding-dados.png)
 
@@ -94,8 +98,6 @@ Informe:
 - se quiser: consumo médio, preço médio do combustível e **manutenção estimada por km**.
 
 A manutenção por km entra no lucro. Ela **não** é uma conta paga na hora; é uma reserva para desgaste (pneu, revisão etc.).
-
-Toque em **Concluir** na primeira vez ou **Salvar** quando já estiver na conta.
 
 O MVP usa o **veículo principal**. Ao iniciar a jornada, você escolhe esse veículo.
 
@@ -125,7 +127,7 @@ Só pode existir **uma jornada aberta** por vez. Para começar outra, encerre a 
 
 ## 9. Como iniciar uma jornada com Uber e 99 ao mesmo tempo
 
-Se o painel ainda não tiver lançamentos no período, aparece um aviso para começar.
+Se o período filtrado ainda não tiver lançamentos, o início mostra um aviso para começar.
 
 ![Dashboard vazio](manual-usuario/imagens/06-dashboard-vazio.png)
 
@@ -143,7 +145,7 @@ Para iniciar:
 
 ![Uber e 99 na mesma jornada](manual-usuario/imagens/08-selecao-plataformas.png)
 
-Na tela em andamento você vê horário de início, aplicativos, veículo e o tempo de jornada.
+Na tela em andamento você vê o **cronômetro** em destaque, as plataformas ativas, o veículo e o atalho **Lançar faturamento ou despesa**.
 
 ![Jornada em andamento](manual-usuario/imagens/09-jornada-andamento.png)
 
@@ -153,7 +155,7 @@ Na tela em andamento você vê horário de início, aplicativos, veículo e o te
 
 O faturamento é **sempre de um aplicativo**. Se você rodou Uber e 99, lance **dois valores** (um de cada), olhando o total no app da Uber e o total no app da 99.
 
-1. Abra **Lançar**.
+1. Abra **Lançar** (barra inferior) ou o atalho na jornada aberta.
 2. No bloco **Faturamento**, informe o valor.
 3. Escolha o aplicativo (Uber ou 99).
 4. Deixe ligado à jornada aberta. Se for um acerto depois, escolha uma jornada anterior ou “sem jornada”.
@@ -204,6 +206,8 @@ Depois de encerrada, a jornada continua editável no detalhe (horários, km e no
 
 ## 13. Como interpretar os números
 
+No início, o **lucro líquido** aparece em destaque. As outras métricas (faturamento, custos, km, R$/km, R$/hora e quantidade de jornadas) ficam abaixo.
+
 ![Dashboard com resultado](manual-usuario/imagens/13-dashboard-resultado.png)
 
 No computador a mesma tela fica mais espaçada:
@@ -213,19 +217,22 @@ No computador a mesma tela fica mais espaçada:
 **Faturamento**  
 Soma do que você lançou como receita no período (cada valor veio de um aplicativo).
 
+**Custos**  
+Soma das **despesas de caixa** com a **manutenção estimada**.
+
 **Despesas de caixa**  
 Dinheiro que saiu de fato: combustível, comida, pedágio, estacionamento etc.
 
 **Manutenção estimada**  
 Quilômetros da jornada × custo de manutenção por km do veículo. **Não é uma conta paga naquele instante.**
 
-**Lucro líquido total**  
+**Lucro líquido**  
 Faturamento − (despesas de caixa + manutenção estimada).
 
-**Custo por km**  
+**R$/km (custo por km)**  
 Despesas totais (caixa + manutenção estimada) ÷ km informados. Se não houver km, aparece **—**.
 
-**Ganho líquido por hora**  
+**R$/hora (ganho líquido por hora)**  
 Lucro líquido ÷ tempo **total da jornada** (início até o fim). Não existe “ganho por hora da Uber” ou “da 99” quando os dois estão juntos: o relógio é o mesmo.
 
 **Faturamento por aplicativo**  
@@ -239,7 +246,7 @@ Jornadas de poucos minutos deixam o ganho por hora alto: o cálculo é lucro ÷ 
 
 ## 14. Como consultar o histórico
 
-Em **Histórico** você vê as jornadas do período, com aplicativos, veículo, tempo e lucro. O período segue o mesmo filtro do início (hoje, 7 dias, mês ou datas).
+Em **Histórico** você vê as jornadas do período, com status, aplicativos, veículo, tempo e lucro. O período segue o mesmo filtro do início (hoje, 7 dias, mês ou datas).
 
 ![Histórico](manual-usuario/imagens/14-historico.png)
 
@@ -247,21 +254,25 @@ Em **Histórico** você vê as jornadas do período, com aplicativos, veículo, 
 
 ## 15. Como abrir o detalhe de uma jornada
 
-Toque em **Ver detalhe**. Lá estão receitas, despesas e a edição da jornada encerrada (horários, km e notas).
+Toque em **Ver detalhe**. Lá estão o lucro da jornada, receitas, despesas e a edição da jornada encerrada (horários, km e notas).
+
+Para remover um lançamento dos totais, toque em **Arquivar**. O app pede confirmação em dois toques. O lançamento **deixa de contar** no dashboard, no histórico, no relatório e no CSV. Não é exclusão física dos dados.
 
 ![Detalhe da jornada](manual-usuario/imagens/15-detalhe-jornada.png)
+
+![Confirmar arquivamento](manual-usuario/imagens/15b-arquivar-confirmacao.png)
 
 ---
 
 ## 16. Como gerar e interpretar o CSV
 
-Em **Histórico**, toque em **Abrir relatório e CSV**, ou abra o relatório pelo período filtrado.
+Abra **Relatório** na barra inferior (ou **Abrir relatório e CSV** no histórico).
 
-O relatório resume lucro, horas, km, faturamento por app e despesas por categoria.
+O relatório resume lucro, tempo de jornada, km, faturamento por app e despesas por categoria.
 
 ![Relatório](manual-usuario/imagens/16-relatorio.png)
 
-Toque em **Exportar CSV**. O arquivo traz os lançamentos do **mesmo filtro** (período, aplicativo, veículo).
+No bloco **Exportar**, toque em **Baixar CSV**. O arquivo traz os lançamentos do **mesmo filtro** (período, aplicativo, veículo). Lançamentos arquivados **não** entram no CSV.
 
 Colunas principais:
 
@@ -278,13 +289,13 @@ Abra o CSV no celular ou no computador. Se o Excel juntar tudo em uma coluna, us
 
 ## 17. Como editar conta, veículos e aplicativos
 
-Em **Conta** você edita nome, fuso horário, aplicativos e o veículo principal.
+Toque em **Conta** no cabeçalho. Ali você edita nome, fuso horário, aplicativos e o veículo principal.
 
 O MVP trabalha com o **veículo principal**. Dá para evoluir para vários veículos depois; hoje o fluxo é um principal por conta.
 
 ![Conta](manual-usuario/imagens/18-conta.png)
 
-Para sair, toque em **Sair**. Sem login, o início, o histórico e o relatório voltam para a tela **Entrar**.
+Para sair, role até o bloco **Sessão** e toque em **Sair da conta**. Sem login, o início, o histórico e o relatório voltam para a tela **Entrar**.
 
 ![Sair da conta](manual-usuario/imagens/19-logout.png)
 
@@ -304,6 +315,9 @@ Não neste MVP.
 **Posso registrar uma despesa depois?**  
 Sim. Em **Lançar**, escolha a jornada anterior ou deixe sem jornada.
 
+**O que acontece quando eu arquivo um lançamento?**  
+Ele deixa de aparecer nos totais e no CSV. A ação pede confirmação antes de concluir.
+
 **Por que meu lucro pode ser diferente do dinheiro disponível?**  
 O lucro líquido desconta a **manutenção estimada**, que você provavelmente não pagou naquele dia. O dinheiro no bolso fica mais perto do faturamento menos as **despesas de caixa**.
 
@@ -315,6 +329,9 @@ No MVP você configura o veículo principal em **Conta** e escolhe esse veículo
 
 **Como meus dados são protegidos?**  
 Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. Não compartilhe sua senha.
+
+**Onde fica Relatório e Conta?**  
+**Relatório** está na barra inferior. **Conta** fica no cabeçalho.
 
 **Posso instalar o Rota Real no celular?**  
 Sim. Veja o capítulo **19. Instalar o Rota Real no celular**. Os dados ficam na nuvem e exigem internet.
