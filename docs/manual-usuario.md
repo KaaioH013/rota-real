@@ -2,13 +2,17 @@
 
 Este guia é para o motorista de aplicativo que quer saber **quanto sobrou de verdade** depois das despesas. Os dados são lançados por você. O Rota Real **não** lê a tela da Uber, da 99 ou do inDrive e **não** usa GPS.
 
+Endereço oficial do app: https://rotareal.csaanalytics.com.br
+
+Você pode instalar o Rota Real na tela inicial do celular (como um aplicativo). Mesmo instalado, é preciso estar conectado à internet para cadastrar, alterar e consultar seus dados financeiros. Lançamentos offline **não** são salvos.
+
 Os prints foram feitos no celular. No computador a mesma informação aparece um pouco mais larga.
 
 ---
 
 ## 1. Visão geral
 
-O Rota Real ajuda você a acompanhar o dia de trabalho em um só lugar:
+O Rota Real ajuda você a acompanhar o dia de trabalho em um só lugar. Use o endereço oficial https://rotareal.csaanalytics.com.br ou o ícone instalado na tela inicial (capítulo 19).
 
 - iniciar e encerrar **jornadas**;
 - lançar **faturamento** de cada aplicativo;
@@ -19,11 +23,13 @@ Uma jornada pode ter **mais de um aplicativo ao mesmo tempo**. O relógio é ún
 
 O cronômetro na tela é só visual. O tempo que entra no cálculo é o horário de início e de fim que você informa.
 
+Mesmo com o app instalado no celular, cadastros e consultas financeiras exigem internet.
+
 ---
 
 ## 2. Como criar conta
 
-1. Abra o Rota Real.
+1. Abra https://rotareal.csaanalytics.com.br (ou o ícone instalado na tela inicial).
 2. Toque em **Criar conta** (na primeira tela) ou em **Criar cadastro** na tela de login.
 3. Informe seu nome, um e-mail e uma senha (mínimo 8 caracteres).
 4. Toque em **Criar conta**.
@@ -310,31 +316,45 @@ No MVP você configura o veículo principal em **Conta** e escolhe esse veículo
 **Como meus dados são protegidos?**  
 Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. Não compartilhe sua senha.
 
----
-
-## 18A. Como instalar no celular
-
-Você pode usar o Rota Real como um app na tela inicial (PWA). Os dados continuam na nuvem; **não** há modo offline para lançar corridas.
-
-### Android
-
-1. Abra o site no **Chrome**.
-2. No menu, escolha **Instalar app** ou **Adicionar à tela inicial**.
-3. Confirme. O ícone **Rota Real** abre direto a área logada.
-
-### iPhone
-
-1. Abra o site no **Safari**.
-2. Toque em **Compartilhar** → **Adicionar à Tela de Início**.
-3. Confirme. Use o Safari para instalar; outros navegadores no iPhone podem não oferecer o mesmo fluxo.
-
-Se ficar sem internet, aparece só um aviso para reconectar — sem números antigos na tela.
-
-> O PDF `docs/manual-usuario.pdf` ainda não inclui esta seção; regenerar o PDF depois, se for distribuir o manual impresso.
+**Posso instalar o Rota Real no celular?**  
+Sim. Veja o capítulo **19. Instalar o Rota Real no celular**. Os dados ficam na nuvem e exigem internet.
 
 ---
 
-## 19. Limitações atuais
+## 19. Instalar o Rota Real no celular
+
+Você pode instalar o Rota Real na tela inicial e abri-lo como um aplicativo (PWA). O endereço oficial é https://rotareal.csaanalytics.com.br.
+
+Importante:
+
+- depois de instalado, o ícone abre o app normalmente;
+- para cadastrar, alterar ou consultar jornadas, receitas e despesas, **é necessário internet**;
+- o Rota Real **não** salva lançamentos sem conexão;
+- o nome da opção no menu pode variar conforme a versão do Chrome, do Safari ou do celular.
+
+Não incluímos capturas da instalação neste capítulo: o fluxo depende do aparelho e do navegador.
+
+### Android (Chrome)
+
+1. Abra https://rotareal.csaanalytics.com.br no **Chrome**.
+2. Toque no menu do Chrome (em geral os três pontinhos no canto superior).
+3. Escolha **Instalar app** ou **Adicionar à tela inicial** (o texto pode variar).
+4. Confirme a instalação.
+5. Abra o Rota Real pelo novo ícone na tela inicial.
+
+### iPhone (Safari)
+
+1. Abra https://rotareal.csaanalytics.com.br no **Safari** (use o Safari para este fluxo).
+2. Toque no botão **Compartilhar**.
+3. Escolha **Adicionar à Tela de Início**.
+4. Confirme o nome **Rota Real** e toque em **Adicionar**.
+5. Abra o Rota Real pelo novo ícone na tela inicial.
+
+Se ficar sem internet, o app mostra um aviso para reconectar — sem números financeiros antigos na tela.
+
+---
+
+## 20. Limitações atuais
 
 - Lançamentos são **manuais**.
 - **Não** há GPS.
@@ -343,7 +363,7 @@ Se ficar sem internet, aparece só um aviso para reconectar — sem números ant
 - O tempo registrado é **tempo de jornada**, não “tempo online real” do aplicativo.
 - Não há pagamento, plano pago, fórum, radar nem aplicativo nativo neste MVP.
 - O ganho por hora de uma jornada muito curta fica alto, porque o cálculo é lucro ÷ horas.
-- **Não** há lançamentos offline; a PWA prioriza dados atualizados.
+- **Não** há lançamentos offline; a instalação na tela inicial prioriza dados atualizados na nuvem.
 
 ---
 

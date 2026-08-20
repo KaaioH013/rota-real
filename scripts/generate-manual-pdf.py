@@ -162,6 +162,9 @@ def write_cover(pdf: ManualPDF) -> None:
     pdf.set_xy(18, 248)
     pdf.set_font("Body", size=11)
     pdf.cell(0, 8, "Agosto de 2026")
+    pdf.set_xy(18, 260)
+    pdf.set_font("Body", size=10)
+    pdf.cell(0, 8, "https://rotareal.csaanalytics.com.br")
 
 
 def write_toc(pdf: ManualPDF, chapters: list[str], pages: list[int] | None) -> None:
