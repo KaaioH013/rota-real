@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   description:
     "Gestão financeira para motoristas de aplicativo: jornadas, faturamento, km, despesas e lucro real.",
   icons: {
-    icon: [{ url: "/brand/rota-real-icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/brand/rota-real-icon.svg", type: "image/svg+xml" }],
+    icon: [{ url: "/brand/rota-real-icon.png", type: "image/png" }],
+    apple: [{ url: "/brand/rota-real-icon.png", type: "image/png" }],
   },
   openGraph: {
     type: "website",
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
       "Controle jornada, faturamento, quilômetros e despesas. Veja quanto realmente sobra.",
     images: [
       {
-        url: "/brand/rota-real-icon.svg",
-        width: 128,
-        height: 128,
+        url: "/brand/rota-real-icon.png",
+        width: 1254,
+        height: 1254,
         alt: "Rota Real",
       },
     ],

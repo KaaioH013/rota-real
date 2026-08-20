@@ -15,31 +15,37 @@ export function RotaRealLogo({
   className,
   priority = false,
 }: RotaRealLogoProps) {
-  const image =
+  const mark = (
+    <Image
+      src="/brand/rota-real-icon.png"
+      alt=""
+      width={40}
+      height={40}
+      priority={priority}
+      className="h-10 w-10 shrink-0 object-contain"
+    />
+  );
+
+  const content =
     variant === "mark" ? (
-      <Image
-        src="/brand/rota-real-icon.svg"
-        alt="Rota Real"
-        width={40}
-        height={40}
-        priority={priority}
-        unoptimized
-        className={cn("h-10 w-10 shrink-0", className)}
-      />
+      <span className={cn("inline-flex items-center", className)} aria-label="Rota Real">
+        {mark}
+      </span>
     ) : (
-      <Image
-        src="/brand/rota-real-logo.svg"
-        alt="Rota Real"
-        width={186}
-        height={48}
-        priority={priority}
-        unoptimized
-        className={cn("h-10 w-auto max-w-[min(100%,12.5rem)]", className)}
-      />
+      <span
+        className={cn("inline-flex items-center gap-2.5", className)}
+        aria-label="Rota Real"
+      >
+        {mark}
+        <span className="text-[1.35rem] font-bold leading-none tracking-tight">
+          <span className="text-brand-ink">Rota</span>
+          <span className="text-brand"> Real</span>
+        </span>
+      </span>
     );
 
   if (!href) {
-    return image;
+    return content;
   }
 
   return (
@@ -47,7 +53,7 @@ export function RotaRealLogo({
       href={href}
       className="inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
-      {image}
+      {content}
     </Link>
   );
 }
