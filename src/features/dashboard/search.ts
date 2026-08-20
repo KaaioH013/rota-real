@@ -5,6 +5,15 @@ import { isValidYmd } from "@/lib/dates";
 export type SearchRecord = Record<string, string | string[] | undefined>;
 
 const PERIODS = ["today", "7d", "month", "custom"] as const;
+export const DETAIL_METRICS = [
+  "faturamento",
+  "despesas",
+  "manutencao",
+  "lucro",
+] as const;
+
+export type DetailMetric = (typeof DETAIL_METRICS)[number];
+
 const uuidField = z.string().uuid();
 
 function readParam(searchParams: SearchRecord, key: string): string {
@@ -22,6 +31,12 @@ export type PeriodSearch = {
   message: string | null;
 };
 
+export type DetailSearch = PeriodSearch & {
+  metric: DetailMetric;
+  metricInvalid: boolean;
+  metricMessage: string | null;
+};
+
 export function parsePeriodSearch(searchParams: SearchRecord): PeriodSearch {
   const rawPeriod = readParam(searchParams, "period");
   const rawFrom = readParam(searchParams, "from");
@@ -35,10 +50,14 @@ export function parsePeriodSearch(searchParams: SearchRecord): PeriodSearch {
     : "today";
 
   const platformId = rawPlatform
-    ? (uuidField.safeParse(rawPlatform).success ? rawPlatform : "")
+    ? uuidField.safeParse(rawPlatform).success
+      ? rawPlatform
+      : ""
     : "";
   const vehicleId = rawVehicle
-    ? (uuidField.safeParse(rawVehicle).success ? rawVehicle : "")
+    ? uuidField.safeParse(rawVehicle).success
+      ? rawVehicle
+      : ""
     : "";
 
   const platformInvalid = rawPlatform.length > 0 && platformId.length === 0;
@@ -102,14 +121,51 @@ export function parsePeriodSearch(searchParams: SearchRecord): PeriodSearch {
   };
 }
 
+export function parseDetailMetric(raw: string): {
+  metric: DetailMetric;
+  invalid: boolean;
+  message: string | null;
+} {
+  if (!raw) {
+    return {
+      metric: "lucro",
+      invalid: true,
+      message: "Métrica ausente. Mostrando lucro.",
+    };
+  }
+  if ((DETAIL_METRICS as readonly string[]).includes(raw)) {
+    return { metric: raw as DetailMetric, invalid: false, message: null };
+  }
+  return {
+    metric: "lucro",
+    invalid: true,
+    message: "Métrica inválida. Mostrando lucro.",
+  };
+}
+
+export function parseDetailSearch(searchParams: SearchRecord): DetailSearch {
+  const period = parsePeriodSearch(searchParams);
+  const metric = parseDetailMetric(readParam(searchParams, "metric"));
+  return {
+    ...period,
+    metric: metric.metric,
+    metricInvalid: metric.invalid,
+    metricMessage: metric.message,
+  };
+}
+
 export function queryString(input: {
   period: PeriodKey;
   from?: string;
   to?: string;
   platformId?: string;
   vehicleId?: string;
+  metric?: DetailMetric;
 }): string {
   const params = new URLSearchParams();
+  if (input.metric) {
+    params.set("metric", input.metric);
+  }
   params.set("period", input.period);
   if (input.period === "custom" && input.from && input.to) {
     params.set("from", input.from);
@@ -122,4 +178,28 @@ export function queryString(input: {
     params.set("vehicle", input.vehicleId);
   }
   return params.toString();
+}
+
+export function detailHref(
+  metric: DetailMetric,
+  filters: {
+    period: PeriodKey;
+    from?: string;
+    to?: string;
+    platformId?: string;
+    vehicleId?: string;
+  },
+): string {
+  return `/app/detalhe?${queryString({ ...filters, metric })}`;
+}
+
+export function dashboardHref(filters: {
+  period: PeriodKey;
+  from?: string;
+  to?: string;
+  platformId?: string;
+  vehicleId?: string;
+}): string {
+  const qs = queryString(filters);
+  return qs ? `/app?${qs}` : "/app";
 }

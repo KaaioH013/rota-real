@@ -6,9 +6,13 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { MoneyValue } from "@/components/ui/money-value";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { Metric } from "@/features/dashboard/components/metric";
+import { OpenJourneyStrip } from "@/features/dashboard/components/open-journey-strip";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
-import { JourneyTimer } from "@/features/journeys/components/journey-timer";
-import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
+import {
+  detailHref,
+  parsePeriodSearch,
+  queryString,
+} from "@/features/dashboard/search";
 import { cn } from "@/lib/cn";
 import {
   formatCents,
@@ -19,7 +23,7 @@ import { getOpenJourney, loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { filterPeriodRows } from "@/features/reports/csv";
-import { formatTime, periodBounds, resolveProfileTimeZone, ymdInTimeZone } from "@/lib/dates";
+import { periodBounds, resolveProfileTimeZone, ymdInTimeZone } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -119,6 +123,10 @@ export default async function AppHomePage({ searchParams }: PageProps) {
     .slice(0, 8);
 
   const csvHref = `/app/relatorio/csv?${queryString(filters)}`;
+  const empty =
+    filtered.journeys.length === 0 &&
+    filtered.revenues.length === 0 &&
+    filtered.expenses.length === 0;
 
   return (
     <AppShell
@@ -136,53 +144,6 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         </StatusBanner>
       ) : null}
 
-      {open.journey ? (
-        <Card accent className="space-y-3">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <p className="text-sm font-semibold text-brand">Jornada em andamento</p>
-              <p className="mt-1 text-sm text-brand-muted">
-                Desde {formatTime(open.journey.started_at, timeZone)} ·{" "}
-                {openPlatforms.join(" · ") || "—"}
-              </p>
-            </div>
-          </div>
-          <p className="text-3xl font-semibold tabular-nums tracking-tight text-brand-ink">
-            <JourneyTimer startedAt={open.journey.started_at} />
-          </p>
-          <p className="text-xs text-text-tertiary">
-            Tempo de jornada · Veículo: {openVehicle ?? "—"}
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <Link
-              href="/app/lancar"
-              className={cn(buttonClassName("secondary"), "w-full")}
-            >
-              Lançar
-            </Link>
-            <Link
-              href="/app/jornada"
-              className={cn(buttonClassName("primary"), "w-full")}
-            >
-              Continuar
-            </Link>
-          </div>
-        </Card>
-      ) : (
-        <Card className="space-y-3">
-          <p className="text-sm font-semibold text-brand-ink">Pronto para rodar?</p>
-          <p className="text-sm text-brand-muted">
-            Inicie a jornada para registrar tempo, apps e lançamentos do turno.
-          </p>
-          <Link
-            href="/app/jornada"
-            className={cn(buttonClassName("primary"), "w-full")}
-          >
-            Iniciar jornada
-          </Link>
-        </Card>
-      )}
-
       <PeriodFilters
         action="/app"
         period={filters.period}
@@ -195,12 +156,101 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         warning={filters.message}
       />
 
-      {filtered.journeys.length === 0 &&
-      filtered.revenues.length === 0 &&
-      filtered.expenses.length === 0 ? (
+      <Metric
+        emphasize
+        label="Lucro líquido"
+        cents={totals.netProfitCents}
+        tone="auto"
+        hint={`${bounds.label} · toque para ver a fórmula.`}
+        href={detailHref("lucro", filters)}
+        detailLabel="Abrir composição do lucro"
+      />
+
+      <div className="grid grid-cols-2 gap-3">
+        <Metric
+          label="Faturamento"
+          cents={totals.revenueCents}
+          tone="neutral"
+          hint="Soma das receitas."
+          href={detailHref("faturamento", filters)}
+          detailLabel="Ver receitas do período"
+        />
+        <Metric
+          label="Despesas"
+          cents={totals.cashExpenseCents}
+          tone="cost"
+          hint="Despesas de caixa."
+          href={detailHref("despesas", filters)}
+          detailLabel="Ver despesas do período"
+        />
+        <Metric
+          label="Manutenção"
+          cents={totals.maintenanceCents}
+          tone="cost"
+          hint="Estimativa por km."
+          href={detailHref("manutencao", filters)}
+          detailLabel="Ver cálculo de manutenção"
+        />
+        <Metric
+          label="Km rodados"
+          value={
+            totals.totalKilometers > 0
+              ? `${String(totals.totalKilometers).replace(".", ",")} km`
+              : "—"
+          }
+        />
+        <Metric
+          label="R$/km"
+          cents={
+            totals.costPerKmCents === null ? null : totals.costPerKmCents
+          }
+          tone="cost"
+          hint="Despesas totais ÷ km."
+        />
+        <Metric
+          label="R$/hora"
+          cents={
+            totals.netPerHourCents === null ? null : totals.netPerHourCents
+          }
+          tone="auto"
+          hint="Lucro ÷ tempo de jornada."
+        />
+        <Metric
+          label="Jornadas"
+          value={String(totals.journeyCount)}
+          hint={`Tempo: ${formatDuration(totals.durationMinutes)}`}
+        />
+      </div>
+
+      {open.journey ? (
+        <OpenJourneyStrip
+          startedAt={open.journey.started_at}
+          platformsLabel={openPlatforms.join(" · ")}
+          vehicleLabel={openVehicle ?? null}
+        />
+      ) : (
+        <Card className="flex min-h-14 flex-col justify-center gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-brand-ink">
+              Pronto para rodar?
+            </p>
+            <p className="text-xs text-brand-muted">
+              Inicie a jornada na aba Jornada.
+            </p>
+          </div>
+          <Link
+            href="/app/jornada"
+            className={cn(buttonClassName("primary"), "w-full sm:w-auto")}
+          >
+            Iniciar jornada
+          </Link>
+        </Card>
+      )}
+
+      {empty ? (
         <EmptyState
           title="Sem lançamentos neste período"
-          description="Inicie uma jornada e registre faturamento e despesas para ver o lucro real."
+          description="Inicie uma jornada e registre faturamento e despesas para ver o lucro real. Os totais acima ficam zerados até houver dados."
           action={
             <Link
               href="/app/jornada"
@@ -212,58 +262,6 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         />
       ) : (
         <>
-          <Metric
-            emphasize
-            label="Lucro líquido"
-            cents={totals.netProfitCents}
-            tone="auto"
-            hint="Faturamento − (despesas de caixa + manutenção estimada)."
-          />
-
-          <div className="grid grid-cols-2 gap-3">
-            <Metric
-              label="Faturamento"
-              cents={totals.revenueCents}
-              tone="neutral"
-              hint="Soma das receitas no período."
-            />
-            <Metric
-              label="Custos"
-              cents={totals.cashExpenseCents + totals.maintenanceCents}
-              tone="cost"
-              hint="Caixa + manutenção estimada."
-            />
-            <Metric
-              label="Km rodados"
-              value={
-                totals.totalKilometers > 0
-                  ? `${String(totals.totalKilometers).replace(".", ",")} km`
-                  : "—"
-              }
-            />
-            <Metric
-              label="R$/km"
-              cents={
-                totals.costPerKmCents === null ? null : totals.costPerKmCents
-              }
-              tone="cost"
-              hint="Despesas totais ÷ km. Sem km suficiente mostra —."
-            />
-            <Metric
-              label="R$/hora"
-              cents={
-                totals.netPerHourCents === null ? null : totals.netPerHourCents
-              }
-              tone="auto"
-              hint="Lucro ÷ tempo de jornada. Sem ganho por app."
-            />
-            <Metric
-              label="Jornadas"
-              value={String(totals.journeyCount)}
-              hint={`Tempo: ${formatDuration(totals.durationMinutes)}`}
-            />
-          </div>
-
           <Card className="space-y-3">
             <h2 className="text-base font-semibold text-brand-ink">
               Faturamento por aplicativo

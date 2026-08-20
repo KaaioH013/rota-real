@@ -24,7 +24,7 @@ type AppShellProps = {
 
 function isActivePath(pathname: string, href: string): boolean {
   if (href === "/app") {
-    return pathname === "/app";
+    return pathname === "/app" || pathname.startsWith("/app/detalhe");
   }
 
   return pathname === href || pathname.startsWith(`${href}/`);
