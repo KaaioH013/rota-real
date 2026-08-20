@@ -55,26 +55,28 @@ export function StartJourneyForm({
         </SelectField>
 
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium text-slate-800">
+          <legend className="text-sm font-medium text-brand-ink">
             Aplicativos desta jornada
           </legend>
           {platforms.map((platform) => (
             <label
               key={platform.id}
-              className="flex min-h-11 items-center gap-2 text-sm"
+              className="flex min-h-11 items-center gap-3 rounded-xl border border-border px-3.5 text-sm text-brand-ink transition-colors has-[:checked]:border-brand/40 has-[:checked]:bg-brand-mint/40"
             >
               <input
                 type="checkbox"
                 name="platformIds"
                 value={platform.id}
                 defaultChecked={selected.has(platform.id)}
-                className="size-4"
+                className="size-4 accent-brand"
               />
               {platform.name}
             </label>
           ))}
           {state.fieldErrors?.platformIds ? (
-            <p className="text-sm text-red-700">{state.fieldErrors.platformIds}</p>
+            <p className="text-sm text-danger" role="alert">
+              {state.fieldErrors.platformIds}
+            </p>
           ) : null}
         </fieldset>
 

@@ -136,30 +136,43 @@ export default async function AppHomePage({ searchParams }: PageProps) {
       ) : null}
 
       {open.journey ? (
-        <Card className="space-y-2">
-          <p className="text-sm font-semibold">Jornada em andamento</p>
-          <p className="text-sm text-slate-600">
-            Iniciada às {formatTime(open.journey.started_at, timeZone)}
+        <Card accent className="space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-brand">Jornada em andamento</p>
+              <p className="mt-1 text-sm text-brand-muted">
+                Desde {formatTime(open.journey.started_at, timeZone)} ·{" "}
+                {openPlatforms.join(" · ") || "—"}
+              </p>
+            </div>
+          </div>
+          <p className="text-3xl font-semibold tabular-nums tracking-tight text-brand-ink">
+            <JourneyTimer startedAt={open.journey.started_at} />
           </p>
-          <p className="text-sm text-slate-600">
-            Plataformas: {openPlatforms.join(" e ") || "—"}
+          <p className="text-xs text-text-tertiary">
+            Tempo de jornada · Veículo: {openVehicle ?? "—"}
           </p>
-          <p className="text-sm text-slate-600">
-            Veículo: {openVehicle ?? "—"}
-          </p>
-          <p className="text-sm text-slate-600">
-            Tempo de jornada: <JourneyTimer startedAt={open.journey.started_at} />
-          </p>
-          <Link
-            href="/app/jornada"
-            className={cn(buttonClassName("primary"), "w-full")}
-          >
-            Continuar jornada
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href="/app/lancar"
+              className={cn(buttonClassName("secondary"), "w-full")}
+            >
+              Lançar
+            </Link>
+            <Link
+              href="/app/jornada"
+              className={cn(buttonClassName("primary"), "w-full")}
+            >
+              Continuar
+            </Link>
+          </div>
         </Card>
       ) : (
         <Card className="space-y-3">
-          <p className="text-sm text-slate-600">Nenhuma jornada aberta.</p>
+          <p className="text-sm font-semibold text-brand-ink">Pronto para rodar?</p>
+          <p className="text-sm text-brand-muted">
+            Inicie a jornada para registrar tempo, apps e lançamentos do turno.
+          </p>
           <Link
             href="/app/jornada"
             className={cn(buttonClassName("primary"), "w-full")}
@@ -187,29 +200,36 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         <EmptyState
           title="Sem lançamentos neste período"
           description="Inicie uma jornada e registre faturamento e despesas para ver o lucro real."
+          action={
+            <Link
+              href="/app/jornada"
+              className={cn(buttonClassName("primary"), "w-full max-w-xs")}
+            >
+              Ir para jornada
+            </Link>
+          }
         />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <Metric
+            emphasize
+            label="Lucro líquido"
+            value={formatCents(totals.netProfitCents)}
+            hint="Faturamento − (despesas de caixa + manutenção estimada)."
+          />
+
+          <div className="grid grid-cols-2 gap-3">
             <Metric
               label="Faturamento"
               value={formatCents(totals.revenueCents)}
               hint="Soma das receitas no período."
             />
             <Metric
-              label="Despesas de caixa"
-              value={formatCents(totals.cashExpenseCents)}
-              hint="Combustível e outros gastos pagos."
-            />
-            <Metric
-              label="Manutenção estimada"
-              value={formatCents(totals.maintenanceCents)}
-              hint="Km da jornada × custo de manutenção por km do veículo."
-            />
-            <Metric
-              label="Lucro líquido total"
-              value={formatCents(totals.netProfitCents)}
-              hint="Faturamento − despesas totais."
+              label="Custos"
+              value={formatCents(
+                totals.cashExpenseCents + totals.maintenanceCents,
+              )}
+              hint="Caixa + manutenção estimada."
             />
             <Metric
               label="Km rodados"
@@ -220,48 +240,60 @@ export default async function AppHomePage({ searchParams }: PageProps) {
               }
             />
             <Metric
-              label="Custo por km"
+              label="R$/km"
               value={formatCents(totals.costPerKmCents)}
               hint="Despesas totais ÷ km. Sem km suficiente mostra —."
             />
             <Metric
-              label="Ganho líquido por hora"
+              label="R$/hora"
               value={formatCents(totals.netPerHourCents)}
-              hint="Lucro da jornada total ÷ tempo de jornada. Sem ganho por app."
+              hint="Lucro ÷ tempo de jornada. Sem ganho por app."
             />
             <Metric
               label="Jornadas"
               value={String(totals.journeyCount)}
-              hint={`Tempo de jornada: ${formatDuration(totals.durationMinutes)}`}
+              hint={`Tempo: ${formatDuration(totals.durationMinutes)}`}
             />
           </div>
 
-          <Card className="space-y-2">
-            <h2 className="text-base font-semibold">Faturamento por aplicativo</h2>
+          <Card className="space-y-3">
+            <h2 className="text-base font-semibold text-brand-ink">
+              Faturamento por aplicativo
+            </h2>
             {Object.keys(totals.revenueByPlatformCents).length === 0 ? (
-              <p className="text-sm text-slate-600">—</p>
+              <p className="text-sm text-brand-muted">—</p>
             ) : (
               Object.entries(totals.revenueByPlatformCents).map(
                 ([platformId, cents]) => (
-                  <p key={platformId} className="flex justify-between text-sm">
+                  <p
+                    key={platformId}
+                    className="flex justify-between gap-3 text-sm text-brand-ink"
+                  >
                     <span>{platformName.get(platformId) ?? "App"}</span>
-                    <span className="tabular-nums">{formatCents(cents)}</span>
+                    <span className="tabular-nums font-medium">
+                      {formatCents(cents)}
+                    </span>
                   </p>
                 ),
               )
             )}
             {!totals.canShowPlatformNet ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs leading-5 text-text-tertiary">
                 Há despesas gerais. Não mostramos lucro líquido por aplicativo
                 para não ratear custos.
               </p>
             ) : null}
             {Object.keys(totals.directExpenseByPlatformCents).length > 0 ? (
-              <div className="space-y-1 pt-2">
-                <p className="text-sm font-medium">Custos diretos por aplicativo</p>
+              <div className="space-y-2 border-t border-border pt-3">
+                <p className="text-sm font-medium text-brand-ink">
+                  Custos diretos por aplicativo
+                </p>
                 {Object.entries(totals.directExpenseByPlatformCents).map(
                   ([platformId, cents]) => (
-                    <p key={platformId} className="flex justify-between text-sm">
+                    <p
+                      key={platformId}
+                      className="flex justify-between gap-3 text-sm"
+                    >
                       <span>{platformName.get(platformId) ?? "App"}</span>
                       <span className="tabular-nums">{formatCents(cents)}</span>
                     </p>
@@ -273,17 +305,31 @@ export default async function AppHomePage({ searchParams }: PageProps) {
         </>
       )}
 
-      <Card className="space-y-2">
-        <h2 className="text-base font-semibold">Últimos lançamentos</h2>
+      <Card className="space-y-3">
+        <h2 className="text-base font-semibold text-brand-ink">
+          Últimos lançamentos
+        </h2>
         {latest.length === 0 ? (
-          <p className="text-sm text-slate-600">Nenhum lançamento ainda.</p>
+          <p className="text-sm text-brand-muted">Nenhum lançamento ainda.</p>
         ) : (
-          latest.map((item) => (
-            <p key={item.id} className="flex justify-between gap-2 text-sm">
-              <span>{item.label}</span>
-              <span className="tabular-nums">{formatCents(item.cents)}</span>
-            </p>
-          ))
+          <ul className="divide-y divide-border">
+            {latest.map((item) => (
+              <li
+                key={item.id}
+                className="flex justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
+              >
+                <span className="text-brand-muted">{item.label}</span>
+                <span
+                  className={cn(
+                    "tabular-nums font-medium",
+                    item.cents < 0 ? "text-danger" : "text-brand-ink",
+                  )}
+                >
+                  {formatCents(item.cents)}
+                </span>
+              </li>
+            ))}
+          </ul>
         )}
       </Card>
 

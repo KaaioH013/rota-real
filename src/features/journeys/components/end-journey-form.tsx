@@ -49,11 +49,11 @@ export function EndJourneyForm({
           error={state.fieldErrors?.kilometers}
         />
         <TextField name="notes" label="Observações" />
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-text-tertiary">
           Início registrado:{" "}
           {toDatetimeLocalValue(startedAt, timeZone).replace("T", " ")}
         </p>
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending} className="w-full sm:w-full">
           Encerrar jornada
         </Button>
       </form>

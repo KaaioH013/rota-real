@@ -10,7 +10,7 @@ export default async function OnboardingPage() {
   return (
     <AuthShell
       title="Configurar sua conta"
-      description="Informe seu nome, o veículo principal e os aplicativos que você usa. Ainda não há integração automática com Uber, 99 ou inDrive."
+      description="Em três blocos curtos: seus dados, aplicativos e veículo. Ainda sem integração automática com Uber, 99 ou inDrive."
     >
       <WorkspaceForm
         mode="onboarding"

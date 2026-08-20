@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import {
   deleteExpenseAction,
   deleteRevenueAction,
@@ -40,7 +40,7 @@ export function RevenueForm(props: SharedProps) {
   return (
     <Card>
       <form action={formAction} className="space-y-4">
-        <h2 className="text-base font-semibold">Faturamento</h2>
+        <h2 className="text-base font-semibold text-brand-ink">Faturamento</h2>
         {pending ? <StatusBanner tone="info">Salvando…</StatusBanner> : null}
         {state.status === "error" && state.message ? (
           <StatusBanner tone="error">{state.message}</StatusBanner>
@@ -111,7 +111,7 @@ export function ExpenseForm({
   return (
     <Card>
       <form action={formAction} className="space-y-4">
-        <h2 className="text-base font-semibold">{title}</h2>
+        <h2 className="text-base font-semibold text-brand-ink">{title}</h2>
         {pending ? <StatusBanner tone="info">Salvando…</StatusBanner> : null}
         {state.status === "error" && state.message ? (
           <StatusBanner tone="error">{state.message}</StatusBanner>
@@ -201,20 +201,46 @@ export function DeleteEntryButton({
 }) {
   const action = type === "revenue" ? deleteRevenueAction : deleteExpenseAction;
   const [state, formAction, pending] = useActionState(action, idleFormState);
+  const [confirming, setConfirming] = useState(false);
+
+  if (!confirming) {
+    return (
+      <button
+        type="button"
+        onClick={() => setConfirming(true)}
+        className="inline-flex min-h-11 items-center text-sm font-medium text-danger"
+        aria-label="Arquivar lançamento"
+      >
+        Arquivar
+      </button>
+    );
+  }
 
   return (
-    <form action={formAction} className="flex flex-col items-end gap-1">
+    <form action={formAction} className="flex flex-col items-end gap-1.5">
       <input type="hidden" name="id" value={id} />
-      <button
-        type="submit"
-        disabled={pending}
-        className="text-sm font-medium text-red-700 disabled:opacity-60"
-        aria-label="Excluir lançamento"
-      >
-        {pending ? "Excluindo…" : "Excluir"}
-      </button>
+      <p className="max-w-[11rem] text-right text-xs leading-4 text-brand-muted">
+        Arquivar este lançamento? Ele some dos totais.
+      </p>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setConfirming(false)}
+          className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-brand-muted"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex min-h-11 items-center rounded-xl bg-danger-bg px-3 text-sm font-semibold text-danger disabled:opacity-60"
+          aria-label="Confirmar arquivamento"
+        >
+          {pending ? "Arquivando…" : "Confirmar"}
+        </button>
+      </div>
       {state.status === "error" && state.message ? (
-        <p className="max-w-[12rem] text-right text-xs text-red-700" role="alert">
+        <p className="max-w-[12rem] text-right text-xs text-danger" role="alert">
           {state.message}
         </p>
       ) : null}

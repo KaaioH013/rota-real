@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
+import { Badge } from "@/components/ui/badge";
+import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/cn";
 import { formatCents, formatDuration, summarizeJourney } from "@/features/finance/calc";
 import { EndJourneyForm } from "@/features/journeys/components/end-journey-form";
 import { JourneyTimer } from "@/features/journeys/components/journey-timer";
@@ -62,31 +65,47 @@ export default async function JourneyPage() {
 
   return (
     <AppShell title="Jornada em andamento">
-      <Card className="space-y-2">
-        <p className="text-sm text-slate-600">
-          Jornada iniciada às {formatTime(open.journey.started_at, timeZone)}
-        </p>
-        <p className="text-sm text-slate-600">
-          Plataformas: {platformNames.join(" e ")}
-        </p>
-        <p className="text-sm text-slate-600">
-          Veículo: {vehicle?.name ?? "—"}
-        </p>
-        <p className="text-sm font-semibold">
-          Tempo de jornada: <JourneyTimer startedAt={open.journey.started_at} />
-        </p>
-        <p className="text-sm">
-          Faturamento até agora: {formatCents(totals.revenueCents)}
-        </p>
-        <p className="text-xs text-slate-500">
+      <Card accent className="space-y-4">
+        <div className="flex flex-wrap gap-2">
+          {platformNames.map((name) => (
+            <Badge key={String(name)} tone="brand">
+              {name}
+            </Badge>
+          ))}
+        </div>
+        <div>
+          <p className="text-sm text-brand-muted">Tempo de jornada</p>
+          <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight text-brand-ink">
+            <JourneyTimer startedAt={open.journey.started_at} />
+          </p>
+          <p className="mt-2 text-sm text-brand-muted">
+            Desde {formatTime(open.journey.started_at, timeZone)} ·{" "}
+            {vehicle?.name ?? "—"}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 rounded-xl bg-surface/80 p-3">
+          <div>
+            <p className="text-xs text-text-tertiary">Faturamento</p>
+            <p className="mt-0.5 text-base font-semibold tabular-nums">
+              {formatCents(totals.revenueCents)}
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-text-tertiary">Lucro até agora</p>
+            <p className="mt-0.5 text-base font-semibold tabular-nums">
+              {formatCents(totals.netProfitCents)}
+            </p>
+          </div>
+        </div>
+        <p className="text-xs leading-5 text-text-tertiary">
           Duração pelos timestamps: {formatDuration(totals.durationMinutes)}. O
           cronômetro é só visual.
         </p>
         <Link
           href="/app/lancar"
-          className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 px-4 text-sm font-semibold"
+          className={cn(buttonClassName("primary"), "w-full")}
         >
-          Registrar faturamento ou despesa
+          Lançar faturamento ou despesa
         </Link>
       </Card>
       <EndJourneyForm

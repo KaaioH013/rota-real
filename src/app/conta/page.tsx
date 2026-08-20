@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/app-shell";
+import { Card } from "@/components/ui/card";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { WorkspaceForm } from "@/features/onboarding/components/workspace-form";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -11,7 +12,7 @@ export default async function AccountPage() {
   return (
     <AppShell
       title="Conta"
-      description="Edite nome, fuso, aplicativos e o veículo principal. Os dados ficam só na sua conta."
+      description="Preferências do perfil e do veículo. Os dados ficam só na sua conta."
     >
       <WorkspaceForm
         mode="settings"
@@ -21,7 +22,14 @@ export default async function AccountPage() {
         selectedPlatformIds={workspace.selectedPlatformIds}
         vehicle={workspace.primaryVehicle}
       />
-      <LogoutButton />
+      <Card className="space-y-3 border-danger-border/70">
+        <h2 className="text-base font-semibold text-brand-ink">Sessão</h2>
+        <p className="text-sm leading-6 text-brand-muted">
+          Encerrar a sessão neste aparelho. Você poderá entrar de novo com
+          e-mail e senha.
+        </p>
+        <LogoutButton />
+      </Card>
     </AppShell>
   );
 }

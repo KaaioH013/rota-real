@@ -3,6 +3,7 @@ import { AppShell } from "@/components/app-shell";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBanner } from "@/components/ui/status-banner";
+import { Badge } from "@/components/ui/badge";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
 import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
 import { formatCents, formatDuration, summarizeJourney } from "@/features/finance/calc";
@@ -110,7 +111,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
       ) : null}
       <Link
         href={`/app/relatorio?${baseQuery}`}
-        className="text-sm font-semibold text-brand hover:underline"
+        className="inline-flex min-h-11 items-center text-sm font-semibold text-brand"
       >
         Abrir relatório e CSV
       </Link>
@@ -121,7 +122,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
         />
       ) : (
         <>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-brand-muted">
             Página {paged.page} de {paged.totalPages} · {paged.totalItems}{" "}
             {paged.totalItems === 1 ? "jornada" : "jornadas"}
           </p>
@@ -144,28 +145,49 @@ export default async function HistoryPage({ searchParams }: PageProps) {
             const names = (platformsByJourney.get(journey.id) ?? []).map(
               (link) => platformName.get(link.platform_id) ?? "App",
             );
+            const open = !journey.ended_at;
 
             return (
-              <Card key={journey.id} className="space-y-1">
-                <p className="font-semibold">
-                  {formatDateTime(journey.started_at, timeZone)}
-                </p>
-                <p className="text-sm text-slate-600">
-                  Plataformas: {names.join(" e ") || "—"}
-                </p>
-                <p className="text-sm text-slate-600">
-                  Veículo: {vehicleName.get(journey.vehicle_id) ?? "—"}
-                </p>
-                <p className="text-sm text-slate-600">
-                  Tempo: {formatDuration(totals.durationMinutes)} · Lucro:{" "}
-                  {formatCents(totals.netProfitCents)}
-                </p>
-                <Link
-                  href={`/app/historico/${journey.id}`}
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:underline"
-                >
-                  Ver detalhe
-                </Link>
+              <Card key={journey.id} className="space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-brand-ink">
+                      {formatDateTime(journey.started_at, timeZone)}
+                    </p>
+                    <p className="mt-1 text-sm text-brand-muted">
+                      {vehicleName.get(journey.vehicle_id) ?? "—"} ·{" "}
+                      {formatDuration(totals.durationMinutes)}
+                    </p>
+                  </div>
+                  <Badge tone={open ? "warning" : "neutral"}>
+                    {open ? "Em andamento" : "Encerrada"}
+                  </Badge>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {names.length > 0 ? (
+                    names.map((name) => (
+                      <Badge key={`${journey.id}-${name}`} tone="brand">
+                        {name}
+                      </Badge>
+                    ))
+                  ) : (
+                    <Badge>—</Badge>
+                  )}
+                </div>
+                <div className="flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-xs text-text-tertiary">Lucro líquido</p>
+                    <p className="text-lg font-semibold tabular-nums text-brand-ink">
+                      {formatCents(totals.netProfitCents)}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/app/historico/${journey.id}`}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-brand"
+                  >
+                    Ver detalhe
+                  </Link>
+                </div>
               </Card>
             );
           })}
@@ -176,22 +198,22 @@ export default async function HistoryPage({ searchParams }: PageProps) {
             {paged.page > 1 ? (
               <Link
                 href={`/app/historico?${baseQuery}&page=${paged.page - 1}`}
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand"
               >
                 Anterior
               </Link>
             ) : (
-              <span className="text-sm text-slate-400">Anterior</span>
+              <span className="text-sm text-text-tertiary">Anterior</span>
             )}
             {paged.page < paged.totalPages ? (
               <Link
                 href={`/app/historico?${baseQuery}&page=${paged.page + 1}`}
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-brand"
               >
                 Próxima
               </Link>
             ) : (
-              <span className="text-sm text-slate-400">Próxima</span>
+              <span className="text-sm text-text-tertiary">Próxima</span>
             )}
           </nav>
         </>

@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
   label: string;
   error?: string;
+  hint?: string;
   children: ReactNode;
 };
 
@@ -11,12 +12,15 @@ export function SelectField({
   id,
   label,
   error,
+  hint,
   className,
   children,
   ...props
 }: SelectFieldProps) {
   const generatedId = useId();
   const fieldId = id ?? (props.name ? `${props.name}-${generatedId}` : generatedId);
+  const errorId = error ? `${fieldId}-error` : undefined;
+  const hintId = hint && !error ? `${fieldId}-hint` : undefined;
 
   return (
     <div className="space-y-1.5">
@@ -25,16 +29,27 @@ export function SelectField({
       </label>
       <select
         id={fieldId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={errorId ?? hintId}
         className={cn(
-          "min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-base text-brand-ink outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/25",
-          error && "border-red-600",
+          "min-h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-brand-ink outline-none transition-[border-color,box-shadow] duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20",
+          error && "border-danger focus-visible:border-danger focus-visible:ring-danger/20",
           className,
         )}
         {...props}
       >
         {children}
       </select>
-      {error ? <p className="text-sm text-red-700">{error}</p> : null}
+      {error ? (
+        <p id={errorId} className="text-sm text-danger" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {!error && hint ? (
+        <p id={hintId} className="text-xs leading-5 text-text-tertiary">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }

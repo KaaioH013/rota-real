@@ -3,17 +3,22 @@ import { cn } from "@/lib/cn";
 type StatusBannerProps = {
   tone: "error" | "success" | "info";
   children: string;
+  className?: string;
 };
 
-export function StatusBanner({ tone, children }: StatusBannerProps) {
+export function StatusBanner({ tone, children, className }: StatusBannerProps) {
   return (
     <p
       role={tone === "error" ? "alert" : "status"}
       className={cn(
-        "rounded-xl px-3 py-2.5 text-sm leading-5",
-        tone === "error" && "bg-red-50 text-red-800",
-        tone === "success" && "bg-brand-mint text-brand-ink",
-        tone === "info" && "bg-slate-100 text-brand-muted",
+        "rounded-xl border px-3.5 py-3 text-sm leading-5",
+        tone === "error" &&
+          "border-danger-border bg-danger-bg text-danger",
+        tone === "success" &&
+          "border-brand/25 bg-success-bg text-success",
+        tone === "info" &&
+          "border-border bg-surface-subtle text-brand-muted",
+        className,
       )}
     >
       {children}

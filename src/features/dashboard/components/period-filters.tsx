@@ -14,6 +14,9 @@ type PeriodFiltersProps = {
   warning?: string | null;
 };
 
+const fieldClass =
+  "mt-1.5 min-h-11 w-full rounded-xl border border-border bg-surface px-3 text-base text-brand-ink outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/20";
+
 export function PeriodFilters({
   action,
   period,
@@ -29,33 +32,30 @@ export function PeriodFilters({
     <form
       method="get"
       action={action}
-      className="space-y-3 rounded-xl border border-slate-200 bg-white p-4"
+      className="space-y-3 rounded-2xl border border-border bg-surface p-4 shadow-sm"
     >
+      <p className="text-sm font-semibold text-brand-ink">Filtros</p>
       {warning ? (
-        <p className="text-sm text-red-700" role="alert">
+        <p className="rounded-xl border border-danger-border bg-danger-bg px-3 py-2 text-sm text-danger" role="alert">
           {warning}
         </p>
       ) : null}
-      <div className="grid grid-cols-2 gap-2">
-        <label className="text-sm font-medium text-slate-800">
+      <div className="grid grid-cols-2 gap-3">
+        <label className="text-sm font-medium text-brand-ink">
           Período
-          <select
-            name="period"
-            defaultValue={period}
-            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2"
-          >
+          <select name="period" defaultValue={period} className={fieldClass}>
             <option value="today">Hoje</option>
             <option value="7d">Últimos 7 dias</option>
             <option value="month">Mês atual</option>
             <option value="custom">Personalizado</option>
           </select>
         </label>
-        <label className="text-sm font-medium text-slate-800">
+        <label className="text-sm font-medium text-brand-ink">
           Aplicativo
           <select
             name="platform"
             defaultValue={platformId}
-            className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2"
+            className={fieldClass}
           >
             <option value="">Todos</option>
             {platforms.map((platform) => (
@@ -66,13 +66,9 @@ export function PeriodFilters({
           </select>
         </label>
       </div>
-      <label className="block text-sm font-medium text-slate-800">
+      <label className="block text-sm font-medium text-brand-ink">
         Veículo
-        <select
-          name="vehicle"
-          defaultValue={vehicleId}
-          className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-2"
-        >
+        <select name="vehicle" defaultValue={vehicleId} className={fieldClass}>
           <option value="">Todos</option>
           {vehicles.map((vehicle) => (
             <option key={vehicle.id} value={vehicle.id}>
@@ -81,27 +77,27 @@ export function PeriodFilters({
           ))}
         </select>
       </label>
-      <div className="grid grid-cols-2 gap-2">
-        <label className="text-sm font-medium text-slate-800">
+      <div className="grid grid-cols-2 gap-3">
+        <label className="text-sm font-medium text-brand-ink">
           De
           <input
             type="date"
             name="from"
             defaultValue={from}
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-2"
+            className={fieldClass}
           />
         </label>
-        <label className="text-sm font-medium text-slate-800">
+        <label className="text-sm font-medium text-brand-ink">
           Até
           <input
             type="date"
             name="to"
             defaultValue={to}
-            className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 px-2"
+            className={fieldClass}
           />
         </label>
       </div>
-      <Button type="submit" className="w-full sm:w-full">
+      <Button type="submit" variant="secondary" className="w-full sm:w-full">
         Aplicar filtros
       </Button>
     </form>

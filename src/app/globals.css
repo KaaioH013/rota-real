@@ -1,14 +1,45 @@
 @import "tailwindcss";
 
 :root {
+  /* Marca */
   --brand: #00875a;
   --brand-hover: #006c48;
+  --brand-pressed: #005a3c;
   --brand-ink: #10221d;
   --brand-mint: #d6f3e5;
-  --brand-fog: #f7fbf9;
+  --brand-fog: #f4f8f6;
   --brand-muted: #4d635c;
-  --background: #f7fbf9;
+
+  /* Superfícies */
+  --background: #f4f8f6;
   --foreground: #10221d;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eef5f1;
+
+  /* Bordas e texto auxiliar */
+  --border: #d7e3dd;
+  --border-strong: #b8ccc3;
+  --text-secondary: #4d635c;
+  --text-tertiary: #6b7f77;
+
+  /* Feedback */
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --danger-border: #fecdca;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --warning: #b54708;
+  --warning-bg: #fffaeb;
+
+  /* Forma */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --shadow-sm: 0 1px 2px rgba(16, 34, 29, 0.05);
+  --shadow-md: 0 4px 12px rgba(16, 34, 29, 0.06);
+  --touch: 2.75rem; /* 44px */
 }
 
 @theme inline {
@@ -16,12 +47,32 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-pressed: var(--brand-pressed);
   --color-brand-ink: var(--brand-ink);
   --color-brand-mint: var(--brand-mint);
   --color-brand-fog: var(--brand-fog);
   --color-brand-muted: var(--brand-muted);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
   --font-sans: var(--font-app-sans);
   --font-mono: var(--font-app-mono);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
 }
 
 html {
@@ -33,6 +84,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 /* Inputs em 16px evitam zoom automático no iOS ao focar. */
@@ -40,4 +93,37 @@ input,
 select,
 textarea {
   font-size: 16px;
+}
+
+/* Números financeiros: alinhamento estável. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-enter {
+    animation: fade-in-up 180ms ease-out;
+  }
 }

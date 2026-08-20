@@ -59,63 +59,95 @@ export default async function JourneyDetailPage({ params }: PageProps) {
 
   return (
     <AppShell title="Detalhe da jornada">
-      <Card className="space-y-2">
-        <p className="text-sm">
-          Início: {formatDateTime(detail.journey.started_at, timeZone)}
+      <Card className="space-y-3">
+        <p className="text-3xl font-semibold tabular-nums tracking-tight text-brand-ink">
+          {formatCents(totals.netProfitCents)}
         </p>
-        <p className="text-sm">
-          Fim:{" "}
-          {detail.journey.ended_at
-            ? formatDateTime(detail.journey.ended_at, timeZone)
-            : "em andamento"}
-        </p>
-        <p className="text-sm">Plataformas: {names.join(" e ")}</p>
-        <p className="text-sm">Veículo: {vehicle?.name ?? "—"}</p>
-        <p className="text-sm">
-          Tempo de jornada: {formatDuration(totals.durationMinutes)}
-        </p>
-        <p className="text-sm">
-          Km: {String(detail.journey.kilometers).replace(".", ",")}
-        </p>
-        <p className="text-sm">Faturamento: {formatCents(totals.revenueCents)}</p>
-        <p className="text-sm">
-          Despesas de caixa: {formatCents(totals.cashExpenseCents)}
-        </p>
-        <p className="text-sm">
-          Manutenção estimada: {formatCents(totals.maintenanceCents)}
-        </p>
-        <p className="text-sm font-semibold">
-          Lucro líquido total: {formatCents(totals.netProfitCents)}
-        </p>
+        <p className="text-sm text-brand-muted">Lucro líquido desta jornada</p>
+        <dl className="grid gap-2 border-t border-border pt-3 text-sm">
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Início</dt>
+            <dd>{formatDateTime(detail.journey.started_at, timeZone)}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Fim</dt>
+            <dd>
+              {detail.journey.ended_at
+                ? formatDateTime(detail.journey.ended_at, timeZone)
+                : "em andamento"}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Plataformas</dt>
+            <dd className="text-right">{names.join(" · ") || "—"}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Veículo</dt>
+            <dd>{vehicle?.name ?? "—"}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Tempo de jornada</dt>
+            <dd>{formatDuration(totals.durationMinutes)}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Km</dt>
+            <dd>{String(detail.journey.kilometers).replace(".", ",")}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Faturamento</dt>
+            <dd className="tabular-nums">{formatCents(totals.revenueCents)}</dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Despesas de caixa</dt>
+            <dd className="tabular-nums">
+              {formatCents(totals.cashExpenseCents)}
+            </dd>
+          </div>
+          <div className="flex justify-between gap-3">
+            <dt className="text-brand-muted">Manutenção estimada</dt>
+            <dd className="tabular-nums">
+              {formatCents(totals.maintenanceCents)}
+            </dd>
+          </div>
+        </dl>
         {Object.entries(totals.revenueByPlatformCents).map(
           ([platformId, cents]) => (
-            <p key={platformId} className="text-sm text-slate-600">
+            <p key={platformId} className="text-sm text-brand-muted">
               Faturamento{" "}
               {workspace.platforms.find((item) => item.id === platformId)
                 ?.name ?? "app"}
-              : {formatCents(cents)}
+              :{" "}
+              <span className="tabular-nums text-brand-ink">
+                {formatCents(cents)}
+              </span>
             </p>
           ),
         )}
         {!totals.canShowPlatformNet ? (
-          <p className="text-xs text-slate-500">
-            Custos diretos por app aparecem abaixo. Lucro líquido por
-            aplicativo não é exibido porque há despesas gerais.
+          <p className="text-xs leading-5 text-text-tertiary">
+            Custos diretos por app aparecem abaixo. Lucro líquido por aplicativo
+            não é exibido porque há despesas gerais.
           </p>
         ) : null}
       </Card>
 
-      <Card className="space-y-2">
-        <h2 className="font-semibold">Receitas</h2>
+      <Card className="space-y-3">
+        <h2 className="font-semibold text-brand-ink">Receitas</h2>
         {detail.revenues.length === 0 ? (
-          <p className="text-sm text-slate-600">Nenhuma receita.</p>
+          <p className="text-sm text-brand-muted">Nenhuma receita.</p>
         ) : (
           detail.revenues.map((row) => (
-            <div key={row.id} className="flex items-center justify-between gap-2">
+            <div
+              key={row.id}
+              className="flex items-center justify-between gap-2 border-t border-border pt-3 first:border-0 first:pt-0"
+            >
               <p className="text-sm">
                 {workspace.platforms.find((item) => item.id === row.platform_id)
                   ?.name}{" "}
-                · {formatCents(row.amount_cents)}
+                ·{" "}
+                <span className="tabular-nums font-medium">
+                  {formatCents(row.amount_cents)}
+                </span>
               </p>
               <DeleteEntryButton id={row.id} type="revenue" />
             </div>
@@ -123,19 +155,24 @@ export default async function JourneyDetailPage({ params }: PageProps) {
         )}
       </Card>
 
-      <Card className="space-y-2">
-        <h2 className="font-semibold">Despesas</h2>
+      <Card className="space-y-3">
+        <h2 className="font-semibold text-brand-ink">Despesas</h2>
         {detail.expenses.length === 0 ? (
-          <p className="text-sm text-slate-600">Nenhuma despesa.</p>
+          <p className="text-sm text-brand-muted">Nenhuma despesa.</p>
         ) : (
           detail.expenses.map((row) => (
-            <div key={row.id} className="flex items-center justify-between gap-2">
+            <div
+              key={row.id}
+              className="flex items-center justify-between gap-2 border-t border-border pt-3 first:border-0 first:pt-0"
+            >
               <p className="text-sm">
                 {EXPENSE_CATEGORY_LABELS[
                   row.category as keyof typeof EXPENSE_CATEGORY_LABELS
                 ] ?? row.category}{" "}
                 {row.platform_id ? "(direta)" : "(geral)"} ·{" "}
-                {formatCents(row.amount_cents)}
+                <span className="tabular-nums font-medium">
+                  {formatCents(row.amount_cents)}
+                </span>
               </p>
               <DeleteEntryButton id={row.id} type="expense" />
             </div>

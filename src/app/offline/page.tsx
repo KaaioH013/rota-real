@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function OfflinePage() {
   return (
     <div className="flex min-h-full flex-1 flex-col bg-brand-fog">
-      <header className="border-b border-brand-mint bg-white px-4 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
+      <header className="border-b border-border bg-surface px-4 pb-4 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="mx-auto w-full max-w-xl">
           <RotaRealLogo href="/" variant="full" priority />
         </div>
