@@ -38,6 +38,7 @@
 - Veículos: múltiplos ativos por usuário; exatamente um `is_primary` ativo (índice parcial + RPCs `create_vehicle` / `update_vehicle` / `set_primary_vehicle` / `archive_vehicle`). Arquivar = `is_active=false` (sem DELETE). Trigger impede arquivar único ativo ou com jornada aberta. Gestão em `/app/veiculos` via Conta.
 - Custos estimados (Fase 1M/1.5): tabelas `vehicle_cost_configs` + `vehicle_maintenance_items` (RLS). Snapshot em `journeys.snap_*` só em jornadas novas. UI opt-in em `/app/veiculos/[id]/custos`.
 - Prompt 17: métricas secundárias **Custo estimado/km** e **Lucro estimado/km** no dashboard, relatório e drill-down (`?metric=custo-estimado`), sempre via snapshot. Lucro líquido MVP inalterado. CSV transacional sem mudança. Placeholder migration `20260821141210` removido do repo (nunca aplicado no remoto).
+- Prompt 18: tema Sistema/Claro/Escuro com persistência local (`rota-real-theme`), tokens em `globals.css` via `data-theme`, controle em Conta → Aparência. Sem sync entre dispositivos; sem alteração de banco/cálculos/Auth.
 - E2E autenticado: Docker + Supabase local (`npm run e2e:local`). Writes só em 127.0.0.1/localhost. Guard recusa produção. Sem `supabase link`. CI (`workflow_dispatch`) só o guard; suíte autenticada não roda no Actions.
 
 ## Decisões ainda abertas

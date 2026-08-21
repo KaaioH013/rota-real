@@ -5,6 +5,7 @@ import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { WorkspaceForm } from "@/features/onboarding/components/workspace-form";
+import { AppearanceControl } from "@/features/theme/appearance-control";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { FUEL_TYPE_LABELS } from "@/features/vehicles/schemas";
 import { cn } from "@/lib/cn";
@@ -21,6 +22,8 @@ export default async function AccountPage() {
       title="Conta"
       description="Preferências do perfil e do veículo principal. Gerencie a frota em Veículos."
     >
+      <AppearanceControl />
+
       <Card className="space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div>

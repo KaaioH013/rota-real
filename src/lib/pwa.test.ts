@@ -101,11 +101,16 @@ describe("metadata do App Router", () => {
   it("configura manifest, theme e ícones apple", () => {
     const layout = readFileSync(join(root, "src/app/layout.tsx"), "utf8");
     expect(layout).toContain('manifest: "/manifest.webmanifest"');
-    expect(layout).toContain('themeColor: "#00875A"');
+    expect(layout).toContain("themeColor:");
+    expect(layout).toContain('color: "#007a52"');
+    expect(layout).toContain('color: "#0f1916"');
+    expect(layout).toContain('colorScheme: "light dark"');
     expect(layout).toContain("appleWebApp:");
     expect(layout).toContain("/brand/apple-touch-icon.png");
     expect(layout).toContain('viewportFit: "cover"');
     expect(layout).toContain("PwaRegister");
+    expect(layout).toContain("ThemeProvider");
+    expect(layout).toContain("rota-real-theme-bootstrap");
   });
 });
 

@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Geist_Mono } from "next/font/google";
 import { PwaRegister } from "@/components/pwa-register";
+import { ThemeProvider } from "@/components/theme-provider";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/features/theme/theme";
 import "./globals.css";
 
 const appSans = Plus_Jakarta_Sans({
@@ -31,7 +34,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Rota Real",
-    statusBarStyle: "default",
+    statusBarStyle: "black-translucent",
   },
   icons: {
     icon: [
@@ -68,8 +71,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#00875A",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#007a52" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f1916" },
+  ],
+  colorScheme: "light dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -80,9 +86,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       className={`${appSans.variable} ${appMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-brand-fog text-brand-ink">
-        {children}
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-background text-foreground">
+        <Script
+          id="rota-real-theme-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }}
+        />
+        <ThemeProvider>{children}</ThemeProvider>
         <PwaRegister />
       </body>
     </html>

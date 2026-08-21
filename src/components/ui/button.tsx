@@ -17,7 +17,7 @@ export function buttonClassName(variant: ButtonVariant = "primary"): string {
     variant === "ghost" &&
       "border border-transparent bg-transparent text-brand hover:bg-brand-mint",
     variant === "danger" &&
-      "border-2 border-danger bg-danger-bg text-danger hover:bg-red-100",
+      "border-2 border-danger bg-danger-bg text-danger hover:brightness-110",
   );
 }
 

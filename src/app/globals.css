@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
-:root {
-  /* Marca — verde Rota Real, base clara (sem dark mode nesta tarefa) */
+:root,
+[data-theme="light"] {
+  /* Marca — verde Rota Real, base clara (alto contraste sob sol) */
   --brand: #007a52;
   --brand-hover: #006342;
   --brand-pressed: #005236;
@@ -17,13 +18,13 @@
   --surface-elevated: #ffffff;
   --surface-subtle: #e2ece7;
 
-  /* Bordas e texto — reforçados para leitura sob sol */
+  /* Bordas e texto */
   --border: #b8ccc3;
   --border-strong: #8fa89d;
   --text-secondary: #3a524b;
   --text-tertiary: #4d635c;
 
-  /* Feedback (cor + sempre combinada com texto/rótulo na UI) */
+  /* Feedback */
   --danger: #9b1c1c;
   --danger-bg: #fdecea;
   --danger-border: #f3b4ae;
@@ -39,9 +40,47 @@
   --radius-xl: 1.25rem;
   --shadow-sm: 0 1px 2px rgba(11, 28, 23, 0.08);
   --shadow-md: 0 4px 14px rgba(11, 28, 23, 0.1);
-  --touch: 2.75rem; /* 44px */
+  --touch: 2.75rem;
   --nav-h: 3.5rem;
   --sticky-actions-h: 4.25rem;
+  color-scheme: light;
+}
+
+/*
+  Tema escuro: verde-noite (não preto puro).
+  Superfícies em camadas + texto claro com secundário legível.
+*/
+[data-theme="dark"] {
+  --brand: #2fbf8a;
+  --brand-hover: #3dcea0;
+  --brand-pressed: #249e72;
+  --brand-ink: #e8f2ed;
+  --brand-mint: #16352b;
+  --brand-fog: #0f1916;
+  --brand-muted: #a8c0b6;
+
+  --background: #0f1916;
+  --foreground: #e8f2ed;
+  --surface: #1a2622;
+  --surface-elevated: #22302b;
+  --surface-subtle: #15211d;
+
+  --border: #2d4038;
+  --border-strong: #3f574c;
+  --text-secondary: #b4c9bf;
+  --text-tertiary: #8fa89d;
+
+  --danger: #f5a8a0;
+  --danger-bg: #3a1c1c;
+  --danger-border: #7a3530;
+  --success: #6fd6a6;
+  --success-bg: #143528;
+  --warning: #f0c674;
+  --warning-bg: #3a2e14;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -55,6 +94,7 @@
   --color-brand-fog: var(--brand-fog);
   --color-brand-muted: var(--brand-muted);
   --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
   --color-surface-subtle: var(--surface-subtle);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);

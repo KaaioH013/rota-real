@@ -29,6 +29,11 @@
 - **Prompt 17 (feito):** custo/lucro estimado por km no dashboard, relatório e drill-down (badges Lançado/Estimado).
 - Opt-in; sem lucro por aplicativo; sem backfill; CSV transacional intacto.
 
+## Fase 1.6 — Aparência (dark mode)
+
+- **Prompt 18 (feito):** tema Sistema / Claro / Escuro, persistência local por dispositivo, tokens acessíveis, Conta → Aparência.
+- Sem sync entre aparelhos; sem mudança de domínio/banco.
+
 ## Fase 2 — Retenção
 
 - Metas.
