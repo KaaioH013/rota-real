@@ -91,6 +91,13 @@ export type Database = {
           id: string;
           kilometers: number;
           notes: string | null;
+          snap_cost_config_version: number | null;
+          snap_cost_rates_at: string | null;
+          snap_depreciation_cents_per_km: number | null;
+          snap_insurance_cents_per_km: number | null;
+          snap_insurance_mode: string | null;
+          snap_maintenance_cents_per_km: number | null;
+          snap_maintenance_mode: string | null;
           started_at: string;
           updated_at: string;
           user_id: string;
@@ -102,6 +109,13 @@ export type Database = {
           id?: string;
           kilometers?: number;
           notes?: string | null;
+          snap_cost_config_version?: number | null;
+          snap_cost_rates_at?: string | null;
+          snap_depreciation_cents_per_km?: number | null;
+          snap_insurance_cents_per_km?: number | null;
+          snap_insurance_mode?: string | null;
+          snap_maintenance_cents_per_km?: number | null;
+          snap_maintenance_mode?: string | null;
           started_at: string;
           updated_at?: string;
           user_id: string;
@@ -113,6 +127,13 @@ export type Database = {
           id?: string;
           kilometers?: number;
           notes?: string | null;
+          snap_cost_config_version?: number | null;
+          snap_cost_rates_at?: string | null;
+          snap_depreciation_cents_per_km?: number | null;
+          snap_insurance_cents_per_km?: number | null;
+          snap_insurance_mode?: string | null;
+          snap_maintenance_cents_per_km?: number | null;
+          snap_maintenance_mode?: string | null;
           started_at?: string;
           updated_at?: string;
           user_id?: string;
@@ -284,6 +305,114 @@ export type Database = {
         };
         Relationships: [];
       };
+      vehicle_cost_configs: {
+        Row: {
+          config_version: number;
+          created_at: string;
+          depreciation_cents_per_km: number | null;
+          depreciation_current_value_cents: number | null;
+          depreciation_enabled: boolean;
+          depreciation_remaining_km: number | null;
+          depreciation_residual_value_cents: number | null;
+          insurance_cents_per_km: number | null;
+          insurance_estimated_monthly_km: number | null;
+          insurance_mode: string;
+          insurance_monthly_cents: number | null;
+          maintenance_cents_per_km: number;
+          maintenance_manual_cents_per_km: number | null;
+          maintenance_mode: string;
+          updated_at: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Insert: {
+          config_version?: number;
+          created_at?: string;
+          depreciation_cents_per_km?: number | null;
+          depreciation_current_value_cents?: number | null;
+          depreciation_enabled?: boolean;
+          depreciation_remaining_km?: number | null;
+          depreciation_residual_value_cents?: number | null;
+          insurance_cents_per_km?: number | null;
+          insurance_estimated_monthly_km?: number | null;
+          insurance_mode?: string;
+          insurance_monthly_cents?: number | null;
+          maintenance_cents_per_km?: number;
+          maintenance_manual_cents_per_km?: number | null;
+          maintenance_mode?: string;
+          updated_at?: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Update: {
+          config_version?: number;
+          created_at?: string;
+          depreciation_cents_per_km?: number | null;
+          depreciation_current_value_cents?: number | null;
+          depreciation_enabled?: boolean;
+          depreciation_remaining_km?: number | null;
+          depreciation_residual_value_cents?: number | null;
+          insurance_cents_per_km?: number | null;
+          insurance_estimated_monthly_km?: number | null;
+          insurance_mode?: string;
+          insurance_monthly_cents?: number | null;
+          maintenance_cents_per_km?: number;
+          maintenance_manual_cents_per_km?: number | null;
+          maintenance_mode?: string;
+          updated_at?: string;
+          user_id?: string;
+          vehicle_id?: string;
+        };
+        Relationships: [];
+      };
+      vehicle_maintenance_items: {
+        Row: {
+          archived_at: string | null;
+          category: string;
+          cents_per_km: number;
+          created_at: string;
+          id: string;
+          is_active: boolean;
+          label: string;
+          life_km: number;
+          sort_order: number;
+          total_cost_cents: number;
+          updated_at: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Insert: {
+          archived_at?: string | null;
+          category: string;
+          cents_per_km: number;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          label: string;
+          life_km: number;
+          sort_order?: number;
+          total_cost_cents: number;
+          updated_at?: string;
+          user_id: string;
+          vehicle_id: string;
+        };
+        Update: {
+          archived_at?: string | null;
+          category?: string;
+          cents_per_km?: number;
+          created_at?: string;
+          id?: string;
+          is_active?: boolean;
+          label?: string;
+          life_km?: number;
+          sort_order?: number;
+          total_cost_cents?: number;
+          updated_at?: string;
+          user_id?: string;
+          vehicle_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -331,6 +460,22 @@ export type Database = {
         Args: { p_id: string; p_new_primary_id?: string | null };
         Returns: Database["public"]["Tables"]["vehicles"]["Row"];
       };
+      save_vehicle_cost_config: {
+        Args: {
+          p_depreciation_current_value_cents: number | null;
+          p_depreciation_enabled: boolean;
+          p_depreciation_remaining_km: number | null;
+          p_depreciation_residual_value_cents: number | null;
+          p_insurance_estimated_monthly_km: number | null;
+          p_insurance_mode: string;
+          p_insurance_monthly_cents: number | null;
+          p_items?: Json;
+          p_maintenance_manual_cents_per_km: number | null;
+          p_maintenance_mode: string;
+          p_vehicle_id: string;
+        };
+        Returns: Database["public"]["Tables"]["vehicle_cost_configs"]["Row"];
+      };
       save_workspace: {
         Args: {
           p_average_consumption: number | null;
@@ -368,6 +513,10 @@ export type FuelType = Database["public"]["Enums"]["fuel_type"];
 export type ProfileRow = Database["public"]["Tables"]["profiles"]["Row"];
 export type PlatformRow = Database["public"]["Tables"]["platforms"]["Row"];
 export type VehicleRow = Database["public"]["Tables"]["vehicles"]["Row"];
+export type VehicleCostConfigRow =
+  Database["public"]["Tables"]["vehicle_cost_configs"]["Row"];
+export type VehicleMaintenanceItemRow =
+  Database["public"]["Tables"]["vehicle_maintenance_items"]["Row"];
 export type JourneyRow = Database["public"]["Tables"]["journeys"]["Row"];
 export type RevenueRow = Database["public"]["Tables"]["revenues"]["Row"];
 export type ExpenseRow = Database["public"]["Tables"]["expenses"]["Row"];

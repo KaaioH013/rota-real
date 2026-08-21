@@ -36,6 +36,7 @@
 - Limites de entrada: até R$ 100.000 por lançamento, 2.000 km/jornada, 500 L, R$ 100/L, 36 h de duração.
 - PWA instalável: manifest + ícones em `public/brand`, SW nativo sem cache de dados/sessão; offline só com página genérica `/offline`.
 - Veículos: múltiplos ativos por usuário; exatamente um `is_primary` ativo (índice parcial + RPCs `create_vehicle` / `update_vehicle` / `set_primary_vehicle` / `archive_vehicle`). Arquivar = `is_active=false` (sem DELETE). Trigger impede arquivar único ativo ou com jornada aberta. Gestão em `/app/veiculos` via Conta.
+- Custos estimados (Fase 1M): tabelas `vehicle_cost_configs` + `vehicle_maintenance_items` (RLS, sem DELETE físico de itens). RPC `save_vehicle_cost_config`. Snapshot em `journeys.snap_*` só em jornadas novas (null = legado). Fallback de manutenção: `vehicles.maintenance_cost_per_km`. UI opt-in em `/app/veiculos/[id]/custos`. Lucro líquido MVP inalterado; métricas estimadas no Prompt 17.
 - E2E autenticado: Docker + Supabase local (`npm run e2e:local`). Writes só em 127.0.0.1/localhost. Guard recusa produção. Sem `supabase link`. CI (`workflow_dispatch`) só o guard; suíte autenticada não roda no Actions.
 
 ## Decisões ainda abertas
@@ -44,7 +45,7 @@
 - Modelo de cobrança.
 - Provedor de pagamentos.
 - Necessidade de plano gratuito.
-- Custo exato de manutenção/depreciação.
+- Custo operacional estimado por km (manutenção guiada, depreciação, seguro): ver spec `docs/custo-operacional-km-spec.md` — ainda não implementada.
 - Uso de GPS e Android Companion.
 
 ## Não esquecer

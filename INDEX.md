@@ -5,6 +5,7 @@
 - `PRODUCT.md`: visão, público, posicionamento e princípios.
 - `MVP_SPEC.md`: escopo funcional e critérios de aceite.
 - `ROADMAP.md`: evolução por fases.
+- `docs/custo-operacional-km-spec.md`: custo operacional estimado por km (fundação Prompt 16; métricas no Prompt 17).
 
 ## Engenharia
 

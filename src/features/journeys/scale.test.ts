@@ -5,6 +5,7 @@ import {
   paginateItems,
 } from "./pagination";
 import { filterPeriodRows } from "@/features/reports/csv";
+import { NULL_COST_SNAPSHOT } from "@/features/journeys/cost-snapshot";
 import type { ExpenseRow, JourneyRow, RevenueRow } from "@/types/database";
 
 describe("paginação e agrupamento do histórico", () => {
@@ -44,6 +45,7 @@ describe("completude acima de 1000 lançamentos", () => {
         notes: null,
         created_at: "",
         updated_at: "",
+        ...NULL_COST_SNAPSHOT,
       },
     ];
     const revenues: RevenueRow[] = Array.from({ length: 1005 }, (_, index) => ({

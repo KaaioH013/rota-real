@@ -102,10 +102,16 @@ export default async function VehiclesPage({ searchParams }: PageProps) {
                   >
                     Editar
                   </Link>
+                  <Link
+                    href={`/app/veiculos/${vehicle.id}/custos`}
+                    className={cn(buttonClassName("secondary"), "w-full min-h-12")}
+                  >
+                    Custos estimados
+                  </Link>
                   {!vehicle.is_primary ? (
                     <SetPrimaryButton vehicleId={vehicle.id} />
                   ) : (
-                    <p className="flex min-h-12 items-center text-sm text-text-tertiary">
+                    <p className="flex min-h-12 items-center text-sm text-text-tertiary sm:col-span-2">
                       Já é o principal
                     </p>
                   )}

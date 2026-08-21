@@ -36,6 +36,12 @@ export default async function EditVehiclePage({ params }: PageProps) {
       >
         Voltar
       </Link>
+      <Link
+        href={`/app/veiculos/${vehicle.id}/custos`}
+        className={cn(buttonClassName("secondary"), "w-full min-h-12")}
+      >
+        Custos estimados
+      </Link>
       <VehicleForm mode="edit" vehicle={vehicle} />
     </AppShell>
   );

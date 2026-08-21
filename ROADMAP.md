@@ -22,6 +22,13 @@
 - Relatórios básicos.
 - Exportação CSV.
 
+## Fase 1.5 — Custo operacional estimado por km
+
+- Spec: `docs/custo-operacional-km-spec.md`.
+- **Prompt 16 (feito):** config por veículo, guia de manutenção, seguro/depreciação opt-in, snapshot em `start_journey`. Sem métricas novas no dashboard/CSV.
+- **Prompt 17 (próximo):** custo/lucro estimado por km no dashboard, relatório e drill-down (linguagem “lançado” vs “estimado”).
+- Opt-in; sem lucro por aplicativo; sem backfill de jornadas antigas.
+
 ## Fase 2 — Retenção
 
 - Metas.

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { NULL_COST_SNAPSHOT } from "@/features/journeys/cost-snapshot";
 import { buildCsv, csvEscape, filterPeriodRows, neutralizeCsvFormula } from "./csv";
 
 const userA = "user-a";
@@ -17,6 +18,7 @@ describe("filtros e CSV", () => {
       notes: null,
       created_at: "",
       updated_at: "",
+      ...NULL_COST_SNAPSHOT,
     },
   ];
   const revenues = [
