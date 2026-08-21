@@ -16,6 +16,13 @@ import {
   formatCents,
   summarizePeriod,
 } from "@/features/finance/calc";
+import { formatCentsPerKm } from "@/features/finance/cost-rates";
+import {
+  estimatedUnavailableMessage,
+  summarizeEstimatedOperating,
+} from "@/features/finance/estimated-operating";
+import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
+import { Badge } from "@/components/ui/badge";
 import { loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -38,6 +45,7 @@ const METRIC_TITLE: Record<DetailMetric, string> = {
   despesas: "Despesas",
   manutencao: "Manutenção estimada",
   lucro: "Lucro líquido",
+  "custo-estimado": "Custo operacional estimado",
 };
 
 const METRIC_INTRO: Record<DetailMetric, string> = {
@@ -48,6 +56,8 @@ const METRIC_INTRO: Record<DetailMetric, string> = {
   manutencao:
     "Estimativa por km × custo configurado no veículo. Não é despesa de caixa.",
   lucro: "Faturamento − despesas de caixa − manutenção estimada.",
+  "custo-estimado":
+    "Despesas lançadas + reservas estimadas (snapshot da jornada) ÷ km. Secundário ao lucro líquido.",
 };
 
 export default async function DetailPage({ searchParams }: PageProps) {
@@ -106,6 +116,15 @@ export default async function DetailPage({ searchParams }: PageProps) {
       amountCents: row.amount_cents,
     })),
   });
+  const estimated = summarizeEstimatedOperating({
+    journeys: filtered.journeys.map(journeyToSnapshotInput),
+    revenueCents: totals.revenueCents,
+    expenses: filtered.expenses.map((row) => ({
+      amountCents: row.amount_cents,
+      notes: row.notes,
+      category: row.category,
+    })),
+  });
 
   const backHref = dashboardHref(filters);
   const filterSummary = [
@@ -148,7 +167,11 @@ export default async function DetailPage({ searchParams }: PageProps) {
         ? totals.cashExpenseCents
         : filters.metric === "manutencao"
           ? totals.maintenanceCents
-          : totals.netProfitCents;
+          : filters.metric === "custo-estimado"
+            ? estimated.available
+              ? estimated.estimatedOperatingCostCents
+              : null
+            : totals.netProfitCents;
 
   return (
     <AppShell
@@ -175,19 +198,28 @@ export default async function DetailPage({ searchParams }: PageProps) {
       ) : null}
 
       <Card className="space-y-2 border-2 border-border-strong">
-        <p className="text-sm font-medium text-text-secondary">Total</p>
-        <MoneyValue
-          cents={metricTotal}
-          tone={
-            filters.metric === "lucro"
-              ? "auto"
-              : filters.metric === "faturamento"
-                ? "neutral"
-                : "cost"
-          }
-          showLabel={filters.metric === "lucro"}
-          size="xl"
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm font-medium text-text-secondary">Total</p>
+          {filters.metric === "custo-estimado" ? (
+            <Badge tone="brand">Estimado</Badge>
+          ) : null}
+        </div>
+        {metricTotal === null ? (
+          <p className="text-3xl font-semibold tabular-nums text-brand-ink">—</p>
+        ) : (
+          <MoneyValue
+            cents={metricTotal}
+            tone={
+              filters.metric === "lucro"
+                ? "auto"
+                : filters.metric === "faturamento"
+                  ? "neutral"
+                  : "cost"
+            }
+            showLabel={filters.metric === "lucro"}
+            size="xl"
+          />
+        )}
         <p className="text-xs text-text-tertiary">{filterSummary}</p>
       </Card>
 
@@ -415,6 +447,149 @@ export default async function DetailPage({ searchParams }: PageProps) {
                 ))}
               </ul>
             </Card>
+          )}
+        </>
+      ) : null}
+
+      {filters.metric === "custo-estimado" ? (
+        <>
+          {!estimated.available ? (
+            <StatusBanner tone="info">
+              {estimatedUnavailableMessage(estimated.reason)}
+            </StatusBanner>
+          ) : null}
+          {estimated.possibleInsuranceDuplicate ? (
+            <StatusBanner tone="info">
+              Há seguro estimado e lançamento com “seguro” nas notas. Confira
+              se o total não está duplicado.
+            </StatusBanner>
+          ) : null}
+          <Card className="space-y-3">
+            <h2 className="text-base font-semibold text-brand-ink">Fórmula</h2>
+            <p className="text-sm leading-6 text-text-secondary">
+              Custo operacional estimado = despesas lançadas + manutenção
+              estimada + depreciação estimada + seguro estimado. Dividido pelos
+              km das jornadas com snapshot. Lucro estimado/km = (faturamento −
+              esse custo) ÷ km.
+            </p>
+            <p className="text-sm text-brand-ink">
+              Período: {filterSummary} · Km:{" "}
+              {estimated.totalKilometers > 0
+                ? `${String(estimated.totalKilometers).replace(".", ",")} km`
+                : "—"}{" "}
+              · Jornadas: {estimated.journeyCount}
+              {estimated.journeysMissingSnapshot > 0
+                ? ` (${estimated.journeysMissingSnapshot} sem snapshot)`
+                : ""}
+            </p>
+            <ul className="divide-y divide-border-strong text-sm">
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className="flex items-center gap-2">
+                  Faturamento <Badge tone="neutral">Lançado</Badge>
+                </span>
+                <span className="tabular-nums font-medium">
+                  {formatCents(estimated.revenueCents)}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className="flex items-center gap-2">
+                  Despesas lançadas <Badge tone="neutral">Lançado</Badge>
+                </span>
+                <span className="tabular-nums font-medium">
+                  − {formatCents(estimated.cashExpenseCents)}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className="flex items-center gap-2">
+                  Manutenção estimada <Badge tone="brand">Estimado</Badge>
+                </span>
+                <span className="tabular-nums font-medium">
+                  − {formatCents(estimated.maintenanceReserveCents)}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className="flex items-center gap-2">
+                  Depreciação estimada <Badge tone="brand">Estimado</Badge>
+                </span>
+                <span className="tabular-nums font-medium">
+                  {estimated.hasDepreciation
+                    ? `− ${formatCents(estimated.depreciationReserveCents)}`
+                    : "não configurado"}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2">
+                <span className="flex items-center gap-2">
+                  Seguro estimado <Badge tone="brand">Estimado</Badge>
+                </span>
+                <span className="tabular-nums font-medium">
+                  {estimated.hasEstimatedInsurance
+                    ? `− ${formatCents(estimated.insuranceReserveCents)}`
+                    : "não configurado"}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2 font-semibold">
+                <span>Custo estimado/km</span>
+                <span className="tabular-nums">
+                  {formatCentsPerKm(estimated.estimatedOperatingCostPerKmCents)}
+                </span>
+              </li>
+              <li className="flex min-h-12 items-center justify-between gap-3 py-2 font-semibold">
+                <span>Lucro estimado/km</span>
+                <span className="tabular-nums">
+                  {formatCentsPerKm(estimated.estimatedNetProfitPerKmCents)}
+                </span>
+              </li>
+            </ul>
+            <p className="text-xs leading-5 text-text-tertiary">
+              O lucro líquido do MVP (faturamento − caixa − manutenção do
+              veículo) permanece separado e não usa depreciação nem seguro
+              estimado.
+            </p>
+            <Link
+              href="/app/veiculos"
+              className={cn(buttonClassName("secondary"), "w-full min-h-12")}
+            >
+              Ir aos custos estimados do veículo
+            </Link>
+          </Card>
+          {filtered.journeys.length > 0 ? (
+            <Card className="space-y-1">
+              <h2 className="mb-2 text-base font-semibold text-brand-ink">
+                Jornadas do cálculo ({filtered.journeys.length})
+              </h2>
+              <ul className="divide-y divide-border-strong">
+                {filtered.journeys.map((journey) => {
+                  const hasSnap = Boolean(journey.snap_cost_rates_at);
+                  return (
+                    <li key={journey.id}>
+                      <Link
+                        href={`/app/historico/${journey.id}`}
+                        className="flex min-h-12 items-center justify-between gap-3 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      >
+                        <span className="min-w-0">
+                          <span className="block font-medium text-brand-ink">
+                            {vehicleName.get(journey.vehicle_id) ?? "Veículo"}
+                          </span>
+                          <span className="block text-xs text-text-tertiary">
+                            {formatDateTime(journey.started_at, timeZone)} ·{" "}
+                            {String(journey.kilometers).replace(".", ",")} km ·{" "}
+                            {hasSnap ? "com snapshot" : "legado / sem snapshot"}
+                          </span>
+                        </span>
+                        <Badge tone={hasSnap ? "brand" : "warning"}>
+                          {hasSnap ? "Estimado" : "Legado"}
+                        </Badge>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </Card>
+          ) : (
+            <EmptyState
+              title="Nenhuma jornada neste filtro"
+              description="Sem jornadas não há km nem snapshot para o custo operacional estimado."
+            />
           )}
         </>
       ) : null}

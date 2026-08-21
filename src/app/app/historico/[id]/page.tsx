@@ -7,6 +7,14 @@ import {
   formatDuration,
   summarizeJourney,
 } from "@/features/finance/calc";
+import { formatCentsPerKm } from "@/features/finance/cost-rates";
+import {
+  estimatedUnavailableMessage,
+  summarizeEstimatedOperating,
+} from "@/features/finance/estimated-operating";
+import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
+import { Badge } from "@/components/ui/badge";
+import { StatusBanner } from "@/components/ui/status-banner";
 import { EditJourneyForm } from "@/features/journeys/components/end-journey-form";
 import { DeleteEntryButton } from "@/features/journeys/components/entry-forms";
 import { loadJourneyById } from "@/features/journeys/queries";
@@ -49,6 +57,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
     expenses: detail.expenses.map((row) => ({
       platformId: row.platform_id,
       amountCents: row.amount_cents,
+    })),
+  });
+  const estimated = summarizeEstimatedOperating({
+    journeys: [journeyToSnapshotInput(detail.journey)],
+    revenueCents: totals.revenueCents,
+    expenses: detail.expenses.map((row) => ({
+      amountCents: row.amount_cents,
+      notes: row.notes,
+      category: row.category,
     })),
   });
   const names = detail.platformIds
@@ -136,6 +153,59 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             não é exibido porque há despesas gerais.
           </p>
         ) : null}
+      </Card>
+
+      <Card className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="font-semibold text-brand-ink">Operacional estimado</h2>
+          <Badge tone="brand">Estimado</Badge>
+        </div>
+        {!estimated.available ? (
+          <StatusBanner tone="info">
+            {estimatedUnavailableMessage(estimated.reason)}
+          </StatusBanner>
+        ) : (
+          <dl className="grid gap-2 text-sm">
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Manutenção (snapshot)</dt>
+              <dd className="tabular-nums">
+                {formatCents(estimated.maintenanceReserveCents)}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Depreciação</dt>
+              <dd className="tabular-nums">
+                {estimated.hasDepreciation
+                  ? formatCents(estimated.depreciationReserveCents)
+                  : "não configurado"}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Seguro</dt>
+              <dd className="tabular-nums">
+                {estimated.hasEstimatedInsurance
+                  ? formatCents(estimated.insuranceReserveCents)
+                  : "não configurado"}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Custo estimado/km</dt>
+              <dd className="tabular-nums font-medium">
+                {formatCentsPerKm(estimated.estimatedOperatingCostPerKmCents)}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Lucro estimado/km</dt>
+              <dd className="tabular-nums font-medium">
+                {formatCentsPerKm(estimated.estimatedNetProfitPerKmCents)}
+              </dd>
+            </div>
+          </dl>
+        )}
+        <p className="text-xs leading-5 text-text-tertiary">
+          Taxas congeladas no início da jornada. O lucro líquido acima continua
+          usando só caixa + manutenção do veículo.
+        </p>
       </Card>
 
       <Card className="space-y-3">

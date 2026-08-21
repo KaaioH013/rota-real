@@ -1,9 +1,9 @@
 # Spec — Custo Operacional Estimado por KM
 
-Status: **fundação implementada (Prompt 16)** — configurador + snapshot; métricas de UI no Prompt 17.  
+Status: **implementado (Prompt 16 + 17)** — configurador, snapshot e métricas secundárias no dashboard/relatório/drill-down.  
 Escopo: decisão de produto + arquitetura.  
 Valores: sempre em **centavos inteiros**.  
-Fora desta fase: lucro por aplicativo / rateio de despesas gerais; CSV de custos; métricas no dashboard (Prompt 17).
+Fora desta fase: lucro por aplicativo / rateio de despesas gerais; CSV de custos; gráficos.
 
 ---
 

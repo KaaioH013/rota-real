@@ -89,6 +89,7 @@ describe("drill-down financeiro", () => {
     expect(parseDetailMetric("despesas").invalid).toBe(false);
     expect(parseDetailMetric("manutencao").metric).toBe("manutencao");
     expect(parseDetailMetric("lucro").metric).toBe("lucro");
+    expect(parseDetailMetric("custo-estimado").metric).toBe("custo-estimado");
     const bad = parseDetailMetric("ganho-por-app");
     expect(bad.metric).toBe("lucro");
     expect(bad.invalid).toBe(true);

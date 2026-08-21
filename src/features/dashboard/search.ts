@@ -10,6 +10,7 @@ export const DETAIL_METRICS = [
   "despesas",
   "manutencao",
   "lucro",
+  "custo-estimado",
 ] as const;
 
 export type DetailMetric = (typeof DETAIL_METRICS)[number];

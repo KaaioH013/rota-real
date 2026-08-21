@@ -45,5 +45,9 @@ test.describe("Auth: custos estimados do veículo", () => {
     await page.getByLabel("Quilômetros rodados").fill("10");
     await page.getByRole("button", { name: /^encerrar$/i }).click();
     await page.waitForURL(/\/app\/historico\/[0-9a-f-]+/, { timeout: 20_000 });
+    await expect(page.getByText(/operacional estimado/i)).toBeVisible();
+    await page.goto("/app");
+    await expect(page.getByText(/custo estimado\/km/i)).toBeVisible();
+    await expect(page.getByText(/^Estimado$/).first()).toBeVisible();
   });
 });

@@ -5,14 +5,22 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { Metric } from "@/features/dashboard/components/metric";
+import { EstimatedMetricsPanel } from "@/features/dashboard/components/estimated-metrics-panel";
 import { PeriodFilters } from "@/features/dashboard/components/period-filters";
-import { parsePeriodSearch, queryString } from "@/features/dashboard/search";
+import {
+  detailHref,
+  parsePeriodSearch,
+  queryString,
+} from "@/features/dashboard/search";
 import {
   expensesByCategoryCents,
   formatCents,
   formatDuration,
   summarizePeriod,
 } from "@/features/finance/calc";
+import { summarizeEstimatedOperating } from "@/features/finance/estimated-operating";
+import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
+import { Badge } from "@/components/ui/badge";
 import { loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -77,6 +85,15 @@ export default async function ReportPage({ searchParams }: PageProps) {
       amountCents: row.amount_cents,
     })),
   });
+  const estimated = summarizeEstimatedOperating({
+    journeys: filtered.journeys.map(journeyToSnapshotInput),
+    revenueCents: totals.revenueCents,
+    expenses: filtered.expenses.map((row) => ({
+      amountCents: row.amount_cents,
+      notes: row.notes,
+      category: row.category,
+    })),
+  });
   const byCategory = expensesByCategoryCents(
     filtered.expenses.map((row) => ({
       category: row.category,
@@ -130,6 +147,64 @@ export default async function ReportPage({ searchParams }: PageProps) {
             tone="auto"
             hint="Faturamento − (caixa + manutenção estimada)."
           />
+          <EstimatedMetricsPanel
+            estimated={estimated}
+            detailHref={detailHref("custo-estimado", filters)}
+            periodLabel={bounds.label}
+          />
+          {estimated.available ? (
+            <Card className="space-y-3">
+              <h2 className="font-semibold text-brand-ink">
+                Composição operacional estimada
+              </h2>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    Faturamento <Badge tone="neutral">Lançado</Badge>
+                  </span>
+                  <span className="tabular-nums font-medium">
+                    {formatCents(estimated.revenueCents)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    Despesas lançadas <Badge tone="neutral">Lançado</Badge>
+                  </span>
+                  <span className="tabular-nums font-medium">
+                    − {formatCents(estimated.cashExpenseCents)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    Manutenção estimada <Badge tone="brand">Estimado</Badge>
+                  </span>
+                  <span className="tabular-nums font-medium">
+                    − {formatCents(estimated.maintenanceReserveCents)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    Depreciação estimada <Badge tone="brand">Estimado</Badge>
+                  </span>
+                  <span className="tabular-nums font-medium">
+                    {estimated.hasDepreciation
+                      ? `− ${formatCents(estimated.depreciationReserveCents)}`
+                      : "não configurado"}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2">
+                    Seguro estimado <Badge tone="brand">Estimado</Badge>
+                  </span>
+                  <span className="tabular-nums font-medium">
+                    {estimated.hasEstimatedInsurance
+                      ? `− ${formatCents(estimated.insuranceReserveCents)}`
+                      : "não configurado"}
+                  </span>
+                </li>
+              </ul>
+            </Card>
+          ) : null}
           <div className="grid grid-cols-2 gap-3">
             <Metric
               label="Tempo de jornada"

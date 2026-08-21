@@ -19,6 +19,9 @@ import {
   formatDuration,
   summarizePeriod,
 } from "@/features/finance/calc";
+import { summarizeEstimatedOperating } from "@/features/finance/estimated-operating";
+import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
+import { EstimatedMetricsPanel } from "@/features/dashboard/components/estimated-metrics-panel";
 import { getOpenJourney, loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -85,6 +88,15 @@ export default async function AppHomePage({ searchParams }: PageProps) {
     expenses: filtered.expenses.map((row) => ({
       platformId: row.platform_id,
       amountCents: row.amount_cents,
+    })),
+  });
+  const estimated = summarizeEstimatedOperating({
+    journeys: filtered.journeys.map(journeyToSnapshotInput),
+    revenueCents: totals.revenueCents,
+    expenses: filtered.expenses.map((row) => ({
+      amountCents: row.amount_cents,
+      notes: row.notes,
+      category: row.category,
     })),
   });
 
@@ -221,6 +233,13 @@ export default async function AppHomePage({ searchParams }: PageProps) {
           hint={`Tempo: ${formatDuration(totals.durationMinutes)}`}
         />
       </div>
+
+      <EstimatedMetricsPanel
+        estimated={estimated}
+        detailHref={detailHref("custo-estimado", filters)}
+        periodLabel={bounds.label}
+        compact
+      />
 
       {open.journey ? (
         <OpenJourneyStrip
