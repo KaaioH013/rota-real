@@ -43,6 +43,11 @@ function parseAllowWrites(value: string | boolean | null | undefined): boolean {
   return false;
 }
 
+export function isLocalHostname(hostname: string): boolean {
+  const host = normalizeHost(hostname);
+  return host === "127.0.0.1" || host === "localhost" || host === "::1";
+}
+
 export function assertE2EEnvironment(input: E2ESafetyInput): E2ESafetyResult {
   const rawBase = input.baseURL?.trim() ?? "";
   if (!rawBase) {
@@ -77,13 +82,22 @@ export function assertE2EEnvironment(input: E2ESafetyInput): E2ESafetyResult {
   const writesEnabled = parseAllowWrites(input.allowWrites);
 
   if (writesEnabled) {
+    if (!isLocalHostname(url.hostname)) {
+      return {
+        ok: false,
+        code: "writes_require_local_app",
+        message:
+          "E2E com escrita só é permitido em http://127.0.0.1 ou localhost. Staging remoto continua opcional e fora desta suíte.",
+      };
+    }
+
     const supabaseRaw = input.supabaseUrl?.trim() ?? "";
     if (!supabaseRaw) {
       return {
         ok: false,
-        code: "writes_require_staging_supabase",
+        code: "writes_require_local_supabase",
         message:
-          "E2E_ALLOW_WRITES=true exige E2E_SUPABASE_URL de staging (não produção). Defina a variável ou desative writes.",
+          "E2E_ALLOW_WRITES=true exige E2E_SUPABASE_URL do Supabase local (127.0.0.1). Defina a variável ou desative writes.",
       };
     }
 
@@ -94,7 +108,7 @@ export function assertE2EEnvironment(input: E2ESafetyInput): E2ESafetyResult {
       return {
         ok: false,
         code: "invalid_supabase_url",
-        message: "E2E_SUPABASE_URL inválida. Use a URL do projeto rota-real-staging.",
+        message: "E2E_SUPABASE_URL inválida. Use a URL do Supabase local (127.0.0.1:54321).",
       };
     }
 
@@ -103,7 +117,16 @@ export function assertE2EEnvironment(input: E2ESafetyInput): E2ESafetyResult {
         ok: false,
         code: "blocked_production_supabase",
         message:
-          "E2E recusado: E2E_SUPABASE_URL aponta para o Supabase de produção. Use rota-real-staging.",
+          "E2E recusado: E2E_SUPABASE_URL aponta para o Supabase de produção. Use o stack local.",
+      };
+    }
+
+    if (!isLocalHostname(supabaseUrl.hostname)) {
+      return {
+        ok: false,
+        code: "writes_require_local_supabase",
+        message:
+          "E2E com escrita só aceita Supabase local (127.0.0.1/localhost). Não use produção nem staging remoto nesta suíte.",
       };
     }
   }

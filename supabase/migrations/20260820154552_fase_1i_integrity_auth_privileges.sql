@@ -170,7 +170,21 @@ revoke all on function public.enforce_vehicle_ownership() from public, anon, aut
 -- Trigger-only SECURITY DEFINER: sem EXECUTE para papéis de API
 -- ---------------------------------------------------------------------------
 revoke all on function public.handle_new_user() from public, anon, authenticated;
-revoke all on function public.rls_auto_enable() from public, anon, authenticated;
+
+-- rls_auto_enable existe em alguns projetos gerenciados; no stack local pode não existir.
+do $$
+begin
+  if exists (
+    select 1
+    from pg_proc as proc
+    join pg_namespace as nsp on nsp.oid = proc.pronamespace
+    where nsp.nspname = 'public'
+      and proc.proname = 'rls_auto_enable'
+  ) then
+    execute 'revoke all on function public.rls_auto_enable() from public, anon, authenticated';
+  end if;
+end
+$$;
 
 -- RPCs legítimas permanecem executáveis por authenticated (sem alteração):
 -- public.start_journey(uuid, uuid[], timestamptz)

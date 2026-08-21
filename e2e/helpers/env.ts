@@ -7,7 +7,7 @@ export type E2ECredentials = {
   password: string;
 };
 
-export function hasStagingWriteEnv(
+export function hasLocalWriteEnv(
   env: NodeJS.ProcessEnv = process.env,
 ): boolean {
   return (
@@ -40,15 +40,24 @@ export function getUserB(
   return { email, password };
 }
 
+export function getUserC(
+  env: NodeJS.ProcessEnv = process.env,
+): E2ECredentials | null {
+  const email = env.E2E_USER_C_EMAIL?.trim() ?? "";
+  const password = env.E2E_USER_C_PASSWORD ?? "";
+  if (!email || !password) return null;
+  return { email, password };
+}
+
 /** Motivo curto para test.skip — sem vazar secrets. */
-export function stagingSkipReason(
+export function writeSkipReason(
   env: NodeJS.ProcessEnv = process.env,
 ): string {
   if (env.E2E_ALLOW_WRITES !== "true") {
-    return "Aguarda E2E_ALLOW_WRITES=true + staging (Prompt 14).";
+    return "Aguarda npm run e2e:local (Docker + E2E_ALLOW_WRITES).";
   }
-  if (!hasStagingWriteEnv(env)) {
-    return "Secrets de staging incompletos (E2E_BASE_URL, Supabase, usuários A/B).";
+  if (!hasLocalWriteEnv(env)) {
+    return "Ambiente local incompleto (Supabase local + usuários A/B).";
   }
   return "";
 }

@@ -1,22 +1,19 @@
-# Staging para E2E (Prompt 14)
+# E2E autenticado: local primeiro, staging opcional
 
-Checklist manual — **não** reutilizar produção.
+A suíte autenticada do Prompt 14 roda **somente** contra:
 
-1. Criar projeto Supabase **`rota-real-staging`** (separado do de produção).
-2. Aplicar as migrations de `supabase/migrations/` nesse projeto.
-3. Auth → Redirect URLs apenas da URL de staging/preview (nunca `rotareal.csaanalytics.com.br`).
-4. Criar e confirmar e-mail de **duas** contas E2E (A e B).
-5. No GitHub Actions → Secrets (somente staging):
+- App em `http://127.0.0.1` ou `localhost`
+- Supabase local (Docker), nunca o projeto de produção
 
-   - `E2E_BASE_URL`
-   - `E2E_SUPABASE_URL`
-   - `E2E_SUPABASE_PUBLISHABLE_KEY`
-   - `E2E_USER_A_EMAIL` / `E2E_USER_A_PASSWORD`
-   - `E2E_USER_B_EMAIL` / `E2E_USER_B_PASSWORD`
-   - opcional: secret server-only de staging para provisionar usuários (se necessário)
+Comandos: ver `e2e/README.md` (`e2e:local:up` / `e2e:local` / `e2e:local:down`).
 
-6. Usar URL de staging/preview exclusiva (não `rota-real.vercel.app` de produção).
-7. Definir `E2E_ALLOW_WRITES=true` só nesse workflow de staging.
-8. Nunca reutilizar domínio, SMTP ou projeto Supabase de produção para testes destrutivos.
+## Staging remoto (opcional, não habilitado)
 
-O guard em `e2e/helpers/safety.ts` bloqueia hosts de produção conhecidos e o Supabase de produção.
+Se no futuro existir um projeto `rota-real-staging` separado:
+
+1. Não reutilizar produção (`rotareal.csaanalytics.com.br`, `rota-real.vercel.app`, Supabase prod).
+2. Redirect URLs só da URL de staging/preview.
+3. Guard atual **recusa** writes em host não local — seria preciso um modo explícito e revisão de segurança.
+4. Nunca colocar secrets de produção no GitHub Actions.
+
+O workflow `.github/workflows/e2e.yml` hoje só executa o guard (bloqueio de produção), via `workflow_dispatch`.

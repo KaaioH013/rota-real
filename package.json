@@ -14,6 +14,9 @@
     "test:e2e": "playwright test",
     "test:e2e:public": "playwright test e2e/specs/public",
     "test:e2e:guard": "node e2e/scripts/assert-production-blocked.mjs",
+    "e2e:local:up": "node e2e/scripts/local-up.mjs",
+    "e2e:local": "node e2e/scripts/run-local.mjs",
+    "e2e:local:down": "node e2e/scripts/local-down.mjs",
     "probe": "node scripts/probe-supabase.mjs",
     "probe:supabase": "node scripts/probe-supabase.mjs"
   },
