@@ -39,6 +39,8 @@
 - Custos estimados (Fase 1M/1.5): tabelas `vehicle_cost_configs` + `vehicle_maintenance_items` (RLS). Snapshot em `journeys.snap_*` só em jornadas novas. UI opt-in em `/app/veiculos/[id]/custos`.
 - Prompt 17: métricas secundárias **Custo estimado/km** e **Lucro estimado/km** no dashboard, relatório e drill-down (`?metric=custo-estimado`), sempre via snapshot. Lucro líquido MVP inalterado. CSV transacional sem mudança. Placeholder migration `20260821141210` removido do repo (nunca aplicado no remoto).
 - Prompt 18: tema Sistema/Claro/Escuro com persistência local (`rota-real-theme`), tokens em `globals.css` via `data-theme`, controle em Conta → Aparência. Sem sync entre dispositivos; sem alteração de banco/cálculos/Auth.
+- Prompt 19: manual/PDF + checklist do piloto atualizados.
+- Prompt 20 (V1 fechamento): `/privacidade`, export JSON autenticado (`export_my_account_data`), solicitação de exclusão por e-mail (`suporte@csaanalytics.com.br`), `/api/health`, categoria estruturada `seguro` + alerta de duplicidade (sem heurística em notas). Sem exclusão automática nem analytics pagos.
 - E2E autenticado: Docker + Supabase local (`npm run e2e:local`). Writes só em 127.0.0.1/localhost. Guard recusa produção. Sem `supabase link`. CI (`workflow_dispatch`) só o guard; suíte autenticada não roda no Actions.
 
 ## Decisões ainda abertas
@@ -47,8 +49,9 @@
 - Modelo de cobrança.
 - Provedor de pagamentos.
 - Necessidade de plano gratuito.
-- Custo operacional estimado por km (manutenção guiada, depreciação, seguro): ver spec `docs/custo-operacional-km-spec.md` — ainda não implementada.
+- Custo operacional estimado por km (manutenção guiada, depreciação, seguro): implementado (Prompts 16–17); alerta de duplicidade estruturado no Prompt 20.
 - Uso de GPS e Android Companion.
+- Exclusão automática de conta / self-service destrutivo.
 
 ## Não esquecer
 

@@ -89,21 +89,36 @@ describe("estimated-operating", () => {
         }),
       ],
       revenueCents: 20_000,
-      expenses: [{ amountCents: 5_000, notes: "seguro mensal" }],
+      expenses: [{ amountCents: 5_000, notes: "seguro mensal", category: "outras" }],
     });
     expect(manualIns.insuranceReserveCents).toBe(0);
     expect(manualIns.hasEstimatedInsurance).toBe(false);
     expect(manualIns.possibleInsuranceDuplicate).toBe(false);
   });
 
-  it("alerta de possível duplicidade de seguro", () => {
+  it("alerta de possível duplicidade só com categoria seguro", () => {
     expect(
       looksLikeManualInsuranceExpense({ notes: "Pagamento seguro" }),
-    ).toBe(true);
+    ).toBe(false);
+    expect(
+      looksLikeManualInsuranceExpense({
+        category: "outras",
+        notes: "seguro auto",
+      }),
+    ).toBe(false);
+    expect(looksLikeManualInsuranceExpense({ category: "seguro" })).toBe(true);
+
+    const noteOnly = summarizeEstimatedOperating({
+      journeys: [snapJourney()],
+      revenueCents: 20_000,
+      expenses: [{ amountCents: 3_000, notes: "seguro auto", category: "outras" }],
+    });
+    expect(noteOnly.possibleInsuranceDuplicate).toBe(false);
+
     const dup = summarizeEstimatedOperating({
       journeys: [snapJourney()],
       revenueCents: 20_000,
-      expenses: [{ amountCents: 3_000, notes: "seguro auto" }],
+      expenses: [{ amountCents: 3_000, category: "seguro" }],
     });
     expect(dup.possibleInsuranceDuplicate).toBe(true);
     expect(dup.insuranceReserveCents).toBe(1_200);

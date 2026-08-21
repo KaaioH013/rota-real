@@ -47,6 +47,8 @@ Comandos:
 
 Rotas da Fase 1A: `/entrar`, `/cadastro`, `/recuperar-senha`, `/conta` e `/app`.
 
+Privacidade e suporte: `/privacidade` e `suporte@csaanalytics.com.br`. Saúde: `GET /api/health` (sem PII). Observabilidade: `docs/observabilidade.md`. Em Conta, exportação JSON e solicitação de exclusão por e-mail (sem exclusão automática).
+
 ## Instalar no celular (PWA)
 
 ### Android (Chrome)

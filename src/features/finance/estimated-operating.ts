@@ -31,8 +31,9 @@ export type JourneySnapshotInput = {
 };
 
 export type ExpenseForInsuranceHint = {
-  notes: string | null;
-  category?: string;
+  category?: string | null;
+  /** @deprecated Não usar notas para classificar seguro; preferir category === "seguro". */
+  notes?: string | null;
 };
 
 export type EstimatedOperatingReason =
@@ -62,14 +63,18 @@ export type EstimatedOperatingTotals = {
   hasDepreciation: boolean;
 };
 
+/** Despesa marcada estruturalmente como seguro (categoria), não por texto em notas. */
+export function isStructuredInsuranceExpense(
+  expense: ExpenseForInsuranceHint,
+): boolean {
+  return expense.category === "seguro";
+}
+
+/** @deprecated Use isStructuredInsuranceExpense. Mantido para compatibilidade de testes. */
 export function looksLikeManualInsuranceExpense(
   expense: ExpenseForInsuranceHint,
 ): boolean {
-  const notes = (expense.notes ?? "").toLowerCase();
-  if (notes.includes("seguro")) {
-    return true;
-  }
-  return false;
+  return isStructuredInsuranceExpense(expense);
 }
 
 /**
@@ -180,7 +185,7 @@ export function summarizeEstimatedOperating(input: {
 
   const possibleInsuranceDuplicate =
     hasEstimatedInsurance &&
-    input.expenses.some((expense) => looksLikeManualInsuranceExpense(expense));
+    input.expenses.some((expense) => isStructuredInsuranceExpense(expense));
 
   if (totalKilometers <= 0) {
     return {

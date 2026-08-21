@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { RotaRealLogo } from "@/components/brand/rota-real-logo";
+import { SiteFooter } from "@/components/site-footer";
 import { buttonClassName } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn } from "@/lib/cn";
@@ -93,6 +94,7 @@ export default function HomePage() {
           </div>
         ) : null}
       </main>
+      <SiteFooter />
     </div>
   );
 }

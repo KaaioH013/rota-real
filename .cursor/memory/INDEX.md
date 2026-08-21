@@ -63,6 +63,8 @@
 | `docs/manual-usuario.md` | Manual + instalação PWA |
 | `docs/manual-usuario.pdf` | PDF do manual (gerar com `python scripts/generate-manual-pdf.py`) |
 | `docs/checklist-piloto.md` | Checklist de aceite do piloto (7 dias) |
+| `docs/observabilidade.md` | Saúde `/api/health` e logs sem PII |
+| `src/app/privacidade/page.tsx` | Política objetiva + suporte |
 | `AGENTS.md` | Instruções para agentes |
 
 ## Glossário local

@@ -280,7 +280,7 @@ Em cada veículo, abra **Custos estimados**. Ali você configura:
 
 - **manutenção** em modo **guiado** (itens com valor e vida útil em km) ou **manual** (valor por km);
 - **depreciação** e **seguro** como opções **opt-in** (só entram se você ativar);
-- preferência de **seguro manual** versus **estimado**, com aviso de possível **duplicidade** se você também lançar seguro como despesa de caixa.
+- preferência de **seguro manual** versus **estimado**, com aviso de possível **duplicidade** se você também lançar uma despesa com categoria **Seguro** (não basta escrever “seguro” nas notas).
 
 Esses valores alimentam o bloco **Operacional estimado** nas jornadas que **já tiverem snapshot**. Alterar a configuração **não reescreve** jornadas antigas sem snapshot.
 
@@ -313,7 +313,7 @@ O CSV transacional **ainda não inclui** as métricas estimadas por km do bloco 
 
 ---
 
-## 17. Conta e aparência
+## 17. Conta, aparência, dados e privacidade
 
 Toque em **Conta** no cabeçalho. Ali você edita nome, fuso horário, aplicativos e acessa os veículos.
 
@@ -335,6 +335,16 @@ Evidência do tema Escuro (landing):
 Evidência do tema Escuro (início):
 
 ![Dashboard em tema Escuro](manual-usuario/imagens/20b-dashboard-escuro.png)
+
+### Seus dados e privacidade
+
+Na mesma tela **Conta**:
+
+- **Baixar meus dados (JSON)** — gera um arquivo com o perfil, veículos (inclusive arquivados), custos, jornadas, receitas e despesas (ativas e arquivadas, com status). O download exige login e só traz **os seus** dados. Não enviamos o arquivo por e-mail.
+- **Solicitar exclusão da conta** — abre o e-mail oficial `suporte@csaanalytics.com.br` já pré-preenchido. Envie a mensagem a partir do **mesmo e-mail cadastrado**. Nesta versão do piloto a exclusão **não** é automática pelo app. Recomendamos exportar antes.
+- Detalhes públicos em https://rotareal.csaanalytics.com.br/privacidade
+
+Canal único de suporte e privacidade: **suporte@csaanalytics.com.br**.
 
 Para sair, role até **Sessão** e toque em **Sair da conta**.
 
@@ -417,6 +427,7 @@ Se ficar sem internet, o app mostra um aviso para reconectar — sem números fi
 - **Não** há modo offline financeiro (sem lançamentos offline).
 - Métricas **estimadas** não são “custo real”; jornadas sem snapshot podem mostrar **—**.
 - O CSV transacional **ainda não inclui** estimativas por km.
+- Exclusão de conta no piloto é **manual via suporte** (não automática no app).
 - O ganho por hora de uma jornada muito curta fica alto, porque o cálculo é lucro ÷ horas.
 
 ---

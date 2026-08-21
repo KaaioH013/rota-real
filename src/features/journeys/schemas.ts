@@ -9,6 +9,7 @@ export const EXPENSE_CATEGORIES = [
   "lavagem",
   "manutencao",
   "aluguel",
+  "seguro",
   "outras",
 ] as const;
 
@@ -23,6 +24,7 @@ export const EXPENSE_CATEGORY_LABELS: Record<
   lavagem: "Lavagem",
   manutencao: "Manutenção",
   aluguel: "Aluguel",
+  seguro: "Seguro",
   outras: "Outras",
 };
 

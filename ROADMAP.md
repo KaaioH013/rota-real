@@ -34,6 +34,12 @@
 - **Prompt 18 (feito):** tema Sistema / Claro / Escuro, persistência local por dispositivo, tokens acessíveis, Conta → Aparência.
 - Sem sync entre aparelhos; sem mudança de domínio/banco.
 
+## Fase 1.7 — Fechamento V1 (piloto público)
+
+- **Prompt 20 (feito):** privacidade pública, export JSON, solicitação de exclusão via suporte, saúde `/api/health`, seguro estruturado (categoria) e alerta de duplicidade.
+- Canal oficial: `suporte@csaanalytics.com.br`.
+- Fora do V1: pagamentos, Uber/99 auto, GPS, offline financeiro, analytics pagos, exclusão automática.
+
 ## Fase 2 — Retenção
 
 - Metas.

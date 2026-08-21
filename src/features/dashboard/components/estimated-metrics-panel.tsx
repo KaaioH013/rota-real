@@ -81,8 +81,9 @@ export function EstimatedMetricsPanel({
 
       {estimated.possibleInsuranceDuplicate ? (
         <StatusBanner tone="info">
-          Há seguro estimado e lançamento com “seguro” nas notas. Confira se o
-          total não está duplicado.
+          Há seguro estimado no veículo e despesa com categoria Seguro no
+          período. Confira se não está contando duas vezes — você decide se o
+          lançamento substitui ou complementa a estimativa.
         </StatusBanner>
       ) : null}
 

@@ -460,8 +460,9 @@ export default async function DetailPage({ searchParams }: PageProps) {
           ) : null}
           {estimated.possibleInsuranceDuplicate ? (
             <StatusBanner tone="info">
-              Há seguro estimado e lançamento com “seguro” nas notas. Confira
-              se o total não está duplicado.
+              Há seguro estimado no veículo e despesa com categoria Seguro.
+              Confira se não está contando duas vezes — você decide se o
+              lançamento substitui ou complementa a estimativa.
             </StatusBanner>
           ) : null}
           <Card className="space-y-3">

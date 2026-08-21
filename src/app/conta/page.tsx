@@ -3,6 +3,7 @@ import { AppShell } from "@/components/app-shell";
 import { Badge } from "@/components/ui/badge";
 import { buttonClassName } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { AccountPrivacyCard } from "@/features/account/components/account-privacy-card";
 import { LogoutButton } from "@/features/auth/components/logout-button";
 import { WorkspaceForm } from "@/features/onboarding/components/workspace-form";
 import { AppearanceControl } from "@/features/theme/appearance-control";
@@ -67,6 +68,9 @@ export default async function AccountPage() {
         selectedPlatformIds={workspace.selectedPlatformIds}
         vehicle={workspace.primaryVehicle}
       />
+
+      <AccountPrivacyCard />
+
       <Card className="space-y-3 border-danger-border/70">
         <h2 className="text-base font-semibold text-brand-ink">Sessão</h2>
         <p className="text-sm leading-6 text-brand-muted">

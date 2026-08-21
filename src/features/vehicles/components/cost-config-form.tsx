@@ -419,8 +419,8 @@ export function CostConfigForm({
               Taxa estimada: {formatCentsPerKm(preview.insurance)}
             </p>
             <StatusBanner tone="info">
-              Se você também lançar seguro como despesa, o total pode ficar
-              duplicado. Prefira uma das fontes.
+              Se também lançar despesa com categoria Seguro, o total pode
+              parecer duplicado — o app só alerta; o lucro MVP não muda. Prefira uma das fontes.
             </StatusBanner>
           </>
         ) : (

@@ -422,6 +422,10 @@ export type Database = {
         Args: { p_id: string };
         Returns: undefined;
       };
+      export_my_account_data: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
       archive_revenue: {
         Args: { p_id: string };
         Returns: undefined;

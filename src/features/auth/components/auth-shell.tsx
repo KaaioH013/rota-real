@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { RotaRealLogo } from "@/components/brand/rota-real-logo";
+import { SiteFooter } from "@/components/site-footer";
 
 type AuthShellProps = {
   title: string;
@@ -50,6 +51,7 @@ export function AuthShell({
         </header>
         {children}
       </main>
+      <SiteFooter />
     </div>
   );
 }
