@@ -61,6 +61,8 @@
 | `supabase/migrations/*fase_1*` | Schema, RLS, archive RPCs |
 | `.env.example` | Vars públicas necessárias |
 | `docs/manual-usuario.md` | Manual + instalação PWA |
+| `docs/manual-usuario.pdf` | PDF do manual (gerar com `python scripts/generate-manual-pdf.py`) |
+| `docs/checklist-piloto.md` | Checklist de aceite do piloto (7 dias) |
 | `AGENTS.md` | Instruções para agentes |
 
 ## Glossário local

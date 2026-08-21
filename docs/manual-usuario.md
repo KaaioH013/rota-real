@@ -6,7 +6,9 @@ Endereço oficial do app: https://rotareal.csaanalytics.com.br
 
 Você pode instalar o Rota Real na tela inicial do celular (como um aplicativo). Mesmo instalado, é preciso estar conectado à internet para cadastrar, alterar e consultar seus dados financeiros. Lançamentos offline **não** são salvos.
 
-Os prints foram feitos no celular (cerca de 390×844). No computador a mesma informação aparece um pouco mais larga.
+Os prints foram feitos no celular (cerca de 390×844), no tema **Claro**. Há uma seção curta de Aparência com uma evidência do tema Escuro. No computador a mesma informação aparece um pouco mais larga.
+
+**Segurança:** use o app só com o veículo parado. Não digite valores nem encerre jornada enquanto dirige.
 
 ---
 
@@ -14,18 +16,17 @@ Os prints foram feitos no celular (cerca de 390×844). No computador a mesma inf
 
 O Rota Real ajuda você a acompanhar o dia de trabalho em um só lugar. Use o endereço oficial https://rotareal.csaanalytics.com.br ou o ícone instalado na tela inicial (capítulo 19).
 
-- iniciar e encerrar **jornadas**;
-- lançar **faturamento** de cada aplicativo;
-- lançar **combustível** e outras despesas;
-- ver **lucro líquido**, **R$/km** e **R$/hora**.
+- iniciar e encerrar **jornadas** (com um ou mais aplicativos);
+- lançar **faturamento** e **despesas**;
+- ver **lucro líquido** em destaque e, se configurado, métricas **estimadas por km**;
+- gerenciar **veículos** e **custos estimados**;
+- escolher aparência **Sistema / Claro / Escuro** neste aparelho.
 
-Depois do login, a barra inferior do celular tem cinco destinos: **Início**, **Jornada**, **Lançar**, **Histórico** e **Relatório**. A **Conta** fica no canto superior direito do cabeçalho.
+Depois do login, a barra inferior do celular tem cinco destinos: **Início**, **Jornada**, **Lançar**, **Histórico** e **Relatório**. A **Conta** fica no canto superior direito do cabeçalho. A lista de veículos também está em **Conta** e em **/app/veiculos**.
 
 Uma jornada pode ter **mais de um aplicativo ao mesmo tempo**. O relógio é único: o ganho por hora é da jornada inteira, não de cada app.
 
 O cronômetro na tela é só visual. O tempo que entra no cálculo é o horário de início e de fim que você informa.
-
-Mesmo com o app instalado no celular, cadastros e consultas financeiras exigem internet.
 
 ![Tela inicial](manual-usuario/imagens/00-landing.png)
 
@@ -49,8 +50,6 @@ Se aparecer que o cadastro foi enviado, o próximo passo é **confirmar o e-mail
 1. Abra a caixa de entrada do e-mail que você usou no cadastro. Se não achar, olhe o spam.
 2. Abra a mensagem do Rota Real e toque no link de confirmação.
 3. O navegador deve abrir o app e, se tudo estiver certo, você entra na conta (ou volta para **Entrar**).
-
-Se o link não funcionar, peça um novo cadastro só se a conta ainda não existir. Se a conta já existir, use **Entrar** depois da confirmação.
 
 A confirmação de e-mail **fica ligada** neste MVP. Isso protege sua conta.
 
@@ -76,7 +75,7 @@ Na primeira vez, o app pede três blocos **numerados** antes de abrir o painel:
 2. **Aplicativos que você usa**;
 3. **Veículo principal**.
 
-Sem concluir isso, o início, o histórico e o relatório não abrem. Depois, os mesmos campos ficam em **Conta** (pelo cabeçalho), para editar.
+Sem concluir isso, o início, o histórico e o relatório não abrem. Depois, os mesmos campos ficam em **Conta**, e a frota em **Veículos**.
 
 ### Seus dados
 
@@ -89,17 +88,17 @@ Toque em **Concluir e ir ao painel** na primeira vez, ou **Salvar alterações**
 
 ---
 
-## 6. Como cadastrar veículo
+## 6. Como cadastrar o primeiro veículo
 
-Informe:
+No onboarding (e depois em **Veículos**), informe:
 
 - um apelido (ex.: “Onix do dia”);
 - o modelo;
-- se quiser: consumo médio, preço médio do combustível e **manutenção estimada por km**.
+- se quiser: consumo médio, preço médio do combustível e **manutenção estimada por km** (legado simples).
 
-A manutenção por km entra no lucro. Ela **não** é uma conta paga na hora; é uma reserva para desgaste (pneu, revisão etc.).
+A manutenção por km **entra no lucro líquido** do MVP (junto com as despesas de caixa). Ela **não** é uma conta paga na hora; é uma reserva para desgaste.
 
-O MVP usa o **veículo principal**. Ao iniciar a jornada, você escolhe esse veículo.
+Depois você pode refinar a manutenção e outros custos em **Custos estimados** (capítulo 15). Esses valores por km **estimados** não substituem o lucro líquido lançado — veja a diferença **Lançado × Estimado** no capítulo 13.
 
 ![Cadastro de veículo](manual-usuario/imagens/04-onboarding-veiculo.png)
 
@@ -131,12 +130,12 @@ Se o período filtrado ainda não tiver lançamentos, o início mostra um aviso 
 
 ![Dashboard vazio](manual-usuario/imagens/06-dashboard-vazio.png)
 
-Use os filtros **Hoje**, **Últimos 7 dias**, **Mês atual** ou datas personalizadas. Também dá para filtrar por aplicativo e por veículo.
+No **Início**, use os filtros compactos **Hoje**, **7 dias**, **Mês** ou **Datas**. Em **Mais filtros** você escolhe veículo e aplicativo.
 
 Para iniciar:
 
 1. Toque em **Jornada** (ou **Iniciar jornada** no início).
-2. Confira o veículo.
+2. Confira o veículo (só veículos **ativos** entram em novas jornadas).
 3. Marque **Uber** e **99** (e outros, se estiver online neles).
 4. Ajuste o horário de início, se precisar.
 5. Toque em **Iniciar jornada**.
@@ -145,7 +144,7 @@ Para iniciar:
 
 ![Uber e 99 na mesma jornada](manual-usuario/imagens/08-selecao-plataformas.png)
 
-Na tela em andamento você vê o **cronômetro** em destaque, as plataformas ativas, o veículo e o atalho **Lançar faturamento ou despesa**.
+Na tela em andamento você vê a **faixa compacta** da jornada (cronômetro, plataformas, veículo e totais até agora) e, na parte inferior, as ações **sticky** **Lançar** e **Encerrar** — fáceis de alcançar com o polegar.
 
 ![Jornada em andamento](manual-usuario/imagens/09-jornada-andamento.png)
 
@@ -155,7 +154,7 @@ Na tela em andamento você vê o **cronômetro** em destaque, as plataformas ati
 
 O faturamento é **sempre de um aplicativo**. Se você rodou Uber e 99, lance **dois valores** (um de cada), olhando o total no app da Uber e o total no app da 99.
 
-1. Abra **Lançar** (barra inferior) ou o atalho na jornada aberta.
+1. Abra **Lançar** (barra inferior) ou o botão sticky **Lançar** na jornada aberta.
 2. No bloco **Faturamento**, informe o valor.
 3. Escolha o aplicativo (Uber ou 99).
 4. Deixe ligado à jornada aberta. Se for um acerto depois, escolha uma jornada anterior ou “sem jornada”.
@@ -196,7 +195,7 @@ Você pode lançar uma despesa **depois**, sem jornada, pela mesma tela.
 2. Informe o **fim** (pode corrigir na mão).
 3. Informe os **quilômetros** rodados.
 4. Se quiser, escreva uma observação.
-5. Toque em **Encerrar jornada**.
+5. Toque em **Encerrar** (botão sticky) ou **Encerrar jornada** no formulário.
 
 Depois de encerrada, a jornada continua editável no detalhe (horários, km e notas).
 
@@ -204,9 +203,11 @@ Depois de encerrada, a jornada continua editável no detalhe (horários, km e no
 
 ---
 
-## 13. Como interpretar os números
+## 13. Como interpretar os números (Lançado × Estimado)
 
-No início, o **lucro líquido** aparece em destaque. As outras métricas (faturamento, custos, km, R$/km, R$/hora e quantidade de jornadas) ficam abaixo.
+No **Início**, o **lucro líquido** é a métrica principal do primeiro fold. Toque no card para abrir o **drill-down** (composição e fórmula). Os demais cards (faturamento, despesas, manutenção, km, R$/km, R$/hora etc.) também são clicáveis quando há detalhe.
+
+Filtros compactos (**Hoje / 7 dias / Mês / Datas**) e **Mais filtros** (veículo e app) mudam o período e o recorte dos totais.
 
 ![Dashboard com resultado](manual-usuario/imagens/13-dashboard-resultado.png)
 
@@ -214,49 +215,43 @@ No computador a mesma tela fica mais espaçada:
 
 ![Dashboard no computador](manual-usuario/imagens/13b-dashboard-desktop.png)
 
-**Faturamento**  
-Soma do que você lançou como receita no período (cada valor veio de um aplicativo).
+### O que é Lançado
 
-**Custos**  
-Soma das **despesas de caixa** com a **manutenção estimada**.
+**Faturamento**  
+Soma do que você lançou como receita no período.
 
 **Despesas de caixa**  
 Dinheiro que saiu de fato: combustível, comida, pedágio, estacionamento etc.
 
-**Manutenção estimada**  
-Quilômetros da jornada × custo de manutenção por km do veículo. **Não é uma conta paga naquele instante.**
+**Manutenção estimada (no lucro líquido)**  
+Quilômetros da jornada × custo de manutenção por km do veículo (configurado no veículo). **Não é uma conta paga naquele instante**, mas **entra** no lucro líquido do MVP.
 
 **Lucro líquido**  
 Faturamento − (despesas de caixa + manutenção estimada).
 
-**R$/km (custo por km)**  
-Despesas totais (caixa + manutenção estimada) ÷ km informados. Se não houver km, aparece **—**.
+**R$/km e R$/hora**  
+Usam os totais lançados acima. Sem km ou sem tempo válido, aparece **—**. Nunca aparece `Infinity` ou `NaN`.
 
-**R$/hora (ganho líquido por hora)**  
-Lucro líquido ÷ tempo **total da jornada** (início até o fim). Não existe “ganho por hora da Uber” ou “da 99” quando os dois estão juntos: o relógio é o mesmo.
+### O que é Estimado (bloco operacional)
 
-**Faturamento por aplicativo**  
-Quanto entrou em cada app. Se houver despesa geral, o app **não** mostra lucro líquido por aplicativo, para não inventar divisão de custo.
+Abaixo do lucro, o bloco **Operacional estimado** mostra **custo estimado/km** e **lucro estimado/km**.
 
-Nunca aparece `Infinity` ou `NaN`. Sem base para calcular, o valor é **—**.
+- **Lançado:** o que você informou (receitas e despesas).
+- **Estimado:** reserva calculada a partir da configuração de custos do veículo **no início da jornada** (snapshot). **Não altera o lucro líquido** acima.
 
-Jornadas de poucos minutos deixam o ganho por hora alto: o cálculo é lucro ÷ horas.
+Isso **não** é “custo real” do dia. É uma estimativa para planejar. Se a jornada for antiga e não tiver snapshot de custos, as métricas estimadas podem mostrar **—**.
 
 ---
 
-## 14. Como consultar o histórico
+## 14. Como consultar o histórico e arquivar lançamentos
 
-Em **Histórico** você vê as jornadas do período, com status, aplicativos, veículo, tempo e lucro. O período segue o mesmo filtro do início (hoje, 7 dias, mês ou datas).
+Em **Histórico** você vê as jornadas do período, com status, aplicativos, veículo, tempo e lucro. O período segue o mesmo filtro do início.
 
 ![Histórico](manual-usuario/imagens/14-historico.png)
 
----
+Toque em **Ver detalhe**. Lá estão o lucro da jornada, receitas, despesas e a edição da jornada encerrada.
 
-## 15. Como abrir o detalhe de uma jornada
-
-Toque em **Ver detalhe**. Lá estão o lucro da jornada, receitas, despesas e a edição da jornada encerrada (horários, km e notas).
-
-Para remover um lançamento dos totais, toque em **Arquivar**. O app pede confirmação em dois toques. O lançamento **deixa de contar** no dashboard, no histórico, no relatório e no CSV. Não é exclusão física dos dados.
+Para remover um lançamento dos totais, toque em **Arquivar** (não há “Excluir” no fluxo do motorista). O app pede confirmação. O lançamento **deixa de contar** no dashboard, no histórico, no relatório e no CSV. Não é exclusão física dos dados.
 
 ![Detalhe da jornada](manual-usuario/imagens/15-detalhe-jornada.png)
 
@@ -264,15 +259,46 @@ Para remover um lançamento dos totais, toque em **Arquivar**. O app pede confir
 
 ---
 
-## 16. Como gerar e interpretar o CSV
+## 15. Veículos e custos estimados
 
-Abra **Relatório** na barra inferior (ou **Abrir relatório e CSV** no histórico).
+### Veículos
+
+Em **Conta** ou **Veículos** você pode:
+
+- **adicionar** um veículo;
+- **editar** apelido, modelo e dados básicos;
+- **tornar principal**;
+- **arquivar** (some da lista de **novas** jornadas).
+
+Só veículos **ativos** entram em novas jornadas. Veículos arquivados **permanecem no histórico** das jornadas antigas.
+
+![Lista de veículos](manual-usuario/imagens/21-veiculos.png)
+
+### Custos estimados por veículo
+
+Em cada veículo, abra **Custos estimados**. Ali você configura:
+
+- **manutenção** em modo **guiado** (itens com valor e vida útil em km) ou **manual** (valor por km);
+- **depreciação** e **seguro** como opções **opt-in** (só entram se você ativar);
+- preferência de **seguro manual** versus **estimado**, com aviso de possível **duplicidade** se você também lançar seguro como despesa de caixa.
+
+Esses valores alimentam o bloco **Operacional estimado** nas jornadas que **já tiverem snapshot**. Alterar a configuração **não reescreve** jornadas antigas sem snapshot.
+
+![Custos estimados](manual-usuario/imagens/22-custos-estimados.png)
+
+Não trate esses números como “custo real” do dia — são estimativas para decisão.
+
+---
+
+## 16. Relatório e CSV
+
+Abra **Relatório** na barra inferior.
 
 O relatório resume lucro, tempo de jornada, km, faturamento por app e despesas por categoria.
 
 ![Relatório](manual-usuario/imagens/16-relatorio.png)
 
-No bloco **Exportar**, toque em **Baixar CSV**. O arquivo traz os lançamentos do **mesmo filtro** (período, aplicativo, veículo). Lançamentos arquivados **não** entram no CSV.
+No bloco **Exportar**, toque em **Baixar CSV**. O arquivo traz os lançamentos do **mesmo filtro**. Lançamentos arquivados **não** entram.
 
 Colunas principais:
 
@@ -281,21 +307,36 @@ Colunas principais:
 - `plataforma`: nome do app ou `geral` nas despesas sem app;
 - `ocorrido_em`: data e hora do lançamento.
 
-Abra o CSV no celular ou no computador. Se o Excel juntar tudo em uma coluna, use “dados a partir de texto” e escolha vírgula ou o separador do arquivo.
+O CSV transacional **ainda não inclui** as métricas estimadas por km do bloco operacional.
 
 ![Exportar CSV](manual-usuario/imagens/17-exportar-csv.png)
 
 ---
 
-## 17. Como editar conta, veículos e aplicativos
+## 17. Conta e aparência
 
-Toque em **Conta** no cabeçalho. Ali você edita nome, fuso horário, aplicativos e o veículo principal.
+Toque em **Conta** no cabeçalho. Ali você edita nome, fuso horário, aplicativos e acessa os veículos.
 
-O MVP trabalha com o **veículo principal**. Dá para evoluir para vários veículos depois; hoje o fluxo é um principal por conta.
+### Aparência
+
+Escolha **Sistema**, **Claro** ou **Escuro**.
+
+- A preferência fica **somente neste aparelho** (não sincroniza entre celulares).
+- Instalado como PWA, a barra de status / tema acompanha a aparência escolhida.
 
 ![Conta](manual-usuario/imagens/18-conta.png)
 
-Para sair, role até o bloco **Sessão** e toque em **Sair da conta**. Sem login, o início, o histórico e o relatório voltam para a tela **Entrar**.
+![Aparência Sistema / Claro / Escuro](manual-usuario/imagens/18b-aparencia.png)
+
+Evidência do tema Escuro (landing):
+
+![Landing em tema Escuro](manual-usuario/imagens/20-landing-escuro.png)
+
+Evidência do tema Escuro (início):
+
+![Dashboard em tema Escuro](manual-usuario/imagens/20b-dashboard-escuro.png)
+
+Para sair, role até **Sessão** e toque em **Sair da conta**.
 
 ![Sair da conta](manual-usuario/imagens/19-logout.png)
 
@@ -312,33 +353,27 @@ Não. Você lança o faturamento que aparece no seu aplicativo.
 **O sistema usa GPS?**  
 Não neste MVP.
 
-**Posso registrar uma despesa depois?**  
-Sim. Em **Lançar**, escolha a jornada anterior ou deixe sem jornada.
-
 **O que acontece quando eu arquivo um lançamento?**  
-Ele deixa de aparecer nos totais e no CSV. A ação pede confirmação antes de concluir.
+Ele deixa de aparecer nos totais e no CSV. A ação pede confirmação. Não é “excluir” definitivo.
 
 **Por que meu lucro pode ser diferente do dinheiro disponível?**  
 O lucro líquido desconta a **manutenção estimada**, que você provavelmente não pagou naquele dia. O dinheiro no bolso fica mais perto do faturamento menos as **despesas de caixa**.
 
-**O que é manutenção estimada?**  
-É uma reserva por km (pneu, revisão, desgaste). Você define o valor por km no veículo. Exemplo: 100 km × R$ 0,10 = R$ 10,00 estimados.
+**O que é o bloco “Operacional estimado”?**  
+São métricas secundárias por km a partir da configuração do veículo. **Não** mudam o lucro líquido. Sem snapshot (jornadas antigas), pode aparecer **—**.
 
 **Posso usar mais de um veículo?**  
-No MVP você configura o veículo principal em **Conta** e escolhe esse veículo ao iniciar a jornada.
+Sim. Cadastre, edite, torne principal ou arquive em **Veículos**. Só ativos iniciam jornadas novas.
 
-**Como meus dados são protegidos?**  
-Cada conta só vê os próprios lançamentos. O acesso é por e-mail e senha. Não compartilhe sua senha.
-
-**Onde fica Relatório e Conta?**  
-**Relatório** está na barra inferior. **Conta** fica no cabeçalho.
+**A aparência Escuro vale em todos os celulares?**  
+Não. A escolha fica só no aparelho onde você marcou.
 
 **Posso instalar o Rota Real no celular?**  
-Sim. Veja o capítulo **19. Instalar o Rota Real no celular**. Os dados ficam na nuvem e exigem internet.
+Sim. Veja o capítulo **19**. Os dados ficam na nuvem e exigem internet.
 
 ---
 
-## 19. Instalar o Rota Real no celular
+## 19. Instalar o Rota Real no celular (PWA)
 
 Você pode instalar o Rota Real na tela inicial e abri-lo como um aplicativo (PWA). O endereço oficial é https://rotareal.csaanalytics.com.br.
 
@@ -347,40 +382,42 @@ Importante:
 - depois de instalado, o ícone abre o app normalmente;
 - para cadastrar, alterar ou consultar jornadas, receitas e despesas, **é necessário internet**;
 - o Rota Real **não** salva lançamentos sem conexão;
+- o tema / barra de status acompanha a aparência (Sistema / Claro / Escuro);
 - o nome da opção no menu pode variar conforme a versão do Chrome, do Safari ou do celular.
 
-Não incluímos capturas da instalação neste capítulo: o fluxo depende do aparelho e do navegador.
+Não incluímos capturas da instalação nativa Android/iPhone neste capítulo: o fluxo depende do aparelho e do navegador, e não houve teste físico documentado nesta revisão.
 
 ### Android (Chrome)
 
 1. Abra https://rotareal.csaanalytics.com.br no **Chrome**.
-2. Toque no menu do Chrome (em geral os três pontinhos no canto superior).
-3. Escolha **Instalar app** ou **Adicionar à tela inicial** (o texto pode variar).
-4. Confirme a instalação.
-5. Abra o Rota Real pelo novo ícone na tela inicial.
+2. Toque no menu do Chrome (em geral os três pontinhos).
+3. Escolha **Instalar app** ou **Adicionar à tela inicial**.
+4. Confirme e abra pelo ícone na tela inicial.
 
 ### iPhone (Safari)
 
-1. Abra https://rotareal.csaanalytics.com.br no **Safari** (use o Safari para este fluxo).
-2. Toque no botão **Compartilhar**.
+1. Abra https://rotareal.csaanalytics.com.br no **Safari**.
+2. Toque em **Compartilhar**.
 3. Escolha **Adicionar à Tela de Início**.
 4. Confirme o nome **Rota Real** e toque em **Adicionar**.
-5. Abra o Rota Real pelo novo ícone na tela inicial.
 
 Se ficar sem internet, o app mostra um aviso para reconectar — sem números financeiros antigos na tela.
+
+![Aviso offline](manual-usuario/imagens/19b-offline.png)
 
 ---
 
 ## 20. Limitações atuais
 
 - Lançamentos são **manuais**.
-- **Não** há GPS.
-- **Não** há leitura automática de corridas nem leitura de tela.
-- **Não** há integração direta com Uber, 99 ou inDrive.
+- **Não** há GPS nem leitura de tela.
+- **Não** há integração automática com Uber, 99 ou inDrive.
 - O tempo registrado é **tempo de jornada**, não “tempo online real” do aplicativo.
-- Não há pagamento, plano pago, fórum, radar nem aplicativo nativo neste MVP.
+- **Não** há pagamentos, plano pago nem aplicativo nativo neste MVP.
+- **Não** há modo offline financeiro (sem lançamentos offline).
+- Métricas **estimadas** não são “custo real”; jornadas sem snapshot podem mostrar **—**.
+- O CSV transacional **ainda não inclui** estimativas por km.
 - O ganho por hora de uma jornada muito curta fica alto, porque o cálculo é lucro ÷ horas.
-- **Não** há lançamentos offline; a instalação na tela inicial prioriza dados atualizados na nuvem.
 
 ---
 
@@ -388,4 +425,7 @@ Se ficar sem internet, o app mostra um aviso para reconectar — sem números fi
 
 Arquivo: `docs/manual-usuario.md`  
 Imagens: `docs/manual-usuario/imagens/`  
-PDF: `docs/manual-usuario.pdf`
+PDF: `docs/manual-usuario.pdf`  
+Checklist do piloto: `docs/checklist-piloto.md`
+
+Para regenerar o PDF (Windows, fontes Arial): `python scripts/generate-manual-pdf.py`
