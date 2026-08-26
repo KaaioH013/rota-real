@@ -18,6 +18,7 @@ describe("filtros e CSV", () => {
       notes: null,
       created_at: "",
       updated_at: "",
+      deleted_at: null,
       ...NULL_COST_SNAPSHOT,
     },
   ];

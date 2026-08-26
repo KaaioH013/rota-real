@@ -16,7 +16,10 @@ import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
 import { Badge } from "@/components/ui/badge";
 import { StatusBanner } from "@/components/ui/status-banner";
 import { EditJourneyForm } from "@/features/journeys/components/end-journey-form";
-import { DeleteEntryButton } from "@/features/journeys/components/entry-forms";
+import {
+  ArchiveJourneyButton,
+  DeleteEntryButton,
+} from "@/features/journeys/components/entry-forms";
 import { loadJourneyById } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS, journeyIdParamSchema } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -277,6 +280,15 @@ export default async function JourneyDetailPage({ params }: PageProps) {
           timeZone={timeZone}
         />
       ) : null}
+
+      <Card className="space-y-2 border-2 border-danger-border">
+        <h2 className="font-semibold text-brand-ink">Remover do histórico</h2>
+        <p className="text-sm leading-5 text-text-secondary">
+          Use se a jornada foi de teste ou lançada por engano. Não é exclusão
+          física: a jornada e os lançamentos deixam de aparecer nos totais.
+        </p>
+        <ArchiveJourneyButton id={detail.journey.id} />
+      </Card>
     </AppShell>
   );
 }

@@ -45,6 +45,7 @@ describe("completude acima de 1000 lançamentos", () => {
         notes: null,
         created_at: "",
         updated_at: "",
+        deleted_at: null,
         ...NULL_COST_SNAPSHOT,
       },
     ];

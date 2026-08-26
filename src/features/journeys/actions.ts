@@ -499,6 +499,38 @@ export async function deleteExpenseAction(
   return { status: "success", message: "Lançamento arquivado. Saiu dos totais e do CSV." };
 }
 
+export async function archiveJourneyAction(
+  _previous: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  await requireAuthSession();
+  const id = readString(formData, "id");
+  if (!entryIdSchema.safeParse(id).success) {
+    return {
+      status: "error",
+      message: "Não foi possível arquivar esta jornada. Tente de novo.",
+    };
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const result = await supabase.rpc("archive_journey", { p_id: id });
+  if (result.error) {
+    if (
+      result.error.message.includes("archive_failed") ||
+      result.error.message.includes("not_authenticated")
+    ) {
+      return {
+        status: "error",
+        message: "Não foi possível arquivar esta jornada. Tente de novo.",
+      };
+    }
+    return { status: "error", message: dbMessage(result.error) };
+  }
+
+  refresh();
+  redirect("/app/historico");
+}
+
 function mapPauseRpcError(message: string): string {
   if (message.includes("journey_already_paused")) {
     return "Esta jornada já está pausada.";

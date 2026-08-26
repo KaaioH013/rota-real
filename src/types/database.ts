@@ -117,6 +117,7 @@ export type Database = {
       journeys: {
         Row: {
           created_at: string;
+          deleted_at: string | null;
           ended_at: string | null;
           id: string;
           kilometers: number;
@@ -135,6 +136,7 @@ export type Database = {
         };
         Insert: {
           created_at?: string;
+          deleted_at?: string | null;
           ended_at?: string | null;
           id?: string;
           kilometers?: number;
@@ -153,6 +155,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          deleted_at?: string | null;
           ended_at?: string | null;
           id?: string;
           kilometers?: number;
@@ -449,6 +452,10 @@ export type Database = {
     };
     Functions: {
       archive_expense: {
+        Args: { p_id: string };
+        Returns: undefined;
+      };
+      archive_journey: {
         Args: { p_id: string };
         Returns: undefined;
       };

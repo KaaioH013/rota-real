@@ -55,4 +55,5 @@ O que mais incomodou ou ajudou nestes 7 dias?
 - Não há integração automática com Uber/99/inDrive: você lança os valores.
 - Estimativas por km **não** são “custo real” do dia.
 - Arquivar lançamento remove dos totais e do CSV (com confirmação).
+- Arquivar jornada remove a jornada do histórico e os lançamentos dos totais/CSV.
 - Sem internet não dá para lançar nem consultar finanças.

@@ -31,6 +31,7 @@
 - CI local/GitHub Actions: lint, testes e build.
 - URL pública dos e-mails de Auth: `NEXT_PUBLIC_SITE_URL`. Produção: `https://rotareal.csaanalytics.com.br`. Alias Vercel (`https://rota-real.vercel.app`) é só fallback técnico. Não usar `VERCEL_URL` como destino de `redirectTo`.
 - Receitas e despesas usam soft-delete (`deleted_at`); SELECT autenticado esconde arquivados. Arquivar é via RPC `archive_revenue` / `archive_expense` (SECURITY DEFINER, `search_path=""`, só `authenticated`, checagem de `auth.uid()`), porque o Postgres aplica a policy SELECT também à nova linha do UPDATE.
+- Jornadas também usam soft-delete (`deleted_at`) via RPC `archive_journey` (cascata em receitas/despesas da jornada; jornada aberta recebe `ended_at` para liberar o índice único).
 - Dashboard/relatório/CSV carregam períodos com paginação PostgREST (`fetchAllPages`, página 1000) para não truncar totais. Histórico pagina jornadas na UI (15 por página).
 - Troca de senha exige AMR `recovery`. Onboarding/conta via `save_workspace`; `vehicle_id` validado por trigger.
 - Limites de entrada: até R$ 100.000 por lançamento, 2.000 km/jornada, 500 L, R$ 100/L, 36 h de duração.

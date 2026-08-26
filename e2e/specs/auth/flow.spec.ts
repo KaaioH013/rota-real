@@ -156,6 +156,19 @@ test.describe("Auth: login, jornada, lançamentos, dashboard, CSV", () => {
     expect(csv).not.toContain(expenseNote);
   });
 
+  test("arquivar jornada some do histórico", async ({ page }) => {
+    await loginAs(page, userA!);
+    expect(journeyIdA).toBeTruthy();
+    await page.goto(`/app/historico/${journeyIdA}`);
+    await page.getByRole("button", { name: /arquivar jornada/i }).click();
+    await page
+      .getByRole("button", { name: /confirmar arquivamento da jornada/i })
+      .click();
+    await page.waitForURL(/\/app\/historico\/?(\?|$)/, { timeout: 20_000 });
+    await page.goto(`/app/historico/${journeyIdA}`);
+    await expect(page.getByText(/404|not found|não encontrad/i)).toBeVisible();
+  });
+
   test("CRUD de veículos", async ({ page }) => {
     await loginAs(page, userA!);
     await page.goto("/app/veiculos");

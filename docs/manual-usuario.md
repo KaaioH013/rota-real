@@ -266,6 +266,8 @@ Toque em **Ver detalhe**. Lá estão o lucro da jornada, receitas, despesas e a 
 
 Para remover um lançamento dos totais, toque em **Arquivar** (não há “Excluir” no fluxo do motorista). O app pede confirmação. O lançamento **deixa de contar** no dashboard, no histórico, no relatório e no CSV. Não é exclusão física dos dados.
 
+Para remover a jornada inteira (ex.: teste), no detalhe toque em **Arquivar jornada**. Confirme: a jornada some do histórico e os lançamentos vinculados saem dos totais e do CSV.
+
 ![Detalhe da jornada](manual-usuario/imagens/15-detalhe-jornada.png)
 
 ![Confirmar arquivamento](manual-usuario/imagens/15b-arquivar-confirmacao.png)

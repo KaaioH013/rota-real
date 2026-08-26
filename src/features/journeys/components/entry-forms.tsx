@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import {
+  archiveJourneyAction,
   deleteExpenseAction,
   deleteRevenueAction,
   saveExpenseAction,
@@ -301,6 +302,62 @@ export function DeleteEntryButton({
       ) : null}
       {state.status === "success" && state.message ? (
         <p className="text-sm font-medium text-success" role="status">
+          {state.message}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
+export function ArchiveJourneyButton({ id }: { id: string }) {
+  const [state, formAction, pending] = useActionState(
+    archiveJourneyAction,
+    idleFormState,
+  );
+  const [confirming, setConfirming] = useState(false);
+
+  if (!confirming) {
+    return (
+      <button
+        type="button"
+        onClick={() => setConfirming(true)}
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border-2 border-danger-border bg-danger-bg px-3 text-sm font-semibold text-danger"
+        aria-label="Arquivar jornada"
+      >
+        Arquivar jornada
+      </button>
+    );
+  }
+
+  return (
+    <form
+      action={formAction}
+      className="flex w-full flex-col items-stretch gap-2 rounded-xl border-2 border-danger bg-danger-bg p-3"
+    >
+      <input type="hidden" name="id" value={id} />
+      <p className="text-sm font-medium leading-5 text-danger" role="status">
+        Arquivar esta jornada? Ela some do histórico e os lançamentos saem dos
+        totais e do CSV.
+      </p>
+      <div className="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={() => setConfirming(false)}
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-border-strong bg-surface text-sm font-semibold text-brand-ink"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          disabled={pending}
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-danger bg-danger text-sm font-semibold text-white disabled:opacity-70"
+          aria-label="Confirmar arquivamento da jornada"
+        >
+          {pending ? "Arquivando…" : "Confirmar"}
+        </button>
+      </div>
+      {state.status === "error" && state.message ? (
+        <p className="text-sm text-danger" role="alert">
           {state.message}
         </p>
       ) : null}
