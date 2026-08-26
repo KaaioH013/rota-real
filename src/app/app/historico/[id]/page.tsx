@@ -58,6 +58,10 @@ export default async function JourneyDetailPage({ params }: PageProps) {
       platformId: row.platform_id,
       amountCents: row.amount_cents,
     })),
+    pauses: detail.pauses.map((row) => ({
+      startedAt: row.started_at,
+      endedAt: row.ended_at,
+    })),
   });
   const estimated = summarizeEstimatedOperating({
     journeys: [journeyToSnapshotInput(detail.journey)],
@@ -113,6 +117,12 @@ export default async function JourneyDetailPage({ params }: PageProps) {
             <dt className="text-brand-muted">Tempo de jornada</dt>
             <dd>{formatDuration(totals.durationMinutes)}</dd>
           </div>
+          {totals.pausedMinutes > 0 ? (
+            <div className="flex justify-between gap-3">
+              <dt className="text-brand-muted">Tempo pausado</dt>
+              <dd>{formatDuration(totals.pausedMinutes)}</dd>
+            </div>
+          ) : null}
           <div className="flex justify-between gap-3">
             <dt className="text-brand-muted">Km</dt>
             <dd>{String(detail.journey.kilometers).replace(".", ",")}</dd>

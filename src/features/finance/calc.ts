@@ -18,10 +18,18 @@ export type JourneyCalcInput = {
   maintenanceCostPerKm: number;
   revenues: RevenueLine[];
   expenses: ExpenseLine[];
+  /** Pausas; tempo pausado não entra no tempo de turno nem no R$/hora. */
+  pauses?: PauseInterval[];
+};
+
+export type PauseInterval = {
+  startedAt: string;
+  endedAt: string | null;
 };
 
 export type JourneyTotals = {
   durationMinutes: number | null;
+  pausedMinutes: number;
   revenueCents: MoneyCents;
   revenueByPlatformCents: Record<string, MoneyCents>;
   cashExpenseCents: MoneyCents;
@@ -45,6 +53,52 @@ export function durationMinutes(
     return null;
   }
   return Math.floor((end - start) / 60000);
+}
+
+/** Soma minutos pausados até o fim da jornada (ou agora se ainda aberta). */
+export function pausedMinutesTotal(
+  pauses: PauseInterval[],
+  rangeEndIso: string,
+): number {
+  const rangeEnd = Date.parse(rangeEndIso);
+  if (!Number.isFinite(rangeEnd) || pauses.length === 0) {
+    return 0;
+  }
+
+  let total = 0;
+  for (const pause of pauses) {
+    const start = Date.parse(pause.startedAt);
+    const end = Date.parse(pause.endedAt ?? rangeEndIso);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) {
+      continue;
+    }
+    const clampedEnd = Math.min(end, rangeEnd);
+    if (clampedEnd < start) {
+      continue;
+    }
+    total += Math.floor((clampedEnd - start) / 60000);
+  }
+  return total;
+}
+
+/** Tempo de turno ativo = bruto − pausas (nunca negativo). */
+export function activeDurationMinutes(
+  startedAt: string,
+  endedAt: string | null,
+  nowIso: string,
+  pauses: PauseInterval[] = [],
+): number | null {
+  const gross = durationMinutes(startedAt, endedAt, nowIso);
+  if (gross === null) {
+    return null;
+  }
+  const rangeEnd = endedAt ?? nowIso;
+  const paused = pausedMinutesTotal(pauses, rangeEnd);
+  return Math.max(0, gross - paused);
+}
+
+export function isJourneyPaused(pauses: PauseInterval[]): boolean {
+  return pauses.some((pause) => pause.endedAt == null);
 }
 
 export function sumCents(values: MoneyCents[]): MoneyCents {
@@ -141,10 +195,16 @@ export function canShowPlatformNet(expenses: ExpenseLine[]): boolean {
 }
 
 export function summarizeJourney(input: JourneyCalcInput): JourneyTotals {
-  const minutes = durationMinutes(
+  const pauses = input.pauses ?? [];
+  const minutes = activeDurationMinutes(
     input.startedAt,
     input.endedAt,
     input.nowIso,
+    pauses,
+  );
+  const paused = pausedMinutesTotal(
+    pauses,
+    input.endedAt ?? input.nowIso,
   );
   const revenueCents = totalRevenueCents(input.revenues);
   const cashCents = cashExpenseCents(input.expenses);
@@ -157,6 +217,7 @@ export function summarizeJourney(input: JourneyCalcInput): JourneyTotals {
 
   return {
     durationMinutes: minutes,
+    pausedMinutes: paused,
     revenueCents,
     revenueByPlatformCents: revenueByPlatformCents(input.revenues),
     cashExpenseCents: cashCents,
@@ -184,6 +245,7 @@ export type PeriodJourney = {
   endedAt: string | null;
   kilometers: number;
   maintenanceCostPerKm: number;
+  pauses?: PauseInterval[];
 };
 
 export function expensesByCategoryCents(
@@ -203,7 +265,12 @@ export function summarizePeriod(input: {
   nowIso: string;
 }): JourneyTotals & { journeyCount: number; totalKilometers: number } {
   const minutesList = input.journeys.map((journey) =>
-    durationMinutes(journey.startedAt, journey.endedAt, input.nowIso),
+    activeDurationMinutes(
+      journey.startedAt,
+      journey.endedAt,
+      input.nowIso,
+      journey.pauses ?? [],
+    ),
   );
   const duration = minutesList.reduce<number | null>((total, minutes) => {
     if (minutes === null) {
@@ -211,6 +278,16 @@ export function summarizePeriod(input: {
     }
     return (total ?? 0) + minutes;
   }, null);
+
+  const paused = input.journeys.reduce(
+    (sum, journey) =>
+      sum +
+      pausedMinutesTotal(
+        journey.pauses ?? [],
+        journey.endedAt ?? input.nowIso,
+      ),
+    0,
+  );
 
   const totalKilometers = input.journeys.reduce(
     (sum, journey) => sum + journey.kilometers,
@@ -232,6 +309,7 @@ export function summarizePeriod(input: {
 
   return {
     durationMinutes: duration,
+    pausedMinutes: paused,
     revenueCents,
     revenueByPlatformCents: revenueByPlatformCents(input.revenues),
     cashExpenseCents: cashCents,

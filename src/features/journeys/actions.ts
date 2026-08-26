@@ -498,3 +498,88 @@ export async function deleteExpenseAction(
   refresh();
   return { status: "success", message: "Lançamento arquivado. Saiu dos totais e do CSV." };
 }
+
+function mapPauseRpcError(message: string): string {
+  if (message.includes("journey_already_paused")) {
+    return "Esta jornada já está pausada.";
+  }
+  if (message.includes("journey_not_paused")) {
+    return "Esta jornada não está pausada.";
+  }
+  if (message.includes("journey_already_ended")) {
+    return "Esta jornada já foi encerrada.";
+  }
+  if (message.includes("journey_not_found")) {
+    return "Jornada não encontrada na sua conta.";
+  }
+  return "Não foi possível atualizar a pausa. Tente de novo.";
+}
+
+export async function pauseJourneyAction(
+  _previous: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  const session = await requireAuthSession();
+  const journeyId = readString(formData, "journeyId");
+  if (!journeyId) {
+    return { status: "error", message: "Jornada inválida." };
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const journey = await requireOwnedJourney(supabase, session.userId, journeyId);
+  if (!journey || journey.ended_at) {
+    return {
+      status: "error",
+      message: "Esta jornada não está aberta na sua conta.",
+    };
+  }
+
+  const result = await supabase.rpc("pause_journey", {
+    p_journey_id: journeyId,
+  });
+  if (result.error) {
+    return {
+      status: "error",
+      message: mapPauseRpcError(result.error.message),
+    };
+  }
+
+  refresh();
+  return {
+    status: "success",
+    message: "Jornada pausada. O tempo parado não conta no turno.",
+  };
+}
+
+export async function resumeJourneyAction(
+  _previous: FormActionState,
+  formData: FormData,
+): Promise<FormActionState> {
+  const session = await requireAuthSession();
+  const journeyId = readString(formData, "journeyId");
+  if (!journeyId) {
+    return { status: "error", message: "Jornada inválida." };
+  }
+
+  const supabase = await createServerSupabaseClient();
+  const journey = await requireOwnedJourney(supabase, session.userId, journeyId);
+  if (!journey || journey.ended_at) {
+    return {
+      status: "error",
+      message: "Esta jornada não está aberta na sua conta.",
+    };
+  }
+
+  const result = await supabase.rpc("resume_journey", {
+    p_journey_id: journeyId,
+  });
+  if (result.error) {
+    return {
+      status: "error",
+      message: mapPauseRpcError(result.error.message),
+    };
+  }
+
+  refresh();
+  return { status: "success", message: "Jornada retomada." };
+}

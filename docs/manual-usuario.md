@@ -144,7 +144,9 @@ Para iniciar:
 
 ![Uber e 99 na mesma jornada](manual-usuario/imagens/08-selecao-plataformas.png)
 
-Na tela em andamento você vê a **faixa compacta** da jornada (cronômetro, plataformas, veículo e totais até agora) e, na parte inferior, as ações **sticky** **Lançar** e **Encerrar** — fáceis de alcançar com o polegar.
+Na tela em andamento você vê a **faixa compacta** da jornada (cronômetro, plataformas, veículo e totais até agora) e, na parte inferior, as ações **sticky** **Lançar**, **Pausar/Retomar** e **Encerrar**.
+
+Use **Pausar** no almoço ou em outras paradas: o tempo pausado **não conta** no tempo de turno nem no ganho por hora. Toque em **Retomar** para continuar. Dá para pausar mais de uma vez na mesma jornada.
 
 ![Jornada em andamento](manual-usuario/imagens/09-jornada-andamento.png)
 
@@ -189,13 +191,24 @@ Você pode lançar uma despesa **depois**, sem jornada, pela mesma tela.
 
 ---
 
-## 12. Como encerrar jornada
+## 12. Como pausar e encerrar jornada
 
-1. Volte em **Jornada**.
-2. Informe o **fim** (pode corrigir na mão).
-3. Informe os **quilômetros** rodados.
-4. Se quiser, escreva uma observação.
-5. Toque em **Encerrar** (botão sticky) ou **Encerrar jornada** no formulário.
+### Pausar / retomar
+
+1. Na jornada aberta, toque em **Pausar** (barra sticky).
+2. O status muda para **Pausada** e o cronômetro de tempo ativo para.
+3. Quando voltar a trabalhar, toque em **Retomar**.
+
+O tempo em pausa **não entra** no tempo de turno nem no R$/hora. Você ainda pode **Lançar** receitas/despesas enquanto a jornada está pausada.
+
+### Encerrar
+
+1. Informe o **fim** (pode corrigir na mão).
+2. Informe os **quilômetros** rodados.
+3. Se quiser, escreva uma observação.
+4. Toque em **Encerrar** (botão sticky) ou **Encerrar jornada** no formulário.
+
+Se houver uma pausa aberta, ela é fechada automaticamente no horário de fim.
 
 Depois de encerrada, a jornada continua editável no detalhe (horários, km e notas).
 

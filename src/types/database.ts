@@ -84,6 +84,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      journey_pauses: {
+        Row: {
+          created_at: string;
+          ended_at: string | null;
+          id: string;
+          journey_id: string;
+          started_at: string;
+          updated_at: string;
+          user_id: string;
+        };
+        Insert: {
+          created_at?: string;
+          ended_at?: string | null;
+          id?: string;
+          journey_id: string;
+          started_at: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          ended_at?: string | null;
+          id?: string;
+          journey_id?: string;
+          started_at?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       journeys: {
         Row: {
           created_at: string;
@@ -422,6 +452,14 @@ export type Database = {
         Args: { p_id: string };
         Returns: undefined;
       };
+      pause_journey: {
+        Args: { p_journey_id: string };
+        Returns: Database["public"]["Tables"]["journey_pauses"]["Row"];
+      };
+      resume_journey: {
+        Args: { p_journey_id: string };
+        Returns: Database["public"]["Tables"]["journey_pauses"]["Row"];
+      };
       export_my_account_data: {
         Args: Record<string, never>;
         Returns: Json;
@@ -522,6 +560,8 @@ export type VehicleCostConfigRow =
 export type VehicleMaintenanceItemRow =
   Database["public"]["Tables"]["vehicle_maintenance_items"]["Row"];
 export type JourneyRow = Database["public"]["Tables"]["journeys"]["Row"];
+export type JourneyPauseRow =
+  Database["public"]["Tables"]["journey_pauses"]["Row"];
 export type RevenueRow = Database["public"]["Tables"]["revenues"]["Row"];
 export type ExpenseRow = Database["public"]["Tables"]["expenses"]["Row"];
 export type UserPlatformRow =

@@ -41,6 +41,7 @@
 - Prompt 18: tema Sistema/Claro/Escuro com persistência local (`rota-real-theme`), tokens em `globals.css` via `data-theme`, controle em Conta → Aparência. Sem sync entre dispositivos; sem alteração de banco/cálculos/Auth.
 - Prompt 19: manual/PDF + checklist do piloto atualizados.
 - Prompt 20 (V1 fechamento): `/privacidade`, export JSON autenticado (`export_my_account_data`), solicitação de exclusão por e-mail (`suporte@csaanalytics.com.br`), `/api/health`, categoria estruturada `seguro` + alerta de duplicidade (sem heurística em notas). Sem exclusão automática nem analytics pagos.
+- Pausas de jornada (opção A): tabela `journey_pauses`, RPCs `pause_journey` / `resume_journey`; tempo pausado **não** entra no tempo de turno nem no R$/hora; várias pausas por jornada; encerrar fecha pausa aberta.
 - E2E autenticado: Docker + Supabase local (`npm run e2e:local`). Writes só em 127.0.0.1/localhost. Guard recusa produção. Sem `supabase link`. CI (`workflow_dispatch`) só o guard; suíte autenticada não roda no Actions.
 
 ## Decisões ainda abertas

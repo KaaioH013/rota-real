@@ -13,6 +13,7 @@ import {
   loadPeriodData,
   paginateItems,
 } from "@/features/journeys/queries";
+import { groupPausesByJourney } from "@/features/journeys/pauses";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { filterPeriodRows } from "@/features/reports/csv";
 import { formatDateTime, periodBounds, resolveProfileTimeZone, ymdInTimeZone } from "@/lib/dates";
@@ -83,6 +84,7 @@ export default async function HistoryPage({ searchParams }: PageProps) {
     filtered.journeyPlatforms,
     (link) => link.journey_id,
   );
+  const pausesByJourney = groupPausesByJourney(period.journeyPauses);
   const baseQuery = queryString(filters);
 
   return (
@@ -141,11 +143,17 @@ export default async function HistoryPage({ searchParams }: PageProps) {
                 platformId: row.platform_id,
                 amountCents: row.amount_cents,
               })),
+              pauses: pausesByJourney.get(journey.id) ?? [],
             });
             const names = (platformsByJourney.get(journey.id) ?? []).map(
               (link) => platformName.get(link.platform_id) ?? "App",
             );
             const open = !journey.ended_at;
+            const paused =
+              open &&
+              (pausesByJourney.get(journey.id) ?? []).some(
+                (pause) => pause.endedAt == null,
+              );
 
             return (
               <Card key={journey.id} className="space-y-3">
@@ -159,8 +167,8 @@ export default async function HistoryPage({ searchParams }: PageProps) {
                       {formatDuration(totals.durationMinutes)}
                     </p>
                   </div>
-                  <Badge tone={open ? "warning" : "neutral"}>
-                    {open ? "Em andamento" : "Encerrada"}
+                  <Badge tone={open ? (paused ? "warning" : "brand") : "neutral"}>
+                    {open ? (paused ? "Pausada" : "Em andamento") : "Encerrada"}
                   </Badge>
                 </div>
                 <div className="flex flex-wrap gap-1.5">

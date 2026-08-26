@@ -36,6 +36,43 @@ describe("duração da jornada", () => {
       ),
     ).toBe(60);
   });
+
+  it("desconta pausas do tempo de turno e do R$/hora", () => {
+    const totals = summarizeJourney({
+      startedAt: "2026-08-19T11:00:00.000Z",
+      endedAt: "2026-08-19T14:00:00.000Z",
+      nowIso: "2026-08-19T14:00:00.000Z",
+      kilometers: 60,
+      maintenanceCostPerKm: 0,
+      revenues: [{ platformId: UBER, amountCents: 12_000 }],
+      expenses: [],
+      pauses: [
+        {
+          startedAt: "2026-08-19T12:00:00.000Z",
+          endedAt: "2026-08-19T13:00:00.000Z",
+        },
+      ],
+    });
+    // 3h brutos − 1h pausa = 2h → R$ 120 / 2h = R$ 60/h
+    expect(totals.durationMinutes).toBe(120);
+    expect(totals.pausedMinutes).toBe(60);
+    expect(totals.netPerHourCents).toBe(6_000);
+  });
+
+  it("pausa aberta conta até agora e congela o tempo ativo", () => {
+    const totals = summarizeJourney({
+      startedAt: "2026-08-19T11:00:00.000Z",
+      endedAt: null,
+      nowIso: "2026-08-19T13:00:00.000Z",
+      kilometers: 0,
+      maintenanceCostPerKm: 0,
+      revenues: [],
+      expenses: [],
+      pauses: [{ startedAt: "2026-08-19T12:00:00.000Z", endedAt: null }],
+    });
+    expect(totals.durationMinutes).toBe(60);
+    expect(totals.pausedMinutes).toBe(60);
+  });
 });
 
 describe("totais financeiros", () => {

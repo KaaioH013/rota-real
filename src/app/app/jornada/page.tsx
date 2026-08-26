@@ -6,10 +6,16 @@ import { Card } from "@/components/ui/card";
 import { MoneyValue } from "@/components/ui/money-value";
 import { StickyActionBar } from "@/components/ui/sticky-action-bar";
 import { cn } from "@/lib/cn";
-import { formatDuration, summarizeJourney } from "@/features/finance/calc";
+import {
+  formatDuration,
+  isJourneyPaused,
+  summarizeJourney,
+} from "@/features/finance/calc";
 import { EndJourneyForm } from "@/features/journeys/components/end-journey-form";
 import { JourneyTimer } from "@/features/journeys/components/journey-timer";
+import { PauseResumeControls } from "@/features/journeys/components/pause-resume-controls";
 import { StartJourneyForm } from "@/features/journeys/components/start-journey-form";
+import { toPauseIntervals } from "@/features/journeys/pauses";
 import { getOpenJourney } from "@/features/journeys/queries";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
 import { formatTime, resolveProfileTimeZone } from "@/lib/dates";
@@ -28,7 +34,7 @@ export default async function JourneyPage() {
     return (
       <AppShell
         title="Jornada"
-        description="Uma jornada pode ter Uber, 99 e outros ao mesmo tempo. O tempo é da jornada inteira."
+        description="Uma jornada pode ter Uber, 99 e outros ao mesmo tempo. O tempo é da jornada inteira (pausas não contam)."
       >
         <StartJourneyForm
           vehicles={workspace.vehicles}
@@ -41,6 +47,8 @@ export default async function JourneyPage() {
     );
   }
 
+  const pauses = toPauseIntervals(open.pauses);
+  const paused = isJourneyPaused(pauses);
   const vehicle = workspace.vehicles.find(
     (item) => item.id === open.journey?.vehicle_id,
   );
@@ -58,6 +66,7 @@ export default async function JourneyPage() {
       platformId: row.platform_id,
       amountCents: row.amount_cents,
     })),
+    pauses,
   });
   const platformNames = open.platformIds
     .map(
@@ -66,10 +75,15 @@ export default async function JourneyPage() {
     .filter(Boolean);
 
   return (
-    <AppShell title="Jornada em andamento" hasStickyActions>
+    <AppShell
+      title={paused ? "Jornada pausada" : "Jornada em andamento"}
+      hasStickyActions
+    >
       <Card accent className="space-y-4 border-2 border-brand">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="warning">Em andamento</Badge>
+          <Badge tone={paused ? "warning" : "brand"}>
+            {paused ? "Pausada" : "Em andamento"}
+          </Badge>
           {platformNames.map((name) => (
             <Badge key={String(name)} tone="brand">
               {name}
@@ -81,11 +95,18 @@ export default async function JourneyPage() {
             Tempo de jornada
           </p>
           <p className="mt-1 text-4xl font-semibold tabular-nums tracking-tight text-brand-ink">
-            <JourneyTimer startedAt={open.journey.started_at} />
+            <JourneyTimer
+              startedAt={open.journey.started_at}
+              pauses={pauses}
+              paused={paused}
+            />
           </p>
           <p className="mt-2 text-sm text-text-secondary">
             Desde {formatTime(open.journey.started_at, timeZone)} ·{" "}
             {vehicle?.name ?? "—"}
+            {totals.pausedMinutes > 0
+              ? ` · pausado ${formatDuration(totals.pausedMinutes)}`
+              : ""}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 rounded-xl border border-border-strong bg-surface p-3">
@@ -108,8 +129,8 @@ export default async function JourneyPage() {
           </div>
         </div>
         <p className="text-xs leading-5 text-text-secondary">
-          Duração pelos timestamps: {formatDuration(totals.durationMinutes)}. O
-          cronômetro é só visual.
+          Tempo ativo: {formatDuration(totals.durationMinutes)}. Pausas (almoço
+          etc.) não entram no ganho por hora. O cronômetro é só visual.
         </p>
       </Card>
 
@@ -121,13 +142,14 @@ export default async function JourneyPage() {
         formId="end-journey-form"
       />
 
-      <StickyActionBar label="Lançar ou encerrar">
+      <StickyActionBar label="Lançar, pausar ou encerrar">
         <Link
           href="/app/lancar"
           className={cn(buttonClassName("primary"), "min-h-12 flex-1")}
         >
           Lançar
         </Link>
+        <PauseResumeControls journeyId={open.journey.id} paused={paused} />
         <Button
           type="submit"
           form="end-journey-form"

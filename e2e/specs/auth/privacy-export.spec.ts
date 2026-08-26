@@ -100,7 +100,13 @@ test.describe("Auth: privacidade, export e seguro estruturado", () => {
     });
 
     await page.goto("/app/jornada");
-    if (await page.getByText(/jornada em andamento/i).isVisible().catch(() => false)) {
+    if (await page.getByText(/jornada pausada/i).first().isVisible().catch(() => false)) {
+      await page.getByRole("button", { name: /^retomar$/i }).click();
+      await expect(
+        page.getByRole("heading", { name: /jornada em andamento/i }),
+      ).toBeVisible({ timeout: 15_000 });
+    }
+    if (await page.getByText(/jornada em andamento/i).first().isVisible().catch(() => false)) {
       await page.getByLabel(/quilômetros/i).first().fill("5");
       await page.getByRole("button", { name: /^encerrar$/i }).click();
       await page.waitForURL(/\/app\/historico\//, { timeout: 20_000 });

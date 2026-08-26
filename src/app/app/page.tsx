@@ -22,6 +22,7 @@ import {
 import { summarizeEstimatedOperating } from "@/features/finance/estimated-operating";
 import { journeyToSnapshotInput } from "@/features/finance/journey-snapshot";
 import { EstimatedMetricsPanel } from "@/features/dashboard/components/estimated-metrics-panel";
+import { groupPausesByJourney } from "@/features/journeys/pauses";
 import { getOpenJourney, loadPeriodData } from "@/features/journeys/queries";
 import { EXPENSE_CATEGORY_LABELS } from "@/features/journeys/schemas";
 import { requireOnboardingComplete } from "@/features/onboarding/workspace";
@@ -73,6 +74,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
       Number(vehicle.maintenance_cost_per_km),
     ]),
   );
+  const pausesByJourney = groupPausesByJourney(period.journeyPauses);
   const totals = summarizePeriod({
     nowIso: now.toISOString(),
     journeys: filtered.journeys.map((journey) => ({
@@ -80,6 +82,7 @@ export default async function AppHomePage({ searchParams }: PageProps) {
       endedAt: journey.ended_at,
       kilometers: Number(journey.kilometers),
       maintenanceCostPerKm: vehicleCost.get(journey.vehicle_id) ?? 0,
+      pauses: pausesByJourney.get(journey.id) ?? [],
     })),
     revenues: filtered.revenues.map((row) => ({
       platformId: row.platform_id,

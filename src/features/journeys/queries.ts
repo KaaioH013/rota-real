@@ -3,6 +3,7 @@ import { fetchAllPages } from "@/lib/supabase/fetch-all";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type {
   ExpenseRow,
+  JourneyPauseRow,
   JourneyRow,
   PlatformRow,
   RevenueRow,
@@ -26,7 +27,7 @@ async function loadOpenJourneyEntries(
   userId: string,
   journeyId: string,
 ) {
-  const [platforms, revenues, expenses] = await Promise.all([
+  const [platforms, revenues, expenses, pauses] = await Promise.all([
     supabase
       .from("journey_platforms")
       .select("platform_id")
@@ -51,15 +52,25 @@ async function loadOpenJourneyEntries(
         .order("occurred_at", { ascending: false })
         .range(from, to),
     ),
+    supabase
+      .from("journey_pauses")
+      .select("*")
+      .eq("user_id", userId)
+      .eq("journey_id", journeyId)
+      .order("started_at", { ascending: true }),
   ]);
 
   return {
     platformIds: (platforms.data ?? []).map((row) => row.platform_id),
     revenues: revenues.data,
     expenses: expenses.data,
-    errors: [platforms.error?.message, revenues.error, expenses.error].filter(
-      (message): message is string => Boolean(message),
-    ),
+    pauses: (pauses.data ?? []) as JourneyPauseRow[],
+    errors: [
+      platforms.error?.message,
+      revenues.error,
+      expenses.error,
+      pauses.error?.message,
+    ].filter((message): message is string => Boolean(message)),
   };
 }
 
@@ -80,6 +91,7 @@ export async function getOpenJourney() {
       platformIds: [] as string[],
       revenues: [] as RevenueRow[],
       expenses: [] as ExpenseRow[],
+      pauses: [] as JourneyPauseRow[],
     };
   }
 
@@ -95,6 +107,7 @@ export async function getOpenJourney() {
     platformIds: entries.platformIds,
     revenues: entries.revenues,
     expenses: entries.expenses,
+    pauses: entries.pauses,
   };
 }
 
@@ -123,6 +136,7 @@ export async function loadJourneyById(journeyId: string) {
     platformIds: entries.platformIds,
     revenues: entries.revenues,
     expenses: entries.expenses,
+    pauses: entries.pauses,
   };
 }
 
@@ -164,6 +178,37 @@ async function loadJourneyPlatformLinks(
   }
 
   return { data: links, error: null };
+}
+
+async function loadJourneyPauses(
+  supabase: Awaited<ReturnType<typeof createServerSupabaseClient>>,
+  userId: string,
+  journeyIds: string[],
+) {
+  if (journeyIds.length === 0) {
+    return { data: [] as JourneyPauseRow[], error: null as string | null };
+  }
+
+  const chunkSize = 200;
+  const rows: JourneyPauseRow[] = [];
+  for (let index = 0; index < journeyIds.length; index += chunkSize) {
+    const chunk = journeyIds.slice(index, index + chunkSize);
+    const page = await fetchAllPages<JourneyPauseRow>((from, to) =>
+      supabase
+        .from("journey_pauses")
+        .select("*")
+        .eq("user_id", userId)
+        .in("journey_id", chunk)
+        .order("started_at", { ascending: true })
+        .range(from, to),
+    );
+    if (page.error) {
+      return { data: rows, error: page.error };
+    }
+    rows.push(...page.data);
+  }
+
+  return { data: rows, error: null };
 }
 
 export async function loadPeriodData(
@@ -226,7 +271,10 @@ export async function loadPeriodData(
   ]);
 
   const journeyIds = journeysPage.data.map((row) => row.id);
-  const links = await loadJourneyPlatformLinks(supabase, journeyIds);
+  const [links, pauses] = await Promise.all([
+    loadJourneyPlatformLinks(supabase, journeyIds),
+    loadJourneyPauses(supabase, session.userId, journeyIds),
+  ]);
 
   const truncated =
     journeysPage.truncated || revenuesPage.truncated || expensesPage.truncated;
@@ -239,6 +287,7 @@ export async function loadPeriodData(
     platforms: (platforms.data ?? []) as PlatformRow[],
     vehicles: (vehicles.data ?? []) as VehicleRow[],
     journeyPlatforms: links.data,
+    journeyPauses: pauses.data,
     truncated,
     errors: [
       journeysPage.error,
@@ -247,6 +296,7 @@ export async function loadPeriodData(
       platforms.error?.message,
       vehicles.error?.message,
       links.error,
+      pauses.error,
     ].filter((message): message is string => Boolean(message)),
   };
 }
