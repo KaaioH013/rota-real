@@ -1,69 +1,85 @@
 # Rota Real
 
-SaaS/PWA mobile-first de gestão financeira para motoristas de aplicativo.
+SaaS/PWA mobile-first para motoristas de aplicativo entenderem quanto realmente sobra depois de combustível, despesas, manutenção estimada e tempo trabalhado.
 
-> Nome de trabalho: validar marca, domínio, redes sociais e disponibilidade jurídica antes do lançamento.
+> Projeto demonstrativo em evolução. Os dados das capturas são sintéticos.
 
-## Começar no Cursor
+## O produto
 
-1. Leia `INDEX.md`.
-2. Leia `AGENTS.md` e os arquivos em `.cursor/rules/`.
-3. Leia `MVP_SPEC.md`, `ARCHITECTURE.md` e `DATA_MODEL.md`.
-4. Use `CURSOR_PROMPT.md` para iniciar a implementação.
-5. Implemente em fatias verticais pequenas e valide cada uma antes de avançar.
+O Rota Real transforma lançamentos manuais de faturamento, quilômetros e despesas em uma visão financeira por jornada e por aplicativo.
 
-## Decisão principal
+O fluxo principal é:
 
-O produto começa como SaaS/PWA mobile-first. O núcleo financeiro será independente de GPS, leitura de tela e aplicativo nativo. Recursos avançados entrarão depois por módulos, incluindo um possível Android Companion.
+1. configurar aplicativos e veículo;
+2. iniciar uma jornada com uma ou mais plataformas;
+3. registrar faturamento e despesas;
+4. encerrar a jornada com os quilômetros rodados;
+5. consultar lucro líquido, histórico, relatório e CSV.
 
-## Domínio
+## O que este projeto demonstra
 
-- CSA Analytics: `https://csaanalytics.com.br`
-- Aplicação: `https://rotareal.csaanalytics.com.br`
-- API futura: `https://api.rotareal.csaanalytics.com.br`
-- Área administrativa futura: `https://admin.rotareal.csaanalytics.com.br`
+- Produto mobile-first com onboarding e PWA instalável.
+- Autenticação e recuperação de senha com Supabase Auth.
+- Isolamento de dados por usuário com RLS.
+- Regras financeiras testáveis, com valores monetários em centavos.
+- Jornadas com múltiplos aplicativos, pausas e arquivamento seguro.
+- Veículos, custos estimados, dashboard, histórico e relatório.
+- Exportação de dados, privacidade e página offline sem cache financeiro.
+- CI com lint, testes unitários, build e guardas contra E2E em produção.
 
-## Desenvolvimento (Fase 0)
+## Prévia
 
-Requisitos: Node.js 22+.
+As telas foram capturadas em ambiente E2E local com dados sintéticos. Elas não representam faturamento ou resultados reais.
+
+![Landing page](docs/manual-usuario/imagens/00-landing.png)
+
+![Jornada em andamento](docs/manual-usuario/imagens/09-jornada-andamento.png)
+
+![Dashboard com resultado](docs/manual-usuario/imagens/13b-dashboard-desktop.png)
+
+![Relatório](docs/manual-usuario/imagens/16-relatorio.png)
+
+[Leia o case study completo →](docs/portfolio/CASE_STUDY.md)
+
+## Stack
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS · Supabase Auth/Postgres · Zod · Vitest · Playwright · Vercel.
+
+## Executar localmente
+
+Requisitos: Node.js 22+, npm e um projeto Supabase local ou remoto de desenvolvimento.
 
 ```bash
-npm install
-copy .env.example .env.local
+npm ci
+cp .env.example .env.local
 npm run dev
 ```
 
-No Windows PowerShell: `Copy-Item .env.example .env.local`
+Preencha `.env.local` com a URL e a chave pública do Supabase. Nunca use `service_role` ou uma chave secreta em variável `NEXT_PUBLIC_*`.
 
-Preencha no `.env.local` a URL do Supabase, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL` (`http://localhost:3000` no desenvolvimento). Na Vercel, defina `NEXT_PUBLIC_SITE_URL=https://rotareal.csaanalytics.com.br` em Production e Preview. O alias `https://rota-real.vercel.app` é só fallback técnico, não o endereço público. Não use `VERCEL_URL` como URL pública. `NEXT_PUBLIC_SUPABASE_ANON_KEY` é só fallback legado. Não coloque secret nem `service_role` em variável `NEXT_PUBLIC_`.
+Comandos principais:
 
-Comandos:
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-- `npm run dev` — servidor local
-- `npm run lint` — ESLint
-- `npm run format` — Prettier
-- `npm test` — Vitest
-- `npm run build` — build de produção
+Para a suíte autenticada, use somente o ambiente local documentado em [e2e/README.md](e2e/README.md). O guard recusa produção.
 
-Rotas da Fase 1A: `/entrar`, `/cadastro`, `/recuperar-senha`, `/conta` e `/app`.
+## Escopo e limites
 
-Privacidade e suporte: `/privacidade` e `suporte@csaanalytics.com.br`. Saúde: `GET /api/health` (sem PII). Observabilidade: `docs/observabilidade.md`. Em Conta, exportação JSON e solicitação de exclusão por e-mail (sem exclusão automática).
+O MVP não lê a tela da Uber, 99 ou inDrive, não usa GPS em segundo plano, não salva lançamentos offline e não promete tempo online real. O núcleo financeiro é manual e verificável; integrações futuras ficam fora desta versão.
 
-## Instalar no celular (PWA)
+## Documentação técnica
 
-### Android (Chrome)
+- [Case study de portfólio](docs/portfolio/CASE_STUDY.md)
+- [Produto](PRODUCT.md)
+- [Especificação do MVP](MVP_SPEC.md)
+- [Arquitetura](ARCHITECTURE.md)
+- [Modelo de dados](DATA_MODEL.md)
+- [Manual do usuário](docs/manual-usuario.md)
 
-1. Abra https://rotareal.csaanalytics.com.br no Chrome.
-2. Entre na conta (opcional antes de instalar).
-3. No menu do Chrome, toque em **Instalar app** ou **Adicionar à tela inicial**.
-4. Confirme. O atalho abre em `standalone` em `/app`.
+## Status
 
-### iPhone (Safari)
-
-1. Abra https://rotareal.csaanalytics.com.br no Safari.
-2. Toque em **Compartilhar** → **Adicionar à Tela de Início**.
-3. Confirme o nome **Rota Real**. O ícone usa o monograma oficial.
-
-**Offline:** sem internet o app mostra uma página genérica pedindo reconexão. Lançamentos não são salvos offline (de propósito, para não mostrar dados financeiros desatualizados).
-
-Sem `.env.local` válido, os formulários validam mas não chamam o Auth real.
+O repositório-fonte permanece privado enquanto a configuração do ambiente de produção é revisada. A última build da Vercel está saudável; a indisponibilidade atual está concentrada na conexão do runtime com o projeto Supabase.
