@@ -69,4 +69,4 @@ O MVP não lê a tela da Uber, 99 ou inDrive, não usa GPS em segundo plano, nã
 
 ## Status da demonstração
 
-O código está em evolução e o repositório-fonte permanece privado enquanto a configuração do ambiente de produção é revisada. A última build da Vercel está saudável; a indisponibilidade atual está concentrada na conexão do runtime com o projeto Supabase.
+Aplicação publicada em [rotareal.csaanalytics.com.br](https://rotareal.csaanalytics.com.br/) e em evolução. O código é público só para consulta, com [todos os direitos reservados](../../LICENSE).
