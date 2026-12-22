@@ -94,6 +94,7 @@ export async function GET(request: Request) {
 
   return new Response(buildCsv(rows), {
     headers: {
+      "Cache-Control": "no-store",
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="rota-real-${filters.period}.csv"`,
     },

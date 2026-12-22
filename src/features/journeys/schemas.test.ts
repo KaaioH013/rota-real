@@ -23,6 +23,17 @@ describe("validação de jornada e lançamentos", () => {
     expect(result.success).toBe(false);
   });
 
+  it("recusa lista de plataformas acima do limite", () => {
+    const start = (total: number) =>
+      startJourneySchema.safeParse({
+        vehicleId: VEHICLE,
+        platformIds: Array.from({ length: total }, () => UBER),
+        startedAt: "2026-08-19T08:00",
+      }).success;
+    expect(start(20)).toBe(true);
+    expect(start(21)).toBe(false);
+  });
+
   it("aceita Uber e 99 na mesma jornada", () => {
     const result = startJourneySchema.safeParse({
       vehicleId: VEHICLE,

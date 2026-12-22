@@ -17,7 +17,8 @@ export const onboardingSchema = vehicleFormSchema.extend({
   timezone: z.enum(TIMEZONES),
   platformIds: z
     .array(z.string().uuid("Selecione um aplicativo válido."))
-    .min(1, "Selecione pelo menos um aplicativo."),
+    .min(1, "Selecione pelo menos um aplicativo.")
+    .max(20, "Selecione no máximo 20 aplicativos."),
 });
 
 export const settingsSchema = onboardingSchema;
