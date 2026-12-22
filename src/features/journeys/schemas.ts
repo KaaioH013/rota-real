@@ -40,7 +40,8 @@ export const startJourneySchema = z.object({
   vehicleId: requiredUuid("Selecione o veículo."),
   platformIds: z
     .array(requiredUuid("Selecione um aplicativo válido."))
-    .min(1, "Selecione pelo menos um aplicativo."),
+    .min(1, "Selecione pelo menos um aplicativo.")
+    .max(20, "Selecione no máximo 20 aplicativos."),
   startedAt: z.string().min(1, "Informe o início."),
 });
 
